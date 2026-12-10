@@ -8,7 +8,7 @@ from unittest import mock
 from tracker import dolar, main, resumen, store
 from tracker.classify import classify, is_bundle, months_of_use
 from tracker.rules import evaluate
-from tracker.sources import mercadolibre, vtex
+from tracker.sources import mercadolibre, tiendas, vtex
 
 FIX = os.path.join(os.path.dirname(__file__), "fixtures")
 CFG = json.load(open(os.path.join(os.path.dirname(FIX), "..", "config.json")))
@@ -29,9 +29,17 @@ class ClassifyTest(unittest.TestCase):
             "Consola Sony Playstation 5 Pro Cfi-7020 2tb Ps5 Digital": "pro",
             "Consola Ps5 Slim Standard + Juego Astro Bot Y Gran Turismo 7": "slim_standard",
             "PS5 usada 825gb con caja": "standard",
+            "Consola PlayStation®5 edición digital con ASTRO BOT": "slim_digital",
+            "Consola PlayStation®5 edición estándar": "slim_standard",
+            "Consola PS5 slim con lectora + GTA 6 (FISICO)": "slim_standard",
+            "PS5 FAT STANDARD REACONDICIONADA": "standard",
+            "PS5 SLIM STANDARD": "slim_standard",
+            "Sony PlayStation 5 Pro 2 TB": "pro",
         }
         for title, model in cases.items():
             self.assertEqual(classify(title), model, title)
+        # Sony Store: la categoría no dice "consola", el título sí.
+        self.assertEqual(classify("Consola PlayStation®5 Pro", "/Gaming/PlayStation/"), "pro")
 
     def test_accesorios_y_juegos(self):
         for title, cat in [
@@ -42,6 +50,12 @@ class ClassifyTest(unittest.TestCase):
             ("Razer Raiju V3 Pro Inalámbrico para Esports PlayStation 5", "/Consolas y Videojuegos/"),
             ("FIFA 23 Electronic Arts Standard Playstation 5", "/Videojuegos/Juegos/"),
             ("Base Vertical Consola PS5 Slim", "/Videojuegos/Consolas/"),
+            ("GTA VI Standard PS5", ""),
+            ("Consola Portátil Valve Steam Deck OLED - 1TB Negro", ""),
+            ("Consola Retro Game Stick Pro M8 2 Joysticks Inalámbricos", ""),
+            ("Lectora Original PS5", ""),
+            ("Reparación de consola PS5 Slim", "/Servicios/"),
+            ("Joystick Playstation 5 Dualsense PS5 Remix Green", ""),
         ]:
             self.assertIsNone(classify(title, cat), title)
 
@@ -116,6 +130,77 @@ class EntregaCordobaTest(unittest.TestCase):
             checked = vtex.check_delivery("https://x", o, "5000")
         self.assertFalse(checked["verified"])
         self.assertEqual(evaluate({**offer(price=1), **checked}, None, 10**7, 10**7, CFG), [])
+
+
+TIENDANUBE_HTML = """<html><head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"X"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"PS5 SLIM DIGITAL 825GB",
+ "image":"https://img/1.jpg","offers":{"@type":"Offer","url":"https://t.com/productos/ps5-digital/","price":"2572000.00",
+ "priceCurrency":"ARS","availability":"http://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"PS5 SLIM DIGITAL 1TB REACONDICIONADA (SIN CAJA)",
+ "offers":{"@type":"Offer","url":"https://t.com/productos/reac/","price":"2430000","priceCurrency":"ARS","availability":"http://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"PLAYSTATION 5 PRO DIGITAL",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"ARS","availability":"http://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"PS5 PRO DIGITAL 2 TB",
+ "offers":{"@type":"Offer","price":"4285000","priceCurrency":"ARS","availability":"http://schema.org/OutOfStock"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Joystick DualSense PS5",
+ "offers":{"@type":"Offer","price":"207000","priceCurrency":"ARS","availability":"http://schema.org/InStock"}}</script>
+</head></html>"""
+
+CATEGORIA_HTML = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage",
+ "mainEntity":{"@type":"ItemList","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"Consola Playstation 5 Slim Digital PS5","url":"/437094-ps5-slim-digital"},
+  {"@type":"ListItem","position":2,"name":"Consola Nintendo Switch OLED 64GB","url":"/1-switch"},
+  {"@type":"ListItem","position":3,"name":"Joystick Playstation 5 Dualsense PS5","url":"/2-joystick"}]}}</script>"""
+
+PRODUCTO_HTML = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product",
+ "name":"Consola Playstation 5 Slim Digital PS5","image":["https://img/a.webp"],
+ "offers":{"@type":"Offer","priceCurrency":"ARS","price":"1843800.00","availability":"https://schema.org/InStock",
+ "itemCondition":"https://schema.org/NewCondition"}}</script>"""
+
+
+class TiendasTest(unittest.TestCase):
+    def test_productos_en_la_busqueda(self):
+        scfg = {"urls": ["https://t.com/search/?q=ps5"], "entrega": "Online, envío a todo el país"}
+        with mock.patch.object(tiendas, "get_html", return_value=TIENDANUBE_HTML):
+            offers = tiendas.fetch({"stores": {"Game Center": scfg}})
+        got = sorted((o["model"], o["condition"], o["price"]) for o in offers)
+        # Sin precio ("consultar"), sin stock y accesorios quedan afuera.
+        self.assertEqual(got, [("slim_digital", "new", 2572000), ("slim_digital", "used", 2430000)])
+        nueva = next(o for o in offers if o["condition"] == "new")
+        self.assertEqual(nueva["url"], "https://t.com/productos/ps5-digital/")
+        self.assertEqual(nueva["image"], "https://img/1.jpg")
+        self.assertTrue(nueva["verified"])
+        self.assertIsNone(nueva["delivery"])
+
+    def test_categoria_con_links(self):
+        pages = {"https://g.com/consolas": CATEGORIA_HTML,
+                 "https://g.com/437094-ps5-slim-digital": PRODUCTO_HTML}
+        opened = []
+
+        def fake(url):
+            opened.append(url)
+            return pages[url]
+
+        scfg = {"urls": ["https://g.com/consolas"], "entrega": "Local en Córdoba",
+                "retiro": "Gorila Games (Córdoba)"}
+        status = {}
+        with mock.patch.object(tiendas, "get_html", side_effect=fake):
+            offers = tiendas.fetch({"stores": {"Gorila Games": scfg}}, status)
+        # Solo entra a la página de la PS5, no a la Switch ni al joystick.
+        self.assertEqual(opened, list(pages))
+        self.assertEqual(status, {"Gorila Games": None})
+        (o,) = offers
+        self.assertEqual((o["model"], o["price"]), ("slim_digital", 1843800))
+        self.assertEqual(o["url"], "https://g.com/437094-ps5-slim-digital")
+        self.assertEqual(o["delivery"]["retiro"], ["Gorila Games (Córdoba)"])
+
+    def test_tienda_caida(self):
+        status = {}
+        with mock.patch.object(tiendas, "get_html", side_effect=OSError("timeout")):
+            offers = tiendas.fetch({"stores": {"X": {"urls": ["https://x.com"]}}}, status)
+        self.assertEqual(offers, [])
+        self.assertEqual(status, {"X": "timeout"})
 
 
 class MercadoLibreTest(unittest.TestCase):
@@ -410,6 +495,7 @@ class RunTest(unittest.TestCase):
         db["fuentes"] = {"Frávega": {"ok": False}}
         store.save(db, self.db)
         with mock.patch("tracker.main.SOURCES", {"vtex": mock.Mock(fetch=lambda cfg, st: st.update({"Naldo": None}) or []),
+                                                "tiendas": mock.Mock(fetch=lambda cfg, st: []),
                                                 "mercadolibre": mock.Mock(fetch=lambda cfg, st: [])}), \
              mock.patch("tracker.dolar.fetch", return_value=None):
             db = main.run(db_path=self.db, config_path=self.cfg)

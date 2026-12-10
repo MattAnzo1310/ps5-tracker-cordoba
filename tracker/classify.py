@@ -14,11 +14,18 @@ EXCLUDE = [
     "filtro", "red de", "antipolvo", "ventilador", "cooler", "hub", "cable",
     "cargador", "skin", "vinilo", "auricular", "headset", "razer", "volante",
     "compatible", "p/ consola", "para consola", "para ps5", "para playstation",
-    "nintendo", "switch", "xbox", "ps4", "repuesto", "caja vacia",
+    "nintendo", "switch", "xbox", "ps4", "repuesto", "caja vacia", "reparacion",
+    "service", "voucher", "gift card", "tarjeta",
 ]
 # Accesorios que se reconocen por cómo empieza el título (en un bundle aparecen después).
-EXCLUDE_START = ("joystick", "control", "mando", "dualsense", "juego", "game", "estacion")
-CONSOLE_HINT = re.compile(r"\b(consola|playstation 5|playstation5|ps5)\b")
+EXCLUDE_START = ("joystick", "control", "mando", "dualsense", "juego", "game", "estacion",
+                 "lectora")
+# Categorías que nunca son consolas.
+EXCLUDE_CATEGORY = re.compile(r"\b(juegos?|accesorios?|servicios?|reparacion|repuestos?)\b")
+# Señales del modelo original (2020), el "fat": sin ellas, una PS5 con lectora es la Slim.
+OLD_MODEL = re.compile(r"\b(fat|cfi[- ]?1\d+|hw ?1\d+|825 ?gb)\b")
+REFURBISHED = re.compile(r"\b(reacondicionad[ao]s?|refurbished|usad[ao]s?|outlet|segunda mano)\b")
+CONSOLE_HINT = re.compile(r"\b(playstation 5|playstation5|ps5)\b")
 VARIANT_HINT = re.compile(r"\b(slim|pro|digital|dig|standard|estandar|estandard|hw|825 ?gb|1 ?tb|2 ?tb|cfi[- ]?\d+)\b")
 BUNDLE_HINT = re.compile(r"\+|\bbundle\b|\bcon \d+ juegos?\b|\bastro\b|\bgt7\b|\bgran turismo\b|\bfc ?2\d\b|\bgta\b")
 
@@ -35,20 +42,34 @@ def classify(title: str, category: str = "") -> str | None:
     n = normalize(title)
     main = n.split("+")[0] + " "
     cat = normalize(category)
-    # Si la tienda nos da la categoría, tiene que ser de consolas (no juegos ni accesorios).
-    if cat and ("consola" not in cat or "accesorio" in cat):
+    # Si la tienda nos da la categoría, no puede ser de juegos ni accesorios, y
+    # "consola" tiene que aparecer en la categoría o en el título.
+    if cat and (EXCLUDE_CATEGORY.search(cat)
+                or ("consola" not in cat and "consola" not in main)):
         return None
-    if not CONSOLE_HINT.search(main) or not VARIANT_HINT.search(main):
+    hint, variant = CONSOLE_HINT.search(main), VARIANT_HINT.search(main)
+    if not hint or not variant:
         return None
-    if main.startswith(EXCLUDE_START) or any(word in main for word in EXCLUDE):
+    # Sin la palabra "consola", el modelo tiene que venir después de "PS5":
+    # "PS5 Slim Standard" es una consola, "GTA VI Standard PS5" es un juego.
+    if "consola" not in main and variant.start() < hint.start():
+        return None
+    # "PS5 Slim con lectora" es la consola, no la lectora suelta.
+    check = main.replace("con lectora", " ").replace("c/ lectora", " ")
+    if main.startswith(EXCLUDE_START) or any(word in check for word in EXCLUDE):
         return None
     if re.search(r"\bpro\b", main):
         return "pro"
     if re.search(r"\b(digital|dig)\b", main):
         return "slim_digital"
-    if "slim" in main or re.search(r"\b1 ?tb\b", main):
+    if "slim" in main or re.search(r"\b1 ?tb\b", main) or not OLD_MODEL.search(main):
         return "slim_standard"
     return "standard"
+
+
+def is_used(title: str) -> bool:
+    """Reacondicionadas, outlet y usadas que venden las tiendas."""
+    return bool(REFURBISHED.search(normalize(title)))
 
 
 def is_bundle(title: str) -> bool:

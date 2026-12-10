@@ -11,13 +11,21 @@ promedio o bajo tu tope). La Slim con lectora se muestra pero no avisa.
 
 | Fuente | Estado |
 |---|---|
-| Cetrogar, Naldo, On City | ✅ Funcionando (API pública de VTEX) |
+| Cetrogar, Naldo, On City, Sony Store, Carrefour, Jumbo, Vstore | ✅ Funcionando (API pública de VTEX, con envío/retiro verificado para el CP) |
+| Locales de Córdoba: Córdoba Digital, Gorila Games, Space Gamer | ✅ Funcionando (datos de producto schema.org de la página; retiro en el local) |
+| Tiendas gamer online: Soy Gamer, Game Center | ✅ Funcionando (schema.org; envío a todo el país según la tienda, sin verificar el CP) |
 | Frávega | ❌ Rechaza las conexiones desde GitHub Actions (403): se revisa a mano |
 | Mercado Libre (Córdoba, nuevas y usadas) | ⏸️ Listo, falta crear la app y cargar las credenciales (ver abajo) |
-| Tiendas locales de Córdoba | 🔜 Pendiente: falta la lista de tiendas |
+| Tienda BNA, Hendel | ❌ Bloquean bots o lo prohíben en robots.txt: no se usan |
+| Warrecord (Alta Gracia, usadas), Airport | ⚠️ Tienen PS5 pero sin precio publicado ("consultar") |
 | Facebook Marketplace | 🔜 Fase 2 |
 
 Musimundo está "en mantenimiento" y no tiene API, por eso no figura.
+
+Para sumar otra tienda que publique datos de producto (casi todas las hechas con
+Tiendanube, WooCommerce o similares), alcanza con agregarla en
+`sources.tiendas.stores` de `config.json` con la URL de su categoría o búsqueda de
+PS5. Las reacondicionadas y outlet se toman como usadas.
 
 **Frávega rechaza (403) las conexiones desde los servidores de GitHub Actions.**
 Cuando una tienda no responde, sus ofertas quedan con los últimos datos (no se dan

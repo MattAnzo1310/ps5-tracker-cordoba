@@ -1,3 +1,3 @@
-from . import mercadolibre, vtex
+from . import mercadolibre, tiendas, vtex
 
-SOURCES = {"vtex": vtex, "mercadolibre": mercadolibre}
+SOURCES = {"vtex": vtex, "tiendas": tiendas, "mercadolibre": mercadolibre}

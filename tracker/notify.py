@@ -44,13 +44,17 @@ def format_alert(offer: dict, hits: list[tuple[str, str]], model_label: str,
         price += f" ({usd_money(offer['price'] / usd_rate)})"
     reasons = "\n".join(f"• {why}" for _, why in hits)
     extra = " (bundle)" if offer.get("bundle") else ""
+    if offer.get("condition") == "used":
+        extra += " (usada)"
+    seller = offer.get("seller") or ""
+    where = " — ".join(x for x in (offer["store"], "" if seller == offer["store"] else seller,
+                                   offer.get("location") or "") if x)
     plain = (f"{head}\n{model_label}{extra}: {price}\n"
-             f"{offer['title']}\n{offer['store']} — {offer['seller']} — {offer['location']}\n"
+             f"{offer['title']}\n{where}\n"
              f"{reasons}\n{offer['url']}")
     rich = (f"<b>{html.escape(head)}</b>\n<b>{html.escape(model_label + extra)}: "
             f"{price}</b>\n{html.escape(offer['title'])}\n"
-            f"<i>{html.escape(offer['store'])} — {html.escape(offer['seller'])} — "
-            f"{html.escape(offer['location'])}</i>\n{html.escape(reasons)}\n"
+            f"<i>{html.escape(where)}</i>\n{html.escape(reasons)}\n"
             f"<a href=\"{html.escape(offer['url'] or '')}\">Ver oferta</a>")
     return {"plain": plain, "html": rich, "level": level}
 

@@ -48,9 +48,42 @@
       "stores": {
         "Cetrogar": "https://www.cetrogar.com.ar",
         "Naldo":    "https://www.naldo.com.ar",
-        "On City":  "https://www.oncity.com"
+        "On City":  "https://www.oncity.com",
+        "Sony Store": "https://store.sony.com.ar",
+        "Carrefour": "https://www.carrefour.com.ar",
+        "Jumbo":    "https://www.jumbo.com.ar",
+        "Vstore":   "https://www.vstore.com.ar"
       },
       "queries": ["consola ps5", "playstation 5", "ps5 slim digital", "ps5 pro"]
+    },
+    "tiendas": {
+      "enabled": true,
+      "_comentario": "Tiendas sin VTEX: se leen los datos de producto (schema.org) de la página. No se puede simular el envío: 'entrega' dice cómo se consigue desde Córdoba y 'retiro' si tiene local en la provincia.",
+      "stores": {
+        "Córdoba Digital": {
+          "urls": ["https://www.cordobadigital.net/categoria/consolas-playstation"],
+          "entrega": "Local en 27 de Abril 180, Córdoba (y envío por Andreani)",
+          "retiro": "Córdoba Digital, 27 de Abril 180, Córdoba"
+        },
+        "Gorila Games": {
+          "urls": ["https://gorilagames.com/consolas-juegos-y-accesorios/consolas"],
+          "entrega": "Local en Félix Frías 1450, Córdoba",
+          "retiro": "Gorila Games, Félix Frías 1450, Córdoba"
+        },
+        "Space Gamer": {
+          "urls": ["https://spacegamer.com.ar/videojuegos/consolas"],
+          "entrega": "Local en Tucumán 127, Córdoba",
+          "retiro": "Space Gamer, Tucumán 127, Córdoba"
+        },
+        "Soy Gamer": {
+          "urls": ["https://soygamerargentina.com/consolas/playstation-5/"],
+          "entrega": "Tienda online (CABA), envío a todo el país"
+        },
+        "Game Center": {
+          "urls": ["https://gamecenterok.com/search/?q=ps5"],
+          "entrega": "Tienda online (Morón, Bs. As.), envío a todo el país"
+        }
+      }
     },
     "mercadolibre": {
       "enabled": true,

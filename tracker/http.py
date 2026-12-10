@@ -1,3 +1,4 @@
+import gzip
 import json
 import time
 import urllib.request
@@ -13,7 +14,11 @@ def request(url: str, data: bytes | None = None, headers: dict | None = None,
         try:
             req = urllib.request.Request(url, data=data, headers=h)
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
+                body = r.read()
+                # Algunas tiendas (Sony Store) mandan gzip aunque no lo pidamos.
+                if body[:2] == b"\x1f\x8b":
+                    body = gzip.decompress(body)
+                return body
         except Exception:
             if attempt == retries:
                 raise
