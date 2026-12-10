@@ -1,6 +1,127 @@
 {
  "alerts": [
   {
+   "channels": [],
+   "level": "pagina",
+   "model": "slim_digital",
+   "offer_id": "web:Space Gamer:https://spacegamer.com.ar/539594-videojuegos-consola-ps5-digital-825gb-bundle-gt7-astrobot",
+   "price": 1899000,
+   "reasons": [
+    "15% bajo el promedio del mercado ($2.242.500)"
+   ],
+   "rules": [
+    "promedio"
+   ],
+   "store": "Space Gamer",
+   "title": "Consola PS5 Digital 825GB Bundle GT7 + AstroBot",
+   "ts": "2026-12-10T20:06-03:00",
+   "url": "https://spacegamer.com.ar/539594-videojuegos-consola-ps5-digital-825gb-bundle-gt7-astrobot"
+  },
+  {
+   "channels": [],
+   "level": "pagina",
+   "model": "slim_digital",
+   "offer_id": "web:Space Gamer:https://spacegamer.com.ar/489870-videojuegos-ps5-consola-slim-digital-fortnite",
+   "price": 1800000,
+   "reasons": [
+    "20% bajo el promedio del mercado ($2.242.500)"
+   ],
+   "rules": [
+    "promedio"
+   ],
+   "store": "Space Gamer",
+   "title": "Consola Ps5 Slim Digital Fortnite",
+   "ts": "2026-12-10T20:06-03:00",
+   "url": "https://spacegamer.com.ar/489870-videojuegos-ps5-consola-slim-digital-fortnite"
+  },
+  {
+   "channels": [],
+   "level": "pagina",
+   "model": "slim_digital",
+   "offer_id": "web:Gorila Games:https://gorilagames.com/437094-regala-diversion-ps5-consola-playstation-5-slim-digital",
+   "price": 1843800,
+   "reasons": [
+    "18% bajo el promedio del mercado ($2.242.500)"
+   ],
+   "rules": [
+    "promedio"
+   ],
+   "store": "Gorila Games",
+   "title": "Consola Playstation 5 Slim Digital PS5",
+   "ts": "2026-12-10T20:06-03:00",
+   "url": "https://gorilagames.com/437094-regala-diversion-ps5-consola-playstation-5-slim-digital"
+  },
+  {
+   "channels": [],
+   "level": "pagina",
+   "model": "slim_digital",
+   "offer_id": "web:Gorila Games:https://gorilagames.com/609325-regala-diversion-ps5-consola-playstation-5-slim-digital-juegos-astro",
+   "price": 1971450,
+   "reasons": [
+    "12% bajo el promedio del mercado ($2.242.500)"
+   ],
+   "rules": [
+    "promedio"
+   ],
+   "store": "Gorila Games",
+   "title": "Consola Playstation 5 Slim Digital + Juegos PS5 Astro Bot y Gran Turismo 7",
+   "ts": "2026-12-10T20:06-03:00",
+   "url": "https://gorilagames.com/609325-regala-diversion-ps5-consola-playstation-5-slim-digital-juegos-astro"
+  },
+  {
+   "channels": [],
+   "level": "pagina",
+   "model": "pro",
+   "offer_id": "web:Córdoba Digital:https://www.cordobadigital.net/producto/sony-playstation-5-pro-2tb",
+   "price": 2863999,
+   "reasons": [
+    "18% bajo el promedio del mercado ($3.481.750)"
+   ],
+   "rules": [
+    "promedio"
+   ],
+   "store": "Córdoba Digital",
+   "title": "Sony PlayStation 5 Pro 2 TB",
+   "ts": "2026-12-10T20:06-03:00",
+   "url": "https://www.cordobadigital.net/producto/sony-playstation-5-pro-2tb"
+  },
+  {
+   "channels": [],
+   "level": "pagina",
+   "model": "slim_digital",
+   "offer_id": "web:Córdoba Digital:https://www.cordobadigital.net/producto/sony-playstation-5-digital-825gb",
+   "price": 1884999,
+   "reasons": [
+    "16% bajo el promedio del mercado ($2.242.500)"
+   ],
+   "rules": [
+    "promedio"
+   ],
+   "store": "Córdoba Digital",
+   "title": "Sony Playstation 5 Slim Digital 825gb",
+   "ts": "2026-12-10T20:06-03:00",
+   "url": "https://www.cordobadigital.net/producto/sony-playstation-5-digital-825gb"
+  },
+  {
+   "channels": [],
+   "level": "pagina",
+   "model": "slim_digital",
+   "offer_id": "vtex:Sony Store:2394:Sony B2C Argentina",
+   "price": 1999999,
+   "reasons": [
+    "11% bajo el promedio del mercado ($2.242.500)",
+    "6 cuotas sin interés de $333.333"
+   ],
+   "rules": [
+    "promedio",
+    "cuotas"
+   ],
+   "store": "Sony Store",
+   "title": "Consola PlayStation®5 edición digital con ASTRO BOT y Gran Turismo 7",
+   "ts": "2026-12-10T20:06-03:00",
+   "url": "https://store.sony.com.ar/ps5-bundle-digital-astrobot-granturismo/p"
+  },
+  {
    "channels": [
     "telegram"
    ],
@@ -95,30 +216,188 @@
    "max_price": null
   }
  },
+ "dolar": {
+  "casa": "blue",
+  "compra": 1650,
+  "fecha": "2026-12-10T21:02:00.000Z",
+  "usada": "venta",
+  "venta": 1670
+ },
+ "dolar_hist": {
+  "2026-12-10": 1670
+ },
+ "fuentes": {
+  "Carrefour": {
+   "error": null,
+   "ok": true,
+   "revisado": "2026-12-10T20:06-03:00",
+   "ultimo_ok": "2026-12-10T20:06-03:00"
+  },
+  "Cetrogar": {
+   "error": null,
+   "ok": true,
+   "revisado": "2026-12-10T20:06-03:00",
+   "ultimo_ok": "2026-12-10T20:06-03:00"
+  },
+  "Córdoba Digital": {
+   "error": null,
+   "ok": true,
+   "revisado": "2026-12-10T20:06-03:00",
+   "ultimo_ok": "2026-12-10T20:06-03:00"
+  },
+  "Game Center": {
+   "error": null,
+   "ok": true,
+   "revisado": "2026-12-10T20:06-03:00",
+   "ultimo_ok": "2026-12-10T20:06-03:00"
+  },
+  "Gorila Games": {
+   "error": null,
+   "ok": true,
+   "revisado": "2026-12-10T20:06-03:00",
+   "ultimo_ok": "2026-12-10T20:06-03:00"
+  },
+  "Jumbo": {
+   "error": null,
+   "ok": true,
+   "revisado": "2026-12-10T20:06-03:00",
+   "ultimo_ok": "2026-12-10T20:06-03:00"
+  },
+  "Naldo": {
+   "error": null,
+   "ok": true,
+   "revisado": "2026-12-10T20:06-03:00",
+   "ultimo_ok": "2026-12-10T20:06-03:00"
+  },
+  "On City": {
+   "error": null,
+   "ok": true,
+   "revisado": "2026-12-10T20:06-03:00",
+   "ultimo_ok": "2026-12-10T20:06-03:00"
+  },
+  "Sony Store": {
+   "error": null,
+   "ok": true,
+   "revisado": "2026-12-10T20:06-03:00",
+   "ultimo_ok": "2026-12-10T20:06-03:00"
+  },
+  "Soy Gamer": {
+   "error": null,
+   "ok": true,
+   "revisado": "2026-12-10T20:06-03:00",
+   "ultimo_ok": "2026-12-10T20:06-03:00"
+  },
+  "Space Gamer": {
+   "error": null,
+   "ok": true,
+   "revisado": "2026-12-10T20:06-03:00",
+   "ultimo_ok": "2026-12-10T20:06-03:00"
+  },
+  "Vstore": {
+   "error": null,
+   "ok": true,
+   "revisado": "2026-12-10T20:06-03:00",
+   "ultimo_ok": "2026-12-10T20:06-03:00"
+  }
+ },
  "market": {
   "pro": {
    "2026-12-10": {
-    "median": 4799999,
-    "min": 4799999,
-    "n": 1
+    "median": 3481750,
+    "min": 2863999,
+    "n": 6
    }
   },
   "slim_digital": {
    "2026-12-10": {
-    "median": 3219999,
-    "min": 3219999,
-    "n": 1
+    "median": 2242500,
+    "min": 1800000,
+    "n": 19
    }
   },
   "slim_standard": {
    "2026-12-10": {
-    "median": 2099999,
-    "min": 2099999,
-    "n": 2
+    "median": 2357500,
+    "min": 1978000,
+    "n": 19
    }
   }
  },
  "offers": {
+  "vtex:Carrefour:1774516:Demelf": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 12,
+   "delivery": {
+    "envio": {
+     "dias": 7,
+     "precio": 21940
+    },
+    "retiro": [],
+    "retiro_dias": null
+   },
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     3599998
+    ]
+   ],
+   "id": "vtex:Carrefour:1774516:Demelf",
+   "image": "https://carrefourar.vteximg.com.br/arquivos/ids/919265/image-9c25a8445b694e1d9e44cff806b33c0c.jpg?v=639232713531030000",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 4559998,
+   "location": "Envío $21.940, 7 días hábiles",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 3599998,
+   "seller": "Demelf",
+   "seller_id": "demelf394",
+   "sku": "304317",
+   "source": "vtex",
+   "store": "Carrefour",
+   "title": "Sony PlayStation 5 Digital Edition 825GB Slim + 2 Joysticks DualSense Originales",
+   "url": "https://www.carrefour.com.ar/sony-playstation-5-digital-edition-825gb-slim---2-joysticks-dualsense-originales-1774516/p",
+   "verified": true
+  },
+  "vtex:Carrefour:1774517:Demelf": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": {
+    "envio": {
+     "dias": 7,
+     "precio": 26705
+    },
+    "retiro": [],
+    "retiro_dias": null
+   },
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2399998
+    ]
+   ],
+   "id": "vtex:Carrefour:1774517:Demelf",
+   "image": "https://carrefourar.vteximg.com.br/arquivos/ids/919268/image-0e0414d9ed2745c5a079f6de6db3881c.jpg?v=639233554365070000",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 3039998,
+   "location": "Envío $26.705, 7 días hábiles",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2399998,
+   "seller": "Demelf",
+   "seller_id": "demelf394",
+   "sku": "304318",
+   "source": "vtex",
+   "store": "Carrefour",
+   "title": "Sony PlayStation 5 Digital Edition 825GB Slim con 1 Joystick DualSense Original",
+   "url": "https://www.carrefour.com.ar/sony-playstation-5-digital-edition-825gb-slim-con-1-joystick-dualsense-original-1774517/p",
+   "verified": true
+  },
   "vtex:Frávega:990314172:Gabriel Panaccio": {
    "active": false,
    "bundle": false,
@@ -382,7 +661,7 @@
    ],
    "id": "vtex:Naldo:48424:Naldo Lombardi SA Arg",
    "image": "https://naldoar.vteximg.com.br/arquivos/ids/223168/PS5_E_BNDL_GT7_AB_GME_RNDR_LT_PROD_RGB_LATAM_MIB_250822.jpg?v=639161977180170000",
-   "last_seen": "2026-12-10T14:48-03:00",
+   "last_seen": "2026-12-10T20:06-03:00",
    "list_price": 2999998,
    "location": "Retiro en Lorenzo Barcala, Córdoba y 13 más (inmediato) · Envío $16.058, 5 días hábiles",
    "model": "slim_standard",
@@ -404,7 +683,7 @@
    "csi": 6,
    "delivery": {
     "envio": {
-     "dias": 1,
+     "dias": 2,
      "precio": 16999
     },
     "retiro": [
@@ -429,9 +708,9 @@
    ],
    "id": "vtex:On City:134675:On City",
    "image": "https://aremsaprod.vteximg.com.br/arquivos/ids/1249069/157505_01.jpg?v=639317565743500000",
-   "last_seen": "2026-12-10T14:48-03:00",
+   "last_seen": "2026-12-10T20:06-03:00",
    "list_price": 2099999,
-   "location": "Retiro en Rivera Indarte 175, Córdoba y 8 más (inmediato) · Envío $16.999, 1 día hábil",
+   "location": "Retiro en Rivera Indarte 175, Córdoba y 8 más (inmediato) · Envío $16.999, 2 días hábiles",
    "model": "slim_standard",
    "months_used": null,
    "price": 2099999,
@@ -466,7 +745,7 @@
    ],
    "id": "vtex:On City:153313:MaxiHome",
    "image": "https://aremsaprod.vteximg.com.br/arquivos/ids/1355779/image-b4c9d9a792288f05e21ca7814283db800.jpg?v=639229320090570000",
-   "last_seen": "2026-12-10T14:48-03:00",
+   "last_seen": "2026-12-10T20:06-03:00",
    "list_price": 5178583,
    "location": "Envío gratis, 6 días hábiles",
    "model": "slim_digital",
@@ -480,12 +759,1296 @@
    "title": "PlayStation PS5 Slim digital 825GB",
    "url": "https://www.oncity.com/playstation-ps5-slim-digital-825gb-153313/p",
    "verified": true
+  },
+  "vtex:Sony Store:2394:Sony B2C Argentina": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 6,
+   "delivery": {
+    "envio": {
+     "dias": 4,
+     "precio": 15999
+    },
+    "retiro": [],
+    "retiro_dias": null
+   },
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     1999999
+    ]
+   ],
+   "id": "vtex:Sony Store:2394:Sony B2C Argentina",
+   "image": "https://arsonyb2c.vteximg.com.br/arquivos/ids/371838/PS5-HW-GT7-ASTRO_DIG_ARG-CFI-2115-2.jpg?v=639221581506630000",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2399999,
+   "location": "Envío $15.999, 4 días hábiles",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 1999999,
+   "seller": "Sony B2C Argentina",
+   "seller_id": "1",
+   "sku": "3484",
+   "source": "vtex",
+   "store": "Sony Store",
+   "title": "Consola PlayStation®5 edición digital con ASTRO BOT y Gran Turismo 7",
+   "url": "https://store.sony.com.ar/ps5-bundle-digital-astrobot-granturismo/p",
+   "verified": true
+  },
+  "vtex:Sony Store:2395:Sony B2C Argentina": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 6,
+   "delivery": {
+    "envio": {
+     "dias": 4,
+     "precio": 15999
+    },
+    "retiro": [],
+    "retiro_dias": null
+   },
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2099999
+    ]
+   ],
+   "id": "vtex:Sony Store:2395:Sony B2C Argentina",
+   "image": "https://arsonyb2c.vteximg.com.br/arquivos/ids/369564/PS5-HW-2015--CFI-2015B01X--DIGITAL-GT7-ASTRO-3.png?v=638999380041870000",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2499999,
+   "location": "Envío $15.999, 4 días hábiles",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2099999,
+   "seller": "Sony B2C Argentina",
+   "seller_id": "1",
+   "sku": "3485",
+   "source": "vtex",
+   "store": "Sony Store",
+   "title": "Consola PlayStation®5 edición estandar con ASTRO BOT y Gran Turismo 7",
+   "url": "https://store.sony.com.ar/ps5-slim-estandar-con-gt7-astro-bot/p",
+   "verified": true
+  },
+  "web:Córdoba Digital:https://www.cordobadigital.net/producto/sony-playstation-5-digital-825gb": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": {
+    "envio": null,
+    "retiro": [
+     "Córdoba Digital, 27 de Abril 180, Córdoba"
+    ],
+    "retiro_dias": null
+   },
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     1884999
+    ]
+   ],
+   "id": "web:Córdoba Digital:https://www.cordobadigital.net/producto/sony-playstation-5-digital-825gb",
+   "image": "https://6weoa5xmoylnh9pt.public.blob.vercel-storage.com/productos/sony-playstation-5-digital-825gb-219468c4e7887a1b6d485977.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 1884999,
+   "location": "Local en 27 de Abril 180, Córdoba (y envío por Andreani)",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 1884999,
+   "seller": "Córdoba Digital",
+   "source": "tiendas",
+   "store": "Córdoba Digital",
+   "title": "Sony Playstation 5 Slim Digital 825gb",
+   "url": "https://www.cordobadigital.net/producto/sony-playstation-5-digital-825gb",
+   "verified": true
+  },
+  "web:Córdoba Digital:https://www.cordobadigital.net/producto/sony-playstation-5-pro-2tb": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": {
+    "envio": null,
+    "retiro": [
+     "Córdoba Digital, 27 de Abril 180, Córdoba"
+    ],
+    "retiro_dias": null
+   },
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2863999
+    ]
+   ],
+   "id": "web:Córdoba Digital:https://www.cordobadigital.net/producto/sony-playstation-5-pro-2tb",
+   "image": "https://6weoa5xmoylnh9pt.public.blob.vercel-storage.com/productos/sony-playstation-5-pro-2tb-48e188acf27629e9930c2de3.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2863999,
+   "location": "Local en 27 de Abril 180, Córdoba (y envío por Andreani)",
+   "model": "pro",
+   "months_used": null,
+   "price": 2863999,
+   "seller": "Córdoba Digital",
+   "source": "tiendas",
+   "store": "Córdoba Digital",
+   "title": "Sony PlayStation 5 Pro 2 TB",
+   "url": "https://www.cordobadigital.net/producto/sony-playstation-5-pro-2tb",
+   "verified": true
+  },
+  "web:Córdoba Digital:https://www.cordobadigital.net/producto/sony-playstation-5-slim-1tb-lectora": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": {
+    "envio": null,
+    "retiro": [
+     "Córdoba Digital, 27 de Abril 180, Córdoba"
+    ],
+    "retiro_dias": null
+   },
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     1978000
+    ]
+   ],
+   "id": "web:Córdoba Digital:https://www.cordobadigital.net/producto/sony-playstation-5-slim-1tb-lectora",
+   "image": "https://6weoa5xmoylnh9pt.public.blob.vercel-storage.com/productos/sony-playstation-5-slim-1tb-standard-c-lectora-8a0426c55ced0fbabe4aeb2a.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 1978000,
+   "location": "Local en 27 de Abril 180, Córdoba (y envío por Andreani)",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 1978000,
+   "seller": "Córdoba Digital",
+   "source": "tiendas",
+   "store": "Córdoba Digital",
+   "title": "Sony PlayStation 5 Slim 1 TB Standard con lectora",
+   "url": "https://www.cordobadigital.net/producto/sony-playstation-5-slim-1tb-lectora",
+   "verified": true
+  },
+  "web:Game Center:https://gamecenterok.com/productos/preventa-ps5-slim-digital-wolverine": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2785000
+    ]
+   ],
+   "id": "web:Game Center:https://gamecenterok.com/productos/preventa-ps5-slim-digital-wolverine",
+   "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/consola-wolverine-e3ca93b5ae01da10a817902197863422-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2785000,
+   "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2785000,
+   "seller": "Game Center",
+   "source": "tiendas",
+   "store": "Game Center",
+   "title": "PS5 SLIM DIGITAL - WOLVERINE BATTLE YELLOW (A PEDIDO)",
+   "url": "https://gamecenterok.com/productos/preventa-ps5-slim-digital-wolverine/",
+   "verified": true
+  },
+  "web:Game Center:https://gamecenterok.com/productos/ps5-fat-standard-reacondicionada": {
+   "active": true,
+   "bundle": false,
+   "condition": "used",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2285000
+    ]
+   ],
+   "id": "web:Game Center:https://gamecenterok.com/productos/ps5-fat-standard-reacondicionada",
+   "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/generated-image-0-26-4574557093af52d08117702538995597-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2285000,
+   "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
+   "model": "standard",
+   "months_used": null,
+   "price": 2285000,
+   "seller": "Game Center",
+   "source": "tiendas",
+   "store": "Game Center",
+   "title": "PS5 FAT STANDARD REACONDICIONADA",
+   "url": "https://gamecenterok.com/productos/ps5-fat-standard-reacondicionada/",
+   "verified": true
+  },
+  "web:Game Center:https://gamecenterok.com/productos/ps5-pro-2tb-gta-vi": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     4395000
+    ]
+   ],
+   "id": "web:Game Center:https://gamecenterok.com/productos/ps5-pro-2tb-gta-vi",
+   "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/ps5-pro-gta-vi-1-a910bd1bbf7db6bc4717944914540555-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 4395000,
+   "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
+   "model": "pro",
+   "months_used": null,
+   "price": 4395000,
+   "seller": "Game Center",
+   "source": "tiendas",
+   "store": "Game Center",
+   "title": "PS5 PRO 2TB + GTA VI",
+   "url": "https://gamecenterok.com/productos/ps5-pro-2tb-gta-vi/",
+   "verified": true
+  },
+  "web:Game Center:https://gamecenterok.com/productos/ps5-pro-digital-2-tb-a-pedido": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     4285000
+    ]
+   ],
+   "id": "web:Game Center:https://gamecenterok.com/productos/ps5-pro-digital-2-tb-a-pedido",
+   "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/740016be-b7ed-4d85-911e-58cdb7668947-4992d3a6ba21bcac5917768972005288-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 4285000,
+   "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
+   "model": "pro",
+   "months_used": null,
+   "price": 4285000,
+   "seller": "Game Center",
+   "source": "tiendas",
+   "store": "Game Center",
+   "title": "PS5 PRO DIGITAL 2 TB",
+   "url": "https://gamecenterok.com/productos/ps5-pro-digital-2-tb-a-pedido/",
+   "verified": true
+  },
+  "web:Game Center:https://gamecenterok.com/productos/ps5-slim-con-lectora-astro-bot-y-gran-turismo-7-a-pedido": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2930000
+    ]
+   ],
+   "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-con-lectora-astro-bot-y-gran-turismo-7-a-pedido",
+   "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/playstation-5-slim-con-lectora-gran-turismo-y-astro-bot-29309aded55f5af46b17829369297196-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2930000,
+   "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2930000,
+   "seller": "Game Center",
+   "source": "tiendas",
+   "store": "Game Center",
+   "title": "PS5 SLIM CON LECTORA + ASTRO BOT Y GRAN TURISMO 7",
+   "url": "https://gamecenterok.com/productos/ps5-slim-con-lectora-astro-bot-y-gran-turismo-7-a-pedido/",
+   "verified": true
+  },
+  "web:Game Center:https://gamecenterok.com/productos/ps5-slim-digital-825gb-a-pedido": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2572000
+    ]
+   ],
+   "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-digital-825gb-a-pedido",
+   "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/ps5-slim-digital-1-e4c443e7e1be24757317773060346841-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2572000,
+   "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2572000,
+   "seller": "Game Center",
+   "source": "tiendas",
+   "store": "Game Center",
+   "title": "PS5 SLIM DIGITAL 825GB",
+   "url": "https://gamecenterok.com/productos/ps5-slim-digital-825gb-a-pedido/",
+   "verified": true
+  },
+  "web:Game Center:https://gamecenterok.com/productos/ps5-slim-digital-825gb-gta-vi": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2681000
+    ]
+   ],
+   "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-digital-825gb-gta-vi",
+   "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/ps5-slim-digital-gta-vi-1-fa5d9a63160afb724d17932374637378-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2681000,
+   "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2681000,
+   "seller": "Game Center",
+   "source": "tiendas",
+   "store": "Game Center",
+   "title": "PS5 SLIM DIGITAL 825GB + GTA VI",
+   "url": "https://gamecenterok.com/productos/ps5-slim-digital-825gb-gta-vi/",
+   "verified": true
+  },
+  "web:Game Center:https://gamecenterok.com/productos/ps5-slim-digital-825gb-reacondicionada": {
+   "active": true,
+   "bundle": false,
+   "condition": "used",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2430000
+    ]
+   ],
+   "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-digital-825gb-reacondicionada",
+   "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/ps5-slim-digital-825gb-84528a62ab2c0d7b0d17861357996785-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2430000,
+   "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2430000,
+   "seller": "Game Center",
+   "source": "tiendas",
+   "store": "Game Center",
+   "title": "PS5 SLIM DIGITAL 825GB REACONDICIONADA",
+   "url": "https://gamecenterok.com/productos/ps5-slim-digital-825gb-reacondicionada/",
+   "verified": true
+  },
+  "web:Game Center:https://gamecenterok.com/productos/ps5-slim-digital-reacondicionada-3-juegos-digitales-de-regalo": {
+   "active": true,
+   "bundle": false,
+   "condition": "used",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2430000
+    ]
+   ],
+   "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-digital-reacondicionada-3-juegos-digitales-de-regalo",
+   "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/e2c03d00-faea-407f-af07-6d1f88094723-050fda6c6ec585abeb17768975587822-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2430000,
+   "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2430000,
+   "seller": "Game Center",
+   "source": "tiendas",
+   "store": "Game Center",
+   "title": "PS5 SLIM DIGITAL 1TB REACONDICIONADA (SIN CAJA)",
+   "url": "https://gamecenterok.com/productos/ps5-slim-digital-reacondicionada-3-juegos-digitales-de-regalo/",
+   "verified": true
+  },
+  "web:Game Center:https://gamecenterok.com/productos/ps5-slim-standard": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2786000
+    ]
+   ],
+   "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-standard",
+   "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/generated-image-0-27-c19dbbe7bbf107763417702543461813-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2786000,
+   "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2786000,
+   "seller": "Game Center",
+   "source": "tiendas",
+   "store": "Game Center",
+   "title": "PS5 SLIM STANDARD",
+   "url": "https://gamecenterok.com/productos/ps5-slim-standard/",
+   "verified": true
+  },
+  "web:Game Center:https://gamecenterok.com/productos/ps5-slim-standard-gta-vi": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2896000
+    ]
+   ],
+   "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-standard-gta-vi",
+   "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/ps5-slim-con-lectora-gta-vi-1-9c0af65cb96167f8c017932351446602-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2896000,
+   "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2896000,
+   "seller": "Game Center",
+   "source": "tiendas",
+   "store": "Game Center",
+   "title": "PS5 SLIM STANDARD + GTA VI",
+   "url": "https://gamecenterok.com/productos/ps5-slim-standard-gta-vi/",
+   "verified": true
+  },
+  "web:Game Center:https://gamecenterok.com/productos/ps5-slim-standard-reacondicionada1": {
+   "active": true,
+   "bundle": false,
+   "condition": "used",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2572000
+    ]
+   ],
+   "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-standard-reacondicionada1",
+   "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/generated-image-0-28-1-35f6754ad0c897c27917702542787867-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2572000,
+   "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2572000,
+   "seller": "Game Center",
+   "source": "tiendas",
+   "store": "Game Center",
+   "title": "PS5 SLIM STANDARD - REACONDICIONADA - SIN CAJA",
+   "url": "https://gamecenterok.com/productos/ps5-slim-standard-reacondicionada1/",
+   "verified": true
+  },
+  "web:Gorila Games:https://gorilagames.com/437094-regala-diversion-ps5-consola-playstation-5-slim-digital": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": {
+    "envio": null,
+    "retiro": [
+     "Gorila Games, Félix Frías 1450, Córdoba"
+    ],
+    "retiro_dias": null
+   },
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     1843800
+    ]
+   ],
+   "id": "web:Gorila Games:https://gorilagames.com/437094-regala-diversion-ps5-consola-playstation-5-slim-digital",
+   "image": "https://gorilagames.com/img/Public/1019/55423b79-producto-consola-playstation-ps5-edicion-.jpg",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 1843800,
+   "location": "Local en Félix Frías 1450, Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 1843800,
+   "seller": "Gorila Games",
+   "source": "tiendas",
+   "store": "Gorila Games",
+   "title": "Consola Playstation 5 Slim Digital PS5",
+   "url": "https://gorilagames.com/437094-regala-diversion-ps5-consola-playstation-5-slim-digital",
+   "verified": true
+  },
+  "web:Gorila Games:https://gorilagames.com/540120-regala-diversion-ps5-consola-pro-playstation-2tb": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": {
+    "envio": null,
+    "retiro": [
+     "Gorila Games, Félix Frías 1450, Córdoba"
+    ],
+    "retiro_dias": null
+   },
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     3271200
+    ]
+   ],
+   "id": "web:Gorila Games:https://gorilagames.com/540120-regala-diversion-ps5-consola-pro-playstation-2tb",
+   "image": "https://gorilagames.com/img/Public/1019/54247-producto-ps5-pro-playstation-gorila-games-01.jpg",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 3271200,
+   "location": "Local en Félix Frías 1450, Córdoba",
+   "model": "pro",
+   "months_used": null,
+   "price": 3271200,
+   "seller": "Gorila Games",
+   "source": "tiendas",
+   "store": "Gorila Games",
+   "title": "Consola PS5 Pro Playstation 2TB",
+   "url": "https://gorilagames.com/540120-regala-diversion-ps5-consola-pro-playstation-2tb",
+   "verified": true
+  },
+  "web:Gorila Games:https://gorilagames.com/609325-regala-diversion-ps5-consola-playstation-5-slim-digital-juegos-astro": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": {
+    "envio": null,
+    "retiro": [
+     "Gorila Games, Félix Frías 1450, Córdoba"
+    ],
+    "retiro_dias": null
+   },
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     1971450
+    ]
+   ],
+   "id": "web:Gorila Games:https://gorilagames.com/609325-regala-diversion-ps5-consola-playstation-5-slim-digital-juegos-astro",
+   "image": "https://gorilagames.com/img/Public/1019/5c73fb52-producto-consola-ps5-gran-turismo-astro-b.jpg",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 1971450,
+   "location": "Local en Félix Frías 1450, Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 1971450,
+   "seller": "Gorila Games",
+   "source": "tiendas",
+   "store": "Gorila Games",
+   "title": "Consola Playstation 5 Slim Digital + Juegos PS5 Astro Bot y Gran Turismo 7",
+   "url": "https://gorilagames.com/609325-regala-diversion-ps5-consola-playstation-5-slim-digital-juegos-astro",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-pro-digital-2-tb": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     3622500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-pro-digital-2-tb",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/81e793dc8317a3dbc3534ed3f242c418-906ec0072ff8442e9217846654378264-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 3622500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "pro",
+   "months_used": null,
+   "price": 3622500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola Playstation 5 PRO Digital 2 TB",
+   "url": "https://soygamerargentina.com/productos/consola-playstation-5-pro-digital-2-tb/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2300000
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/7a03db1c2b00f1fac2f67c8e4e57414b-39bf8a12caa587fb9a17846653235669-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2300000,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2300000,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola Playstation 5 SLIM con lectora",
+   "url": "https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-dualsense-adicional": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2449500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-dualsense-adicional",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/a424ded436368e3f9f10da14c23acc85-aada8061832e68bfd417846653850788-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2449500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2449500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola Playstation 5 SLIM con lectora + Dualsense Adicional",
+   "url": "https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-dualsense-adicional/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-god-of-war-ragnarok-ps5-fisico": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2357500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-god-of-war-ragnarok-ps5-fisico",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/ee149132bdf30f032301328a5ce544d5-d1308856e9cc7b9c3117846653998250-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2357500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2357500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola Playstation 5 SLIM con lectora + God Of War Ragnarok Ps5 (FISICO)",
+   "url": "https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-god-of-war-ragnarok-ps5-fisico/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-juego-a-eleccion": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2438000
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-juego-a-eleccion",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/d45b6d92e35ff59d3f5a1861e431d581-f461ee96381f8be9fd17846657744802-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2438000,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2438000,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola Playstation 5 SLIM con lectora + Juego a elección",
+   "url": "https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-juego-a-eleccion/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-returnal-ratchet-and-clank-fisicos": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2357500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-returnal-ratchet-and-clank-fisicos",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/3f194fbcc671d39373d095ac1e4aab4d-21fcad0531dc1f9bde17846653958786-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2357500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2357500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola Playstation 5 SLIM con lectora + Returnal + Ratchet and Clank (FISICOS)",
+   "url": "https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-returnal-ratchet-and-clank-fisicos/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-spiderman-2-digital": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2357500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-spiderman-2-digital",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/08fdf1038af7dd3070bdcd18922e23b2-9ed72a09b781bdc55417846653168581-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2357500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2357500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola Playstation 5 SLIM con lectora + Spiderman 2 (DIGITAL)",
+   "url": "https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-spiderman-2-digital/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-voucher-astro-bot": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2357500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-voucher-astro-bot",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/d0289d83a92c41c7c908b9eb17e1847d-138babca7666b2a80317846655372103-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2357500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2357500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola Playstation 5 SLIM con lectora + Voucher Astro Bot",
+   "url": "https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-voucher-astro-bot/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2185000
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/f42a598c49e036e0a961be8417e59532-603607e197abc33e3b17846658540447-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2185000,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2185000,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola Playstation 5 SLIM DIGITAL 825GB",
+   "url": "https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-astro-bot-voucher": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2242500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-astro-bot-voucher",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/2c5ebdc7a7c16066b6783fcf0a4ff219-747b3383f68074430917846658580209-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2242500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2242500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola Playstation 5 SLIM DIGITAL 825GB + Astro Bot (Voucher)",
+   "url": "https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-astro-bot-voucher/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-gran-turismo-7-astro-bot-voucher": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2277000
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-gran-turismo-7-astro-bot-voucher",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/7251081c065494430501314dfb0190cc-084e3e388c92b5979b17846658658695-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2277000,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2277000,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola Playstation 5 SLIM DIGITAL 825GB + Gran Turismo 7 + Astro Bot (Voucher)",
+   "url": "https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-gran-turismo-7-astro-bot-voucher/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-returnal-ratchet-and-clank-vouchers": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2242500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-returnal-ratchet-and-clank-vouchers",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/08c48adc90c8525f8ca1f8d727b5780c-cc91f9f7976d4f6e8517846658617392-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2242500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2242500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola Playstation 5 SLIM DIGITAL 825GB + Returnal + Ratchet and clank (Vouchers)",
+   "url": "https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-returnal-ratchet-and-clank-vouchers/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-spiderman-2-digital": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2242500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-spiderman-2-digital",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/b2d8691625fff803b6ddcdcfe38d9ac4-3ab51510417a9f01c117846658695553-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2242500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2242500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola Playstation 5 SLIM DIGITAL 825GB + Spiderman 2 (DIGITAL)",
+   "url": "https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-spiderman-2-digital/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-fc-27-fisico-dzju0": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2357500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-fc-27-fisico-dzju0",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/sony-consola-ps5-con-lectora-fc27-ps5-fisico-4c70f095a06efac1fa17903564673737-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2357500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2357500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola PS5 slim con lectora + FC 27 (FISICO)",
+   "url": "https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-fc-27-fisico-dzju0/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-gta-6-fisico-1rq9p": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2438000
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-gta-6-fisico-1rq9p",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/sony-consola-ps5-slim-con-lectora-gta-vi-fisico-6c9aa3dc091bab192817948563115666-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2438000,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2438000,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola PS5 slim con lectora + GTA 6 (FISICO)",
+   "url": "https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-gta-6-fisico-1rq9p/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-marvel-tokon-fisico-rq79w": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2357500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-marvel-tokon-fisico-rq79w",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/producto-ps5-slim-lectora-3327-0d42bfe8b8c2fbab7017969158030302-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2357500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2357500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola PS5 slim con lectora + Marvel Tokon (FISICO)",
+   "url": "https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-marvel-tokon-fisico-rq79w/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-voucher-fortnite": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2357500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-voucher-fortnite",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/8a32bb2c31c6f6d31bbb0c574438315e-60026a627d174637b617846658054624-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2357500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2357500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola PS5 slim con lectora + VOUCHER Fortnite",
+   "url": "https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-voucher-fortnite/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-voucher-fortnite1": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2357500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-voucher-fortnite1",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/77a4e2b46279eab97c08db960a9c8cc1-ee65735ea2d8e3e0f017846658098539-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2357500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2357500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola PS5 slim con lectora + VOUCHER Fortnite",
+   "url": "https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-voucher-fortnite1/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-digital-825gb-fc-27-digital": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2242500
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-digital-825gb-fc-27-digital",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/sony-consola-ps5-slim-digital-digital-fc27-ps5-825gb-de11786a6edc4f30f917903564929318-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2242500,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2242500,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola PS5 Slim DIGITAL 825GB + FC 27 (DIGITAL)",
+   "url": "https://soygamerargentina.com/productos/consola-ps5-slim-digital-825gb-fc-27-digital/",
+   "verified": true
+  },
+  "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-digital-825gb-gta-6-fisico-uu3rp": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": null,
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     2300000
+    ]
+   ],
+   "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-digital-825gb-gta-6-fisico-uu3rp",
+   "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/sony-consola-ps5-slim-digital-gta-vi-fisico-7f045dc7bacf49c63f17948562586484-480-0.webp",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 2300000,
+   "location": "Tienda online (CABA), envío a todo el país",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2300000,
+   "seller": "Soy Gamer",
+   "source": "tiendas",
+   "store": "Soy Gamer",
+   "title": "Consola PS5 Slim DIGITAL 825GB + GTA 6 (FISICO)",
+   "url": "https://soygamerargentina.com/productos/consola-ps5-slim-digital-825gb-gta-6-fisico-uu3rp/",
+   "verified": true
+  },
+  "web:Space Gamer:https://spacegamer.com.ar/485525-videojuegos-ps5-consola-sony-playstation-pro-2tb-digital": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": {
+    "envio": null,
+    "retiro": [
+     "Space Gamer, Tucumán 127, Córdoba"
+    ],
+    "retiro_dias": null
+   },
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     3341000
+    ]
+   ],
+   "id": "web:Space Gamer:https://spacegamer.com.ar/485525-videojuegos-ps5-consola-sony-playstation-pro-2tb-digital",
+   "image": "https://spacegamer.com.ar/img/Public/1058/64607-producto-51dfg52k-cl-ac-uf894-1000-ql80.jpg",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 3341000,
+   "location": "Local en Tucumán 127, Córdoba",
+   "model": "pro",
+   "months_used": null,
+   "price": 3341000,
+   "seller": "Space Gamer",
+   "source": "tiendas",
+   "store": "Space Gamer",
+   "title": "Consola Sony Playstation Ps5 Pro 2Tb Digital",
+   "url": "https://spacegamer.com.ar/485525-videojuegos-ps5-consola-sony-playstation-pro-2tb-digital",
+   "verified": true
+  },
+  "web:Space Gamer:https://spacegamer.com.ar/489870-videojuegos-ps5-consola-slim-digital-fortnite": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 1,
+   "delivery": {
+    "envio": null,
+    "retiro": [
+     "Space Gamer, Tucumán 127, Córdoba"
+    ],
+    "retiro_dias": null
+   },
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     1800000
+    ]
+   ],
+   "id": "web:Space Gamer:https://spacegamer.com.ar/489870-videojuegos-ps5-consola-slim-digital-fortnite",
+   "image": "https://spacegamer.com.ar/img/Public/1058/bf480417-producto-ps4.jpg",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 1800000,
+   "location": "Local en Tucumán 127, Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 1800000,
+   "seller": "Space Gamer",
+   "source": "tiendas",
+   "store": "Space Gamer",
+   "title": "Consola Ps5 Slim Digital Fortnite",
+   "url": "https://spacegamer.com.ar/489870-videojuegos-ps5-consola-slim-digital-fortnite",
+   "verified": true
+  },
+  "web:Space Gamer:https://spacegamer.com.ar/539594-videojuegos-consola-ps5-digital-825gb-bundle-gt7-astrobot": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "delivery": {
+    "envio": null,
+    "retiro": [
+     "Space Gamer, Tucumán 127, Córdoba"
+    ],
+    "retiro_dias": null
+   },
+   "first_seen": "2026-12-10T20:06-03:00",
+   "history": [
+    [
+     "2026-12-10T20:06-03:00",
+     1899000
+    ]
+   ],
+   "id": "web:Space Gamer:https://spacegamer.com.ar/539594-videojuegos-consola-ps5-digital-825gb-bundle-gt7-astrobot",
+   "image": "https://spacegamer.com.ar/img/Public/1058/2694-producto-ps5digital.jpg",
+   "last_seen": "2026-12-10T20:06-03:00",
+   "list_price": 1899000,
+   "location": "Local en Tucumán 127, Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 1899000,
+   "seller": "Space Gamer",
+   "source": "tiendas",
+   "store": "Space Gamer",
+   "title": "Consola PS5 Digital 825GB Bundle GT7 + AstroBot",
+   "url": "https://spacegamer.com.ar/539594-videojuegos-consola-ps5-digital-825gb-bundle-gt7-astrobot",
+   "verified": true
   }
  },
+ "presupuesto": {
+  "_comentario": "Tope en dólares para todos los modelos: avisa si el precio en pesos, pasado a dólares, entra.",
+  "cerca_pct": 10,
+  "cotizacion": "venta",
+  "dolar": "blue",
+  "usd_disponible": 800,
+  "usd_max": 900
+ },
  "references": {
-  "pro": 4799999,
-  "slim_digital": 3219999,
-  "slim_standard": 2099999,
+  "pro": 3481750,
+  "slim_digital": 2242500,
+  "slim_standard": 2357500,
   "standard": null
  },
  "sent": {
@@ -493,7 +2056,16 @@
   "vtex:Frávega:990699617:Frávega|cuotas|1899999": "2026-12-10T13:05-03:00",
   "vtex:Frávega:990699617:Frávega|promedio|1899999": "2026-12-10T13:05-03:00",
   "vtex:Frávega:990793553:Demelf|cuotas|2499999": "2026-12-10T13:05-03:00",
-  "vtex:On City:153313:MaxiHome|cuotas|3219999": "2026-12-10T14:48-03:00"
+  "vtex:On City:153313:MaxiHome|cuotas|3219999": "2026-12-10T14:48-03:00",
+  "vtex:Sony Store:2394:Sony B2C Argentina|cuotas|1999999": "2026-12-10T20:06-03:00",
+  "vtex:Sony Store:2394:Sony B2C Argentina|promedio|1999999": "2026-12-10T20:06-03:00",
+  "web:Córdoba Digital:https://www.cordobadigital.net/producto/sony-playstation-5-digital-825gb|promedio|1884999": "2026-12-10T20:06-03:00",
+  "web:Córdoba Digital:https://www.cordobadigital.net/producto/sony-playstation-5-pro-2tb|promedio|2863999": "2026-12-10T20:06-03:00",
+  "web:Gorila Games:https://gorilagames.com/437094-regala-diversion-ps5-consola-playstation-5-slim-digital|promedio|1843800": "2026-12-10T20:06-03:00",
+  "web:Gorila Games:https://gorilagames.com/609325-regala-diversion-ps5-consola-playstation-5-slim-digital-juegos-astro|promedio|1971450": "2026-12-10T20:06-03:00",
+  "web:Space Gamer:https://spacegamer.com.ar/489870-videojuegos-ps5-consola-slim-digital-fortnite|promedio|1800000": "2026-12-10T20:06-03:00",
+  "web:Space Gamer:https://spacegamer.com.ar/539594-videojuegos-consola-ps5-digital-825gb-bundle-gt7-astrobot|promedio|1899000": "2026-12-10T20:06-03:00"
  },
- "updated": "2026-12-10T14:48-03:00"
+ "ultimo_resumen": "2026-12-10T20:06-03:00",
+ "updated": "2026-12-10T20:06-03:00"
 }
