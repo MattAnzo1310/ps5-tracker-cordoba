@@ -9,7 +9,7 @@ import argparse
 import json
 import os
 
-from . import store
+from . import dolar, store
 from .notify import format_alert, send
 from .rules import evaluate
 from .sources import SOURCES
@@ -39,16 +39,20 @@ def run(dry_run: bool = False, found: list[dict] | None = None,
     store.update_market(db, ts)
     window = cfg["avg_window_days"]
     refs = {m: store.reference_price(db, m, ts, window) for m in cfg["models"]}
+    usd_rate = dolar.update(db, cfg.get("presupuesto") or {}, ts.date().isoformat()) \
+        if cfg.get("presupuesto") else None
+    if usd_rate:
+        print(f"[dolar] {db['dolar']['casa']} {db['dolar']['usada']}: ${usd_rate}")
 
     n_alerts = 0
     for o in found:
-        hits = evaluate(o, previous.get(o["id"]), refs.get(o["model"]), refs.get(o["model"]), cfg)
+        hits = evaluate(o, previous.get(o["id"]), refs.get(o["model"]), refs.get(o["model"]), cfg, usd_rate)
         # Un aviso por oferta, regla y precio: si el precio vuelve a bajar, avisa de nuevo.
         hits = [h for h in hits if f"{o['id']}|{h[0]}|{o['price']}" not in db["sent"]]
         if not hits:
             continue
         label = cfg["models"].get(o["model"], {}).get("label", o["model"])
-        msg = format_alert(o, hits, label)
+        msg = format_alert(o, hits, label, usd_rate)
         # En la primera corrida no hay historia: registramos sin molestar.
         channels = [] if (first_run or dry_run) else send(msg)
         if dry_run:
@@ -69,6 +73,7 @@ def run(dry_run: bool = False, found: list[dict] | None = None,
     db["config"] = {m: {k: c.get(k) for k in ("label", "alert", "max_price", "below_avg_pct")}
                     for m, c in cfg["models"].items()}
     db["references"] = refs
+    db["presupuesto"] = cfg.get("presupuesto")
     if not dry_run:
         store.save(db, db_path)
     print(f"Listo: {len(found)} ofertas activas, {n_alerts} avisos"
@@ -86,7 +91,7 @@ def send_test() -> list[str]:
         "seller": "Vendedor", "location": "Retiro en Córdoba", "url": "https://example.com",
         "bundle": False}
     msg = format_alert(sample, [("prueba", "Mensaje de prueba: si lo ves, los avisos funcionan")],
-                       "Prueba del tracker")
+                       "Prueba del tracker", (db.get("dolar") or {}).get("venta"))
     channels = send(msg)
     print("Enviado por: " + (", ".join(channels) if channels else "ningún canal configurado"))
     return channels

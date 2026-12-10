@@ -5,12 +5,32 @@ def money(v: int | float) -> str:
     return "$" + f"{v:,.0f}".replace(",", ".")
 
 
+def usd_money(v: int | float) -> str:
+    return "US$ " + f"{v:,.0f}".replace(",", ".")
+
+
+def budget_hit(price: int, usd_rate: float | None, cfg: dict) -> tuple[str, str] | None:
+    """Regla "presupuesto": el precio en dólares entra en lo que querés gastar."""
+    pcfg = cfg.get("presupuesto") or {}
+    if not usd_rate or not pcfg.get("usd_max"):
+        return None
+    in_usd = price / usd_rate
+    if in_usd > pcfg["usd_max"]:
+        return None
+    casa = pcfg.get("dolar", "blue")
+    why = f"{usd_money(in_usd)} al {casa}: dentro de tu presupuesto de {usd_money(pcfg['usd_max'])}"
+    if pcfg.get("usd_disponible") and in_usd <= pcfg["usd_disponible"]:
+        why += f" (te alcanza con tus {usd_money(pcfg['usd_disponible'])})"
+    return ("presupuesto", why)
+
+
 def evaluate(offer: dict, prev_price: int | None, ref: int | None,
-             new_ref: int | None, cfg: dict) -> list[tuple[str, str]]:
+             new_ref: int | None, cfg: dict, usd_rate: float | None = None) -> list[tuple[str, str]]:
     """Devuelve una lista de (regla, motivo) que la oferta cumple.
 
-    ref     = precio de referencia del modelo (promedio de medianas recientes).
-    new_ref = lo mismo pero de consolas nuevas, para comparar usadas.
+    ref      = precio de referencia del modelo (promedio de medianas recientes).
+    new_ref  = lo mismo pero de consolas nuevas, para comparar usadas.
+    usd_rate = pesos por dólar (blue venta por defecto) para la regla de presupuesto.
     """
     if offer.get("verified") is False:  # no sabemos si llega a Córdoba: no avisamos
         return []
@@ -27,10 +47,17 @@ def evaluate(offer: dict, prev_price: int | None, ref: int | None,
             pct = round(100 * (1 - price / new_ref))
             uso = f"{months} meses de uso" if months is not None else "uso sin especificar"
             hits.append(("usada", f"Usada ({uso}), {pct}% más barata que una nueva"))
+            budget = budget_hit(price, usd_rate, cfg)
+            if budget and mcfg.get("alert"):
+                hits.append(budget)
         return hits
 
     if not mcfg.get("alert"):
         return []
+
+    budget = budget_hit(price, usd_rate, cfg)
+    if budget:
+        hits.append(budget)
 
     if mcfg.get("max_price") and price <= mcfg["max_price"]:
         hits.append(("tope", f"Por debajo de tu tope de {money(mcfg['max_price'])}"))

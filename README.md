@@ -34,6 +34,11 @@ Si vivís en el interior, cambiá `postal_code` por el tuyo.
 
 ## Cuándo avisa (`config.json`)
 
+- **presupuesto** — el precio, pasado a dólares con el **blue venta** de
+  [DolarApi](https://dolarapi.com), es de `presupuesto.usd_max` (US$ 900) o menos.
+  Si además es de `usd_disponible` (US$ 800) o menos, el aviso lo dice.
+  La cotización se actualiza en cada corrida; si la API falla, se usa la última.
+
 - **tope** — el precio baja de `max_price` del modelo (todavía sin definir).
 - **promedio** — está `below_avg_pct`% por debajo del promedio de las medianas
   diarias de los últimos `avg_window_days` días.

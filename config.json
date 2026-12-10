@@ -8,6 +8,14 @@
     "standard":      { "label": "PS5 (modelo original)", "alert": false, "max_price": null, "below_avg_pct": 10 }
   },
 
+  "presupuesto": {
+    "_comentario": "Tope en dólares para todos los modelos: avisa si el precio en pesos, pasado a dólares, entra.",
+    "usd_max": 900,
+    "usd_disponible": 800,
+    "dolar": "blue",
+    "cotizacion": "venta"
+  },
+
   "price_drop_pct": 3,
   "csi_min_cuotas": 6,
   "avg_window_days": 7,

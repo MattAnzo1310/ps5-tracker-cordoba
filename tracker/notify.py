@@ -11,22 +11,26 @@ import os
 import urllib.parse
 
 from .http import request
-from .rules import money
+from .rules import money, usd_money
 
 LABELS = {"tope": "🎯 Tope alcanzado", "promedio": "📉 Bajo el promedio",
           "baja": "⬇️ Bajó de precio", "cuotas": "💳 Cuotas sin interés", "usada": "♻️ Usada",
-          "prueba": "🔔 Prueba"}
+          "prueba": "🔔 Prueba", "presupuesto": "💵 Dentro de tu presupuesto"}
 
 
-def format_alert(offer: dict, hits: list[tuple[str, str]], model_label: str) -> dict:
+def format_alert(offer: dict, hits: list[tuple[str, str]], model_label: str,
+                 usd_rate: float | None = None) -> dict:
     head = " · ".join(LABELS.get(r, r) for r, _ in hits)
+    price = money(offer["price"])
+    if usd_rate:
+        price += f" ({usd_money(offer['price'] / usd_rate)})"
     reasons = "\n".join(f"• {why}" for _, why in hits)
     extra = " (bundle)" if offer.get("bundle") else ""
-    plain = (f"{head}\n{model_label}{extra}: {money(offer['price'])}\n"
+    plain = (f"{head}\n{model_label}{extra}: {price}\n"
              f"{offer['title']}\n{offer['store']} — {offer['seller']} — {offer['location']}\n"
              f"{reasons}\n{offer['url']}")
     rich = (f"<b>{html.escape(head)}</b>\n<b>{html.escape(model_label + extra)}: "
-            f"{money(offer['price'])}</b>\n{html.escape(offer['title'])}\n"
+            f"{price}</b>\n{html.escape(offer['title'])}\n"
             f"<i>{html.escape(offer['store'])} — {html.escape(offer['seller'])} — "
             f"{html.escape(offer['location'])}</i>\n{html.escape(reasons)}\n"
             f"<a href=\"{html.escape(offer['url'] or '')}\">Ver oferta</a>")

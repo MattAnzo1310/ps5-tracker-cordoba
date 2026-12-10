@@ -5,7 +5,7 @@ import unittest
 from datetime import timedelta
 from unittest import mock
 
-from tracker import main, store
+from tracker import dolar, main, store
 from tracker.classify import classify, is_bundle, months_of_use
 from tracker.rules import evaluate
 from tracker.sources import mercadolibre, vtex
@@ -183,6 +183,43 @@ class RulesTest(unittest.TestCase):
         self.assertEqual(self.rules({**used, "months_used": None}, ref=1_000_000), ["usada"])
 
 
+class PresupuestoTest(unittest.TestCase):
+    RATE = 1675  # blue venta
+
+    def rules(self, **kw):
+        return dict(evaluate(offer(**kw), None, None, None, CFG, self.RATE))
+
+    def test_dentro_del_presupuesto(self):
+        hits = self.rules(price=1_400_000)  # US$ 836
+        self.assertIn("presupuesto", hits)
+        self.assertIn("US$ 836 al blue", hits["presupuesto"])
+        self.assertNotIn("te alcanza", hits["presupuesto"])
+
+    def test_te_alcanza_con_lo_que_tenes(self):
+        self.assertIn("te alcanza con tus US$ 800", self.rules(price=1_300_000)["presupuesto"])
+
+    def test_fuera_del_presupuesto(self):
+        self.assertNotIn("presupuesto", self.rules(price=1_899_999))  # US$ 1.134
+
+    def test_modelo_sin_alertas_no_avisa(self):
+        self.assertEqual(self.rules(model="slim_standard", price=1_000_000), {})
+
+    def test_sin_cotizacion_no_hay_regla(self):
+        self.assertEqual(dict(evaluate(offer(price=1), None, None, None, CFG, None)), {})
+
+    def test_dolar_cae_usa_la_ultima(self):
+        db = {"dolar": {"casa": "blue", "compra": 1600, "venta": 1620, "usada": "venta"}}
+        with mock.patch("tracker.dolar.fetch", return_value=None):
+            self.assertEqual(dolar.update(db, CFG["presupuesto"], "2026-12-10"), 1620)
+        with mock.patch("tracker.dolar.fetch", return_value=None):
+            self.assertIsNone(dolar.update({}, CFG["presupuesto"], "2026-12-10"))
+
+    def test_mensaje_en_dolares(self):
+        from tracker.notify import format_alert
+        o = offer(price=1_675_000, title="PS5", store="S", seller="s", location="C", url="u")
+        self.assertIn("$1.675.000 (US$ 1.000)", format_alert(o, [], "PS5", 1675)["plain"])
+
+
 class RunTest(unittest.TestCase):
     """Corridas completas con datos falsos: historia, avisos y deduplicación."""
 
@@ -195,8 +232,10 @@ class RunTest(unittest.TestCase):
         with open(self.cfg, "w") as f:
             json.dump(cfg, f)
 
-    def run_with(self, offers):
-        with mock.patch("tracker.main.send", return_value=["telegram"]) as send:
+    def run_with(self, offers, quote=None):
+        quote = quote or {"casa": "blue", "compra": 1655, "venta": 1675, "fecha": None}
+        with mock.patch("tracker.main.send", return_value=["telegram"]) as send, \
+             mock.patch("tracker.dolar.fetch", return_value=quote):
             db = main.run(found=[dict(o) for o in offers], db_path=self.db, config_path=self.cfg)
         return db, send
 
@@ -209,7 +248,7 @@ class RunTest(unittest.TestCase):
         send.assert_not_called()  # nada cambió
         db, send = self.run_with([{**a, "price": 900_000}, b])
         self.assertEqual(send.call_count, 1)  # bajó y quedó bajo el tope
-        self.assertEqual(set(db["alerts"][0]["rules"]), {"tope", "baja"})
+        self.assertEqual(set(db["alerts"][0]["rules"]), {"tope", "baja", "presupuesto"})
         self.assertEqual(len(db["offers"]["a"]["history"]), 2)
         db, send = self.run_with([{**a, "price": 900_000}, b])
         send.assert_not_called()  # mismo precio, no repite
@@ -229,6 +268,14 @@ class RunTest(unittest.TestCase):
              mock.patch("tracker.main.DB_PATH", self.db):
             self.assertEqual(main.send_test(), ["telegram"])
         self.assertIn("Prueba", send.call_args[0][0]["plain"])
+
+    def test_presupuesto_en_corrida(self):
+        a = offer(id="a", price=1_600_000, title="A", store="S", seller="s", location="C", url="u")
+        self.run_with([a])
+        db, send = self.run_with([{**a, "price": 1_450_000}])
+        self.assertIn("presupuesto", db["alerts"][0]["rules"])
+        self.assertEqual(db["dolar"]["venta"], 1675)
+        self.assertIn("US$", send.call_args[0][0]["plain"])
 
     def test_historial_viejo_se_borra(self):
         db = store.load(self.db)

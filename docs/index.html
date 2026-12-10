@@ -150,6 +150,9 @@
 const MODELS = [["slim_digital", "Slim Digital"], ["pro", "Pro"], ["slim_standard", "Slim con lectora"], ["all", "Todas"]];
 const RULES = { tope: "Tope", promedio: "Bajo el promedio", baja: "Bajó", cuotas: "Cuotas s/i", usada: "Usada" };
 const fmt = n => n == null ? "—" : "$" + Math.round(n).toLocaleString("es-AR");
+const rate = () => db?.dolar ? db.dolar[db.dolar.usada ?? "venta"] : null;
+const usd = n => rate() ? "US$ " + Math.round(n / rate()).toLocaleString("es-AR") : "";
+const inBudget = o => rate() && db.presupuesto?.usd_max && o.price / rate() <= db.presupuesto.usd_max;
 const fmtShort = n => n >= 1e6 ? "$" + (n / 1e6).toLocaleString("es-AR", { maximumFractionDigits: 2 }) + " M" : "$" + Math.round(n / 1e3) + " k";
 const fmtDate = s => new Date(s).toLocaleString("es-AR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const fmtDay = s => new Date(s + "T12:00").toLocaleDateString("es-AR", { day: "numeric", month: "short" });
@@ -167,7 +170,7 @@ let db, model = "slim_digital";
 
 async function load() {
   db = await (await fetch("data/db.json", { cache: "no-store" })).json();
-  document.getElementById("updated").textContent = "Actualizado " + fmtDate(db.updated);
+  document.getElementById("updated").textContent = (rate() ? `Dólar ${db.dolar.casa} ${fmt(rate())} (${db.dolar.usada ?? "venta"}) · ` : "") + "Actualizado " + fmtDate(db.updated);
   const stores = [...new Set(Object.values(db.offers).map(o => o.store))].sort();
   const sel = document.getElementById("f-store");
   stores.forEach(s => sel.append(el("option", { value: s, text: s })));
@@ -196,12 +199,22 @@ function renderTiles() {
   const tiles = document.getElementById("tiles");
   tiles.replaceChildren(
     tile("Más barata nueva", best ? fmt(best.price) : "—",
-      best ? el("a", { href: best.url, target: "_blank", rel: "noopener", text: best.seller && best.seller !== best.store ? `${best.store} · ${best.seller}` : best.store }) : "Sin stock"),
+      best ? [usd(best.price) ? usd(best.price) + " · " : "", el("a", { href: best.url, target: "_blank", rel: "noopener", text: best.seller && best.seller !== best.store ? `${best.store} · ${best.seller}` : best.store })] : "Sin stock"),
     tile("Promedio del mercado", fmt(ref), model === "all" ? "Elegí un modelo" : "Mediana de las nuevas, últimos 7 días"),
-    tile("Tu tope", cfg.max_price ? fmt(cfg.max_price) : "Sin definir",
-      model === "all" ? "Por modelo" : cfg.alert ? `Avisa también si baja ${cfg.below_avg_pct}% del promedio` : "Sin avisos para este modelo"),
+    budgetTile(cfg, best),
     tile("Publicaciones activas", String(active.length), `${fresh.length} nuevas · ${used.length} usadas`),
   );
+}
+function budgetTile(cfg, best) {
+  const p = db.presupuesto;
+  if (p?.usd_max && rate()) {
+    const ars = p.usd_max * rate();
+    const gap = best ? Math.round(best.price / rate() - p.usd_max) : null;
+    const status = gap == null ? "" : gap <= 0 ? " · ¡La más barata entra!" : ` · A la más barata le faltan US$ ${gap.toLocaleString("es-AR")}`;
+    return tile("Tu presupuesto", "US$ " + p.usd_max.toLocaleString("es-AR"), `= ${fmt(ars)} al ${db.dolar.casa}${status}`);
+  }
+  return tile("Tu tope", cfg.max_price ? fmt(cfg.max_price) : "Sin definir",
+    model === "all" ? "Por modelo" : cfg.alert ? `Avisa también si baja ${cfg.below_avg_pct}% del promedio` : "Sin avisos para este modelo");
 }
 function tile(lbl, value, sub) {
   return el("div", { class: "card tile" }, el("div", { class: "label", text: lbl }), el("div", { class: "value", text: value }), el("div", { class: "sub" }, sub));
@@ -264,7 +277,7 @@ function renderAlerts() {
   const list = document.getElementById("alerts");
   const items = (db.alerts ?? []).filter(a => inModel(a)).slice(0, 30);
   list.replaceChildren(...(items.length ? items.map(a => el("li", {},
-    el("div", {}, el("span", { class: "t", text: fmt(a.price) }), " · ", el("a", { href: a.url, target: "_blank", rel: "noopener", style: "color:inherit", text: a.title })),
+    el("div", {}, el("span", { class: "t", text: fmt(a.price) }), usd(a.price) ? el("span", { class: "muted", text: " (" + usd(a.price) + ")" }) : "", " · ", el("a", { href: a.url, target: "_blank", rel: "noopener", style: "color:inherit", text: a.title })),
     el("div", { class: "muted small", text: `${a.store} · ${fmtDate(a.ts)}` }),
     el("div", { class: "chips" }, a.reasons.map(r => el("span", { class: "chip good", text: r })))))
     : [el("li", { class: "muted small", style: "border:0", text: "Todavía no hubo avisos para este modelo." })]));
@@ -286,6 +299,7 @@ function renderRows() {
     const r = ref[o.model], below = r && o.condition === "new" && o.verified !== false ? Math.round(100 * (1 - o.price / r)) : null;
     const chips = [];
     if (model === "all") chips.push(el("span", { class: "chip", text: label(o.model) }));
+    if (o.verified !== false && inBudget(o)) chips.push(el("span", { class: "chip good", text: "Entra en tu presupuesto" }));
     if (o.verified === false) chips.push(el("span", { class: "chip warn", text: "Sin verificar para Córdoba" }));
     else if (o.delivery?.retiro?.length) chips.push(el("span", { class: "chip good", text: o.delivery.retiro_dias === 0 ? "Retiro hoy en Córdoba" : "Retiro en Córdoba" }));
     if (o.condition === "used") chips.push(el("span", { class: "chip warn", text: o.months_used != null ? `Usada · ${o.months_used} meses` : "Usada · uso sin especificar" }));
@@ -294,7 +308,7 @@ function renderRows() {
     if (below >= 5) chips.push(el("span", { class: "chip good", text: `${below}% bajo el promedio` }));
     if (o.list_price > o.price * 1.05) chips.push(el("span", { class: "chip", text: `Antes ${fmt(o.list_price)}` }));
     return el("tr", { class: o.active ? "" : "inactive" },
-      el("td", { class: "num", text: fmt(o.price) }),
+      el("td", { class: "num" }, fmt(o.price), el("div", { class: "muted small", style: "font-weight:400", text: usd(o.price) })),
       el("td", { class: "prod" }, el("a", { href: o.url, target: "_blank", rel: "noopener", text: o.title }), el("div", { class: "chips" }, chips)),
       el("td", {}, el("div", { text: o.seller === o.store || !o.seller ? o.store : `${o.store} · ${o.seller}` }), el("div", { class: "muted small", title: (o.delivery?.retiro ?? []).join("\n"), text: o.location })),
       el("td", { class: "hide-sm num " + (diff < 0 ? "down" : "up"), text: diff ? (diff < 0 ? "▼ " : "▲ ") + fmt(Math.abs(diff)) : "—" }),
