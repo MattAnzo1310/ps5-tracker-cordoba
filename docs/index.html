@@ -132,6 +132,7 @@
         <option value="used">Solo usadas</option>
       </select>
       <select id="f-store" aria-label="Tienda"><option value="all">Todas las tiendas</option></select>
+      <label class="check"><input type="checkbox" id="f-pickup"> Con retiro en Córdoba</label>
       <label class="check"><input type="checkbox" id="f-bundle"> Sin bundle</label>
       <label class="check"><input type="checkbox" id="f-inactive"> Mostrar las que ya no están</label>
     </div>
@@ -141,7 +142,7 @@
     </table></div>
   </section>
 
-  <p class="muted small" style="margin-top:24px">Se actualiza cada hora con GitHub Actions. Fuentes: Frávega, Cetrogar, Naldo y On City (envío a Córdoba). Mercado Libre y tiendas locales, próximamente.</p>
+  <p class="muted small" style="margin-top:24px">Se actualiza cada hora con GitHub Actions. Fuentes: Frávega, Cetrogar, Naldo y On City. Cada publicación se verifica simulando la compra con CP 5000: solo aparecen las que tienen stock y se pueden enviar o retirar en Córdoba. Mercado Libre y tiendas locales, próximamente.</p>
 </div>
 </div>
 
@@ -176,7 +177,7 @@ async function load() {
     b.onclick = () => { model = id; [...tabs.children].forEach(c => c.setAttribute("aria-pressed", String(c === b))); render(); };
     tabs.append(b);
   }
-  ["f-cond", "f-store", "f-bundle", "f-inactive"].forEach(id => document.getElementById(id).onchange = renderRows);
+  ["f-cond", "f-store", "f-pickup", "f-bundle", "f-inactive"].forEach(id => document.getElementById(id).onchange = renderRows);
   render();
 }
 
@@ -187,7 +188,7 @@ function render() { renderTiles(); renderChart(); renderAlerts(); renderRows(); 
 
 function renderTiles() {
   const active = Object.values(db.offers).filter(o => o.active && inModel(o));
-  const fresh = active.filter(o => o.condition === "new").sort((a, b) => a.price - b.price);
+  const fresh = active.filter(o => o.condition === "new" && o.verified !== false).sort((a, b) => a.price - b.price);
   const used = active.filter(o => o.condition === "used").sort((a, b) => a.price - b.price);
   const best = fresh[0];
   const ref = model === "all" ? null : db.references?.[model];
@@ -271,10 +272,11 @@ function renderAlerts() {
 
 function renderRows() {
   const cond = document.getElementById("f-cond").value, store = document.getElementById("f-store").value;
+  const pickup = document.getElementById("f-pickup").checked;
   const noBundle = document.getElementById("f-bundle").checked, inactive = document.getElementById("f-inactive").checked;
   const ref = db.references ?? {};
   const rows = Object.values(db.offers).filter(o => inModel(o) && (inactive || o.active)
-      && (cond === "all" || o.condition === cond) && (store === "all" || o.store === store) && (!noBundle || !o.bundle))
+      && (cond === "all" || o.condition === cond) && (store === "all" || o.store === store) && (!noBundle || !o.bundle) && (!pickup || o.delivery?.retiro?.length))
     .sort((a, b) => (b.active - a.active) || a.price - b.price);
   const body = document.getElementById("rows");
   if (!rows.length) { body.replaceChildren(el("tr", {}, el("td", { colspan: 5, class: "empty", text: "No hay publicaciones con estos filtros." }))); return; }
@@ -284,6 +286,8 @@ function renderRows() {
     const r = ref[o.model], below = r && o.condition === "new" ? Math.round(100 * (1 - o.price / r)) : null;
     const chips = [];
     if (model === "all") chips.push(el("span", { class: "chip", text: label(o.model) }));
+    if (o.verified === false) chips.push(el("span", { class: "chip warn", text: "Sin verificar para Córdoba" }));
+    else if (o.delivery?.retiro?.length) chips.push(el("span", { class: "chip good", text: o.delivery.retiro_dias === 0 ? "Retiro hoy en Córdoba" : "Retiro en Córdoba" }));
     if (o.condition === "used") chips.push(el("span", { class: "chip warn", text: o.months_used != null ? `Usada · ${o.months_used} meses` : "Usada · uso sin especificar" }));
     if (o.bundle) chips.push(el("span", { class: "chip", text: "Bundle" }));
     if (o.csi >= 6) chips.push(el("span", { class: "chip good", text: `${o.csi} cuotas s/i de ${fmt(o.price / o.csi)}` }));
@@ -292,7 +296,7 @@ function renderRows() {
     return el("tr", { class: o.active ? "" : "inactive" },
       el("td", { class: "num", text: fmt(o.price) }),
       el("td", { class: "prod" }, el("a", { href: o.url, target: "_blank", rel: "noopener", text: o.title }), el("div", { class: "chips" }, chips)),
-      el("td", {}, el("div", { text: o.store }), el("div", { class: "muted small", text: o.seller === o.store ? o.location : `${o.seller} · ${o.location}` })),
+      el("td", {}, el("div", { text: o.seller === o.store || !o.seller ? o.store : `${o.store} · ${o.seller}` }), el("div", { class: "muted small", title: (o.delivery?.retiro ?? []).join("\n"), text: o.location })),
       el("td", { class: "hide-sm num " + (diff < 0 ? "down" : "up"), text: diff ? (diff < 0 ? "▼ " : "▲ ") + fmt(Math.abs(diff)) : "—" }),
       el("td", { class: "hide-sm muted small", style: "white-space:nowrap", text: fmtDate(o.first_seen) }));
   }));

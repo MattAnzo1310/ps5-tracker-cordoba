@@ -1,0 +1,458 @@
+{
+ "oncity_pickup": {
+  "items": [
+   {
+    "id": "134780",
+    "seller": "1",
+    "availability": "available",
+    "price": 209999900,
+    "sellingPrice": 209999900
+   }
+  ],
+  "messages": [],
+  "logisticsInfo": [
+   {
+    "slas": [
+     {
+      "id": "Retiro inmediato (126)",
+      "deliveryChannel": "pickup-in-point",
+      "name": "Retiro inmediato (126)",
+      "price": 0,
+      "shippingEstimate": "0bd",
+      "pickupStoreInfo": {
+       "friendlyName": "CDBA-CORDOBA-INDARTE PEAT-OC",
+       "address": {
+        "addressType": "pickup",
+        "receiverName": null,
+        "addressId": "126",
+        "isDisposable": true,
+        "postalCode": "5003",
+        "city": "Córdoba",
+        "state": "Córdoba",
+        "country": "ARG",
+        "street": "Rivera Indarte 175",
+        "number": "",
+        "neighborhood": "",
+        "complement": "",
+        "reference": null,
+        "geoCoordinates": [
+         -64.1845846641,
+         -31.4135972951
+        ]
+       }
+      }
+     },
+     {
+      "id": "Retiro gratis (126)",
+      "deliveryChannel": "pickup-in-point",
+      "name": "Retiro gratis (126)",
+      "price": 0,
+      "shippingEstimate": "6bd",
+      "pickupStoreInfo": {
+       "friendlyName": "CDBA-CORDOBA-INDARTE PEAT-OC",
+       "address": {
+        "addressType": "pickup",
+        "receiverName": null,
+        "addressId": "126",
+        "isDisposable": true,
+        "postalCode": "5003",
+        "city": "Córdoba",
+        "state": "Córdoba",
+        "country": "ARG",
+        "street": "Rivera Indarte 175",
+        "number": "",
+        "neighborhood": "",
+        "complement": "",
+        "reference": null,
+        "geoCoordinates": [
+         -64.1845846641,
+         -31.4135972951
+        ]
+       }
+      }
+     },
+     {
+      "id": "Retiro gratis (143)",
+      "deliveryChannel": "pickup-in-point",
+      "name": "Retiro gratis (143)",
+      "price": 0,
+      "shippingEstimate": "6bd",
+      "pickupStoreInfo": {
+       "friendlyName": "CDBA-CORDOBA-9JUL-OC",
+       "address": {
+        "addressType": "pickup",
+        "receiverName": null,
+        "addressId": "143",
+        "isDisposable": true,
+        "postalCode": "5003",
+        "city": "Córdoba",
+        "state": "Córdoba",
+        "country": "ARG",
+        "street": "9 de Julio 97",
+        "number": "",
+        "neighborhood": "",
+        "complement": "",
+        "reference": null,
+        "geoCoordinates": [
+         -64.1847447321,
+         -31.4146081323
+        ]
+       }
+      }
+     },
+     {
+      "id": "Retiro gratis (192)",
+      "deliveryChannel": "pickup-in-point",
+      "name": "Retiro gratis (192)",
+      "price": 0,
+      "shippingEstimate": "6bd",
+      "pickupStoreInfo": {
+       "friendlyName": "CDBA-CORDOBA-NUEVOCENTRO SH-OC",
+       "address": {
+        "addressType": "pickup",
+        "receiverName": null,
+        "addressId": "192",
+        "isDisposable": true,
+        "postalCode": "5000",
+        "city": "Córdoba",
+        "state": "Córdoba",
+        "country": "ARG",
+        "street": "Duarte Quiros  1400",
+        "number": "",
+        "neighborhood": "",
+        "complement": "",
+        "reference": null,
+        "geoCoordinates": [
+         -64.2045309033,
+         -31.4129614938
+        ]
+       }
+      }
+     },
+     {
+      "id": "Retiro gratis (210)",
+      "deliveryChannel": "pickup-in-point",
+      "name": "Retiro gratis (210)",
+      "price": 0,
+      "shippingEstimate": "6bd",
+      "pickupStoreInfo": {
+       "friendlyName": "CDBA-ALTA CORDOBA-FRAG-OC",
+       "address": {
+        "addressType": "pickup",
+        "receiverName": null,
+        "addressId": "210",
+        "isDisposable": true,
+        "postalCode": "5000",
+        "city": "Córdoba",
+        "state": "Córdoba",
+        "country": "ARG",
+        "street": "Mariano Fragueiro 2054",
+        "number": "",
+        "neighborhood": "",
+        "complement": "",
+        "reference": null,
+        "geoCoordinates": [
+         -64.1840141019,
+         -31.3919191015
+        ]
+       }
+      }
+     },
+     {
+      "id": "Retiro gratis (135)",
+      "deliveryChannel": "pickup-in-point",
+      "name": "Retiro gratis (135)",
+      "price": 0,
+      "shippingEstimate": "6bd",
+      "pickupStoreInfo": {
+       "friendlyName": "CDBA-CORDOBA-COLON-OC",
+       "address": {
+        "addressType": "pickup",
+        "receiverName": null,
+        "addressId": "135",
+        "isDisposable": true,
+        "postalCode": "5003",
+        "city": "Córdoba",
+        "state": "Córdoba",
+        "country": "ARG",
+        "street": "Av. Colón 4213",
+        "number": "",
+        "neighborhood": "",
+        "complement": "",
+        "reference": null,
+        "geoCoordinates": [
+         -64.2345916847,
+         -31.3989078129
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "naldo_delivery": {
+  "items": [
+   {
+    "id": "49007",
+    "seller": "1",
+    "availability": "available",
+    "price": 209999900,
+    "sellingPrice": 209999900
+   }
+  ],
+  "messages": [],
+  "logisticsInfo": [
+   {
+    "slas": [
+     {
+      "id": "Envío a domicilio",
+      "deliveryChannel": "delivery",
+      "name": "Envío a domicilio",
+      "price": 1605751,
+      "shippingEstimate": "5bd",
+      "pickupStoreInfo": {
+       "friendlyName": null,
+       "address": null
+      }
+     },
+     {
+      "id": "Envío con retiro en punto HOP (9759)",
+      "deliveryChannel": "pickup-in-point",
+      "name": "Envío con retiro en punto HOP (9759)",
+      "price": 1214108,
+      "shippingEstimate": "5bd",
+      "pickupStoreInfo": {
+       "friendlyName": "Punto HOP - Kiosco Churos",
+       "address": {
+        "addressType": "pickup",
+        "receiverName": null,
+        "addressId": "9759",
+        "isDisposable": true,
+        "postalCode": "5000",
+        "city": "Córdoba",
+        "state": "CORDOBA",
+        "country": "ARG",
+        "street": "Lorenzo Barcala",
+        "number": "653",
+        "neighborhood": "",
+        "complement": "",
+        "reference": null,
+        "geoCoordinates": [
+         -64.1912916,
+         -31.405056400000003
+        ]
+       }
+      }
+     },
+     {
+      "id": "Envío con retiro en punto HOP (6491)",
+      "deliveryChannel": "pickup-in-point",
+      "name": "Envío con retiro en punto HOP (6491)",
+      "price": 1214108,
+      "shippingEstimate": "5bd",
+      "pickupStoreInfo": {
+       "friendlyName": "Punto HOP - COBRO EXPRESS - CE COLON",
+       "address": {
+        "addressType": "pickup",
+        "receiverName": null,
+        "addressId": "6491",
+        "isDisposable": true,
+        "postalCode": "5000",
+        "city": "Córdoba",
+        "state": "CORDOBA",
+        "country": "ARG",
+        "street": "Avenida Colón",
+        "number": "660",
+        "neighborhood": "",
+        "complement": "",
+        "reference": null,
+        "geoCoordinates": [
+         -64.1919434,
+         -31.4108723
+        ]
+       }
+      }
+     },
+     {
+      "id": "Envío con retiro en punto HOP (8308)",
+      "deliveryChannel": "pickup-in-point",
+      "name": "Envío con retiro en punto HOP (8308)",
+      "price": 1214108,
+      "shippingEstimate": "5bd",
+      "pickupStoreInfo": {
+       "friendlyName": "Punto HOP - Simona",
+       "address": {
+        "addressType": "pickup",
+        "receiverName": null,
+        "addressId": "8308",
+        "isDisposable": true,
+        "postalCode": "5000",
+        "city": "Córdoba",
+        "state": "CORDOBA",
+        "country": "ARG",
+        "street": "Avenida Castro Barros",
+        "number": "168",
+        "neighborhood": "",
+        "complement": "",
+        "reference": null,
+        "geoCoordinates": [
+         -64.1949374,
+         -31.403512099999997
+        ]
+       }
+      }
+     },
+     {
+      "id": "Envío con retiro en punto HOP (3713)",
+      "deliveryChannel": "pickup-in-point",
+      "name": "Envío con retiro en punto HOP (3713)",
+      "price": 1214108,
+      "shippingEstimate": "5bd",
+      "pickupStoreInfo": {
+       "friendlyName": "Punto HOP - ARGENPER",
+       "address": {
+        "addressType": "pickup",
+        "receiverName": null,
+        "addressId": "3713",
+        "isDisposable": true,
+        "postalCode": "5000",
+        "city": "Córdoba",
+        "state": "CORDOBA",
+        "country": "ARG",
+        "street": "Avenida Colón",
+        "number": "1122",
+        "neighborhood": "",
+        "complement": "",
+        "reference": null,
+        "geoCoordinates": [
+         -64.198336,
+         -31.4090031
+        ]
+       }
+      }
+     },
+     {
+      "id": "Envío con retiro en punto HOP (9327)",
+      "deliveryChannel": "pickup-in-point",
+      "name": "Envío con retiro en punto HOP (9327)",
+      "price": 1214108,
+      "shippingEstimate": "5bd",
+      "pickupStoreInfo": {
+       "friendlyName": "Punto HOP - La casa del joyero y relojero",
+       "address": {
+        "addressType": "pickup",
+        "receiverName": null,
+        "addressId": "9327",
+        "isDisposable": true,
+        "postalCode": "5000",
+        "city": "Córdoba",
+        "state": "CORDOBA",
+        "country": "AR",
+        "street": "Av Colon",
+        "number": "326",
+        "neighborhood": "",
+        "complement": "",
+        "reference": null,
+        "geoCoordinates": [
+         -64.18753190000001,
+         -31.412177199999995
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "fravega_sin_stock": {
+  "items": [
+   {
+    "id": "990217793",
+    "seller": "fravegasellerlprod",
+    "availability": "withoutStock",
+    "price": 236363554,
+    "sellingPrice": 236363554
+   }
+  ],
+  "messages": [
+   {
+    "code": "withoutStock",
+    "text": "El ítem Sony PlayStation 5 PRO Digital 7020 no tiene inventario",
+    "status": "error"
+   }
+  ],
+  "logisticsInfo": [
+   {
+    "slas": [
+     {
+      "id": "Sucursal Microcentro - Av. Corrientes 756",
+      "deliveryChannel": "delivery",
+      "name": "Sucursal Microcentro - Av. Corrientes 756",
+      "price": 0,
+      "shippingEstimate": "7bd",
+      "pickupStoreInfo": {
+       "friendlyName": null,
+       "address": null
+      }
+     },
+     {
+      "id": "Sucursal Almagro - Av. Corrientes 3889",
+      "deliveryChannel": "delivery",
+      "name": "Sucursal Almagro - Av. Corrientes 3889",
+      "price": 0,
+      "shippingEstimate": "7bd",
+      "pickupStoreInfo": {
+       "friendlyName": null,
+       "address": null
+      }
+     },
+     {
+      "id": "Sucursal Portal Lomas - Av. Antartida Argentina  801",
+      "deliveryChannel": "delivery",
+      "name": "Sucursal Portal Lomas - Av. Antartida Argentina  801",
+      "price": 0,
+      "shippingEstimate": "7bd",
+      "pickupStoreInfo": {
+       "friendlyName": null,
+       "address": null
+      }
+     },
+     {
+      "id": "Sucursal Barrio Norte - Av. Santa Fe 2401",
+      "deliveryChannel": "delivery",
+      "name": "Sucursal Barrio Norte - Av. Santa Fe 2401",
+      "price": 0,
+      "shippingEstimate": "7bd",
+      "pickupStoreInfo": {
+       "friendlyName": null,
+       "address": null
+      }
+     },
+     {
+      "id": "Sucursal Liniers - Av. Rivadavia  11626",
+      "deliveryChannel": "delivery",
+      "name": "Sucursal Liniers - Av. Rivadavia  11626",
+      "price": 0,
+      "shippingEstimate": "7bd",
+      "pickupStoreInfo": {
+       "friendlyName": null,
+       "address": null
+      }
+     },
+     {
+      "id": "Sucursal Lomas - Av. España  25",
+      "deliveryChannel": "delivery",
+      "name": "Sucursal Lomas - Av. España  25",
+      "price": 0,
+      "shippingEstimate": "7bd",
+      "pickupStoreInfo": {
+       "friendlyName": null,
+       "address": null
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

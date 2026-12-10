@@ -20,6 +20,8 @@
   "sources": {
     "vtex": {
       "enabled": true,
+      "postal_code": "5000",
+      "_cp": "Código postal con el que se verifica envío y retiro (5000 = Córdoba capital).",
       "stores": {
         "Frávega":  "https://www.fravega.com",
         "Cetrogar": "https://www.cetrogar.com.ar",

@@ -61,11 +61,11 @@ def merge(db: dict, found: list[dict], ts: datetime) -> dict[str, int | None]:
 
 
 def update_market(db: dict, ts: datetime) -> None:
-    """Guarda la mediana y el mínimo del día por modelo (solo consolas nuevas)."""
+    """Guarda la mediana y el mínimo del día por modelo (nuevas y verificadas para Córdoba)."""
     day = ts.date().isoformat()
     by_model: dict[str, list[int]] = {}
     for o in db["offers"].values():
-        if o["active"] and o["condition"] == "new":
+        if o["active"] and o["condition"] == "new" and o.get("verified") is not False:
             by_model.setdefault(o["model"], []).append(o["price"])
     for model, prices in by_model.items():
         db["market"].setdefault(model, {})[day] = {

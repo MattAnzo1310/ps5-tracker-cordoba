@@ -12,6 +12,8 @@ def evaluate(offer: dict, prev_price: int | None, ref: int | None,
     ref     = precio de referencia del modelo (promedio de medianas recientes).
     new_ref = lo mismo pero de consolas nuevas, para comparar usadas.
     """
+    if offer.get("verified") is False:  # no sabemos si llega a Córdoba: no avisamos
+        return []
     mcfg = cfg["models"].get(offer["model"], {})
     price = offer["price"]
     hits: list[tuple[str, str]] = []

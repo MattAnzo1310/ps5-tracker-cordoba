@@ -18,6 +18,20 @@ promedio o bajo tu tope). La Slim con lectora se muestra pero no avisa.
 
 Musimundo está "en mantenimiento" y no tiene API, por eso no figura.
 
+### Solo lo que se puede comprar desde Córdoba
+
+El stock que muestra el catálogo no es confiable (en Frávega muchas publicaciones
+dicen tener stock pero no se pueden comprar). Por eso cada oferta se verifica
+**simulando el checkout con el código postal de `config.json`** (`5000` por defecto):
+
+- Si la tienda responde "sin inventario" o no hay forma de recibirla, se descarta.
+- Se guardan las opciones reales: **retiro** en sucursales o puntos de la provincia
+  de Córdoba (On City, Naldo, Frávega) y **envío a domicilio** con su costo y demora.
+- Si la tienda falla al verificar, la oferta aparece como "Sin verificar para
+  Córdoba", no cuenta para el promedio y no genera avisos.
+
+Si vivís en el interior, cambiá `postal_code` por el tuyo.
+
 ## Cuándo avisa (`config.json`)
 
 - **tope** — el precio baja de `max_price` del modelo (todavía sin definir).

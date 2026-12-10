@@ -74,6 +74,50 @@ class VtexTest(unittest.TestCase):
         self.assertEqual([(o["model"], o["csi"]) for o in offers], [("slim_standard", 6)])
 
 
+class EntregaCordobaTest(unittest.TestCase):
+    """Simulaciones de checkout reales guardadas con CP 5000."""
+
+    def setUp(self):
+        self.sims = fixture("vtex_simulation.json")
+
+    def test_retiro_en_sucursal_on_city(self):
+        opts = vtex.delivery_options(self.sims["oncity_pickup"])
+        self.assertTrue(opts["retiro"])
+        self.assertIn("Rivera Indarte", opts["retiro"][0])
+        self.assertEqual(opts["retiro_dias"], 0)
+        self.assertIn("inmediato", vtex.describe(opts))
+
+    def test_envio_naldo(self):
+        opts = vtex.delivery_options(self.sims["naldo_delivery"])
+        self.assertEqual(opts["envio"]["precio"], 16058)  # la API da centavos
+        self.assertEqual(opts["envio"]["dias"], 5)
+
+    def test_sin_stock_fravega_se_descarta(self):
+        # El catálogo decía que había stock; el checkout dice que no.
+        self.assertIsNone(vtex.delivery_options(self.sims["fravega_sin_stock"]))
+
+    def test_sucursales_fravega_solo_cordoba(self):
+        sim = {"items": [{"availability": "available"}], "logisticsInfo": [{"slas": [
+            {"deliveryChannel": "delivery", "name": "Sucursal Microcentro - Av. Corrientes 756",
+             "price": 0, "shippingEstimate": "7bd"},
+            {"deliveryChannel": "delivery", "name": "Sucursal Cordoba Nueva - Gral. Paz 306",
+             "price": 0, "shippingEstimate": "3bd"},
+            {"deliveryChannel": "delivery", "name": "Sucursal Carlos Paz - Av. San Martin 95",
+             "price": 0, "shippingEstimate": "7bd"}]}]}
+        opts = vtex.delivery_options(sim)
+        self.assertEqual(opts["retiro"], ["Frávega Cordoba Nueva", "Frávega Carlos Paz"])
+        self.assertIsNone(opts["envio"])
+        sim["logisticsInfo"][0]["slas"] = sim["logisticsInfo"][0]["slas"][:1]
+        self.assertIsNone(vtex.delivery_options(sim))  # solo sucursales de Buenos Aires
+
+    def test_tienda_caida_queda_sin_verificar(self):
+        o = {"title": "PS5", "sku": "1", "seller_id": "1"}
+        with mock.patch("tracker.sources.vtex.simulate", side_effect=OSError("500")):
+            checked = vtex.check_delivery("https://x", o, "5000")
+        self.assertFalse(checked["verified"])
+        self.assertEqual(evaluate({**offer(price=1), **checked}, None, 10**7, 10**7, CFG), [])
+
+
 class MercadoLibreTest(unittest.TestCase):
     def test_parse(self):
         results = [
@@ -171,6 +215,14 @@ class RunTest(unittest.TestCase):
         send.assert_not_called()  # mismo precio, no repite
         db, send = self.run_with([b])
         self.assertFalse(db["offers"]["a"]["active"])
+
+    def test_sin_verificar_no_cuenta_para_el_promedio(self):
+        db = store.load(self.db)
+        ts = store.now()
+        store.merge(db, [offer(id="ok", price=2_000_000),
+                         offer(id="raro", price=100, verified=False)], ts)
+        store.update_market(db, ts)
+        self.assertEqual(db["market"]["slim_digital"][ts.date().isoformat()]["min"], 2_000_000)
 
     def test_historial_viejo_se_borra(self):
         db = store.load(self.db)
