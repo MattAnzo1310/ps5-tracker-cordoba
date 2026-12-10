@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ofertas PS5 · Córdoba</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --bg: #f6f6f4; --surface-1: #ffffff; --border: #e3e3df;
+    --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
+    --series-1: #257de0; --series-2: #f47230;
+    --accent: #257de0; --good: #0a7d24; --good-bg: #e6f4e9; --warn-bg: #fff4dc; --warn: #8a5a00;
+    --chip: #f0f0ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --bg: #121212; --surface-1: #191919; --border: #2c2c2c;
+      --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #262626;
+      --series-1: #338ced; --series-2: #e76624;
+      --accent: #519ced; --good: #4cc565; --good-bg: #13301a; --warn-bg: #33270d; --warn: #f2c060;
+      --chip: #262626;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .viz-root { background: var(--bg); color: var(--text-primary); min-height: 100vh; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  .muted { color: var(--text-secondary); }
+  .small { font-size: 13px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 20px 0 16px; }
+  .tab { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+         border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; }
+  .tab[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  @media (max-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile .value { font-size: 20px; } .card.tile { padding: 12px; } }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .tile .label { font-size: 13px; color: var(--text-secondary); }
+  .tile .value { font-size: 28px; font-weight: 650; margin: 4px 0 2px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .tile .sub { font-size: 13px; color: var(--text-secondary); }
+  .tile a { color: inherit; }
+  section { margin-top: 16px; }
+  .grid2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; margin-top: 16px; }
+  @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
+  .key { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; border-radius: 1px; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: 240px; overflow: visible; }
+  .chart text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+         border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.12);
+         opacity: 0; transition: opacity .1s; white-space: nowrap; z-index: 2; }
+  .tip .row { display: flex; align-items: center; gap: 6px; }
+  .tip strong { font-variant-numeric: tabular-nums; }
+  .alerts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; max-height: 300px; overflow: auto; }
+  .alerts li { border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; }
+  .alerts .t { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  select, .check { font: inherit; font-size: 14px; background: var(--surface-1); color: var(--text-primary);
+                   border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+  .check { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-weight: 500; color: var(--text-secondary); font-size: 12px; text-transform: uppercase;
+       letter-spacing: .04em; padding: 8px; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+  tr.inactive { opacity: .45; }
+  td a { color: var(--text-primary); text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+  .chips { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+  .chip { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--chip); color: var(--text-secondary); white-space: nowrap; }
+  .chip.good { background: var(--good-bg); color: var(--good); }
+  .chip.warn { background: var(--warn-bg); color: var(--warn); }
+  .down { color: var(--good); } .up { color: var(--text-secondary); }
+  .empty { padding: 24px; text-align: center; color: var(--text-secondary); }
+  @media (max-width: 640px) {
+    thead { display: none; }
+    tr { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--grid); }
+    td { border: 0; padding: 0; }
+    td.prod { grid-column: 1 / -1; order: -1; }
+    td.hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header>
+    <h1>Ofertas PS5 · Córdoba</h1>
+    <span class="muted small" id="updated">Cargando…</span>
+  </header>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Modelo"></div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2 id="chart-title">Precio por día</h2>
+      <div class="legend">
+        <span><span class="key" style="background:var(--series-1)"></span>Más barata</span>
+        <span><span class="key" style="background:var(--series-2)"></span>Mediana del mercado</span>
+      </div>
+      <div class="chart" id="chart"></div>
+      <p class="muted small" id="chart-note" style="margin:8px 0 0"></p>
+    </div>
+    <div class="card">
+      <h2>Últimos avisos</h2>
+      <ul class="alerts" id="alerts"></ul>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Ofertas activas</h2>
+    <div class="filters">
+      <select id="f-cond" aria-label="Estado">
+        <option value="all">Nuevas y usadas</option>
+        <option value="new">Solo nuevas</option>
+        <option value="used">Solo usadas</option>
+      </select>
+      <select id="f-store" aria-label="Tienda"><option value="all">Todas las tiendas</option></select>
+      <label class="check"><input type="checkbox" id="f-bundle"> Sin bundle</label>
+      <label class="check"><input type="checkbox" id="f-inactive"> Mostrar las que ya no están</label>
+    </div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>Precio</th><th>Producto</th><th>Tienda</th><th class="hide-sm">Cambio</th><th class="hide-sm">Visto desde</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+
+  <p class="muted small" style="margin-top:24px">Se actualiza cada hora con GitHub Actions. Fuentes: Frávega, Cetrogar, Naldo y On City (envío a Córdoba). Mercado Libre y tiendas locales, próximamente.</p>
+</div>
+</div>
+
+<script>
+const MODELS = [["slim_digital", "Slim Digital"], ["pro", "Pro"], ["slim_standard", "Slim con lectora"], ["all", "Todas"]];
+const RULES = { tope: "Tope", promedio: "Bajo el promedio", baja: "Bajó", cuotas: "Cuotas s/i", usada: "Usada" };
+const fmt = n => n == null ? "—" : "$" + Math.round(n).toLocaleString("es-AR");
+const fmtShort = n => n >= 1e6 ? "$" + (n / 1e6).toLocaleString("es-AR", { maximumFractionDigits: 2 }) + " M" : "$" + Math.round(n / 1e3) + " k";
+const fmtDate = s => new Date(s).toLocaleString("es-AR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const fmtDay = s => new Date(s + "T12:00").toLocaleDateString("es-AR", { day: "numeric", month: "short" });
+
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k instanceof Node ? k : document.createTextNode(k));
+  return e;
+}
+
+let db, model = "slim_digital";
+
+async function load() {
+  db = await (await fetch("data/db.json", { cache: "no-store" })).json();
+  document.getElementById("updated").textContent = "Actualizado " + fmtDate(db.updated);
+  const stores = [...new Set(Object.values(db.offers).map(o => o.store))].sort();
+  const sel = document.getElementById("f-store");
+  stores.forEach(s => sel.append(el("option", { value: s, text: s })));
+  const tabs = document.getElementById("tabs");
+  for (const [id, label] of MODELS) {
+    const b = el("button", { class: "tab", type: "button", "aria-pressed": String(id === model), text: label });
+    b.onclick = () => { model = id; [...tabs.children].forEach(c => c.setAttribute("aria-pressed", String(c === b))); render(); };
+    tabs.append(b);
+  }
+  ["f-cond", "f-store", "f-bundle", "f-inactive"].forEach(id => document.getElementById(id).onchange = renderRows);
+  render();
+}
+
+const inModel = o => model === "all" || o.model === model;
+const label = m => db.config?.[m]?.label ?? m;
+
+function render() { renderTiles(); renderChart(); renderAlerts(); renderRows(); }
+
+function renderTiles() {
+  const active = Object.values(db.offers).filter(o => o.active && inModel(o));
+  const fresh = active.filter(o => o.condition === "new").sort((a, b) => a.price - b.price);
+  const used = active.filter(o => o.condition === "used").sort((a, b) => a.price - b.price);
+  const best = fresh[0];
+  const ref = model === "all" ? null : db.references?.[model];
+  const cfg = db.config?.[model] ?? {};
+  const tiles = document.getElementById("tiles");
+  tiles.replaceChildren(
+    tile("Más barata nueva", best ? fmt(best.price) : "—",
+      best ? el("a", { href: best.url, target: "_blank", rel: "noopener", text: `${best.store} · ${best.seller}` }) : "Sin stock"),
+    tile("Promedio del mercado", fmt(ref), model === "all" ? "Elegí un modelo" : "Mediana de las nuevas, últimos 7 días"),
+    tile("Tu tope", cfg.max_price ? fmt(cfg.max_price) : "Sin definir",
+      model === "all" ? "Por modelo" : cfg.alert ? `Avisa también si baja ${cfg.below_avg_pct}% del promedio` : "Sin avisos para este modelo"),
+    tile("Publicaciones activas", String(active.length), `${fresh.length} nuevas · ${used.length} usadas`),
+  );
+}
+function tile(lbl, value, sub) {
+  return el("div", { class: "card tile" }, el("div", { class: "label", text: lbl }), el("div", { class: "value", text: value }), el("div", { class: "sub" }, sub));
+}
+
+function renderChart() {
+  const box = document.getElementById("chart");
+  const note = document.getElementById("chart-note");
+  const m = model === "all" ? "slim_digital" : model;
+  document.getElementById("chart-title").textContent = `Precio de la PS5 ${label(m).replace("PS5 ", "")} nueva, por día`;
+  const days = Object.entries(db.market?.[m] ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  box.replaceChildren();
+  if (!days.length) { box.append(el("div", { class: "empty", text: "Sin datos todavía" })); note.textContent = ""; return; }
+  note.textContent = days.length < 3 ? "El historial se va completando con cada corrida (una por hora)." : `${days.length} días de datos.`;
+
+  const W = Math.max(box.clientWidth, 280), H = 240, L = 56, R = 12, T = 10, B = 24;
+  const vals = days.flatMap(([, v]) => [v.min, v.median]);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.15 || hi * 0.1; lo = Math.max(0, lo - pad); hi += pad;
+  const x = i => days.length === 1 ? L + (W - L - R) / 2 : L + i * (W - L - R) / (days.length - 1);
+  const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const ns = "http://www.w3.org/2000/svg";
+  const s = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Precio mínimo y mediana por día" });
+  for (let i = 0; i <= 4; i++) {
+    const v = lo + (hi - lo) * i / 4, yy = y(v);
+    svg.append(s("line", { x1: L, x2: W - R, y1: yy, y2: yy, stroke: "var(--grid)", "stroke-width": 1 }));
+    const t = s("text", { x: L - 8, y: yy + 4, "text-anchor": "end" }); t.textContent = fmtShort(v); svg.append(t);
+  }
+  const step = Math.ceil(days.length / 6);
+  days.forEach(([d], i) => { if (i % step === 0 || i === days.length - 1) {
+    const t = s("text", { x: x(i), y: H - 6, "text-anchor": "middle" }); t.textContent = fmtDay(d); svg.append(t); } });
+  for (const [key, color] of [["median", "var(--series-2)"], ["min", "var(--series-1)"]]) {
+    if (days.length > 1) svg.append(s("polyline", { points: days.map(([, v], i) => `${x(i)},${y(v[key])}`).join(" "),
+      fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    days.forEach(([, v], i) => svg.append(s("circle", { cx: x(i), cy: y(v[key]), r: days.length > 20 ? 0 : 4, fill: color, stroke: "var(--surface-1)", "stroke-width": 2 })));
+  }
+  const hair = s("line", { y1: T, y2: H - B, stroke: "var(--text-secondary)", "stroke-width": 1, opacity: 0 });
+  svg.append(hair);
+  const tip = el("div", { class: "tip" });
+  const hit = s("rect", { x: L, y: 0, width: W - L - R, height: H, fill: "transparent" });
+  const show = clientX => {
+    const r = svg.getBoundingClientRect(), px = (clientX - r.left) * W / r.width;
+    let i = 0; days.forEach((_, j) => { if (Math.abs(x(j) - px) < Math.abs(x(i) - px)) i = j; });
+    const [d, v] = days[i];
+    hair.setAttribute("x1", x(i)); hair.setAttribute("x2", x(i)); hair.setAttribute("opacity", .5);
+    tip.replaceChildren(el("div", { class: "muted", text: fmtDay(d) + ` · ${v.n} publicaciones` }),
+      ...[["min", "Más barata", "var(--series-1)"], ["median", "Mediana", "var(--series-2)"]].map(([k, n, c]) =>
+        el("div", { class: "row" }, el("span", { class: "key", style: `background:${c}` }), el("strong", { text: fmt(v[k]) }), el("span", { class: "muted", text: n }))));
+    const left = x(i) * r.width / W;
+    tip.style.left = Math.min(Math.max(left - 80, 0), r.width - 170) + "px"; tip.style.top = "8px"; tip.style.opacity = 1;
+  };
+  hit.addEventListener("pointermove", e => show(e.clientX));
+  hit.addEventListener("pointerleave", () => { tip.style.opacity = 0; hair.setAttribute("opacity", 0); });
+  svg.append(hit);
+  box.append(svg, tip);
+}
+
+function renderAlerts() {
+  const list = document.getElementById("alerts");
+  const items = (db.alerts ?? []).filter(a => inModel(a)).slice(0, 30);
+  list.replaceChildren(...(items.length ? items.map(a => el("li", {},
+    el("div", {}, el("span", { class: "t", text: fmt(a.price) }), " · ", el("a", { href: a.url, target: "_blank", rel: "noopener", style: "color:inherit", text: a.title })),
+    el("div", { class: "muted small", text: `${a.store} · ${fmtDate(a.ts)}` }),
+    el("div", { class: "chips" }, a.reasons.map(r => el("span", { class: "chip good", text: r })))))
+    : [el("li", { class: "muted small", style: "border:0", text: "Todavía no hubo avisos para este modelo." })]));
+}
+
+function renderRows() {
+  const cond = document.getElementById("f-cond").value, store = document.getElementById("f-store").value;
+  const noBundle = document.getElementById("f-bundle").checked, inactive = document.getElementById("f-inactive").checked;
+  const ref = db.references ?? {};
+  const rows = Object.values(db.offers).filter(o => inModel(o) && (inactive || o.active)
+      && (cond === "all" || o.condition === cond) && (store === "all" || o.store === store) && (!noBundle || !o.bundle))
+    .sort((a, b) => (b.active - a.active) || a.price - b.price);
+  const body = document.getElementById("rows");
+  if (!rows.length) { body.replaceChildren(el("tr", {}, el("td", { colspan: 5, class: "empty", text: "No hay publicaciones con estos filtros." }))); return; }
+  body.replaceChildren(...rows.map(o => {
+    const h = o.history, prev = h.length > 1 ? h[h.length - 2][1] : null;
+    const diff = prev ? o.price - prev : 0;
+    const r = ref[o.model], below = r && o.condition === "new" ? Math.round(100 * (1 - o.price / r)) : null;
+    const chips = [];
+    if (model === "all") chips.push(el("span", { class: "chip", text: label(o.model) }));
+    if (o.condition === "used") chips.push(el("span", { class: "chip warn", text: o.months_used != null ? `Usada · ${o.months_used} meses` : "Usada · uso sin especificar" }));
+    if (o.bundle) chips.push(el("span", { class: "chip", text: "Bundle" }));
+    if (o.csi >= 6) chips.push(el("span", { class: "chip good", text: `${o.csi} cuotas s/i de ${fmt(o.price / o.csi)}` }));
+    if (below >= 5) chips.push(el("span", { class: "chip good", text: `${below}% bajo el promedio` }));
+    if (o.list_price > o.price * 1.05) chips.push(el("span", { class: "chip", text: `Antes ${fmt(o.list_price)}` }));
+    return el("tr", { class: o.active ? "" : "inactive" },
+      el("td", { class: "num", text: fmt(o.price) }),
+      el("td", { class: "prod" }, el("a", { href: o.url, target: "_blank", rel: "noopener", text: o.title }), el("div", { class: "chips" }, chips)),
+      el("td", {}, el("div", { text: o.store }), el("div", { class: "muted small", text: o.seller === o.store ? o.location : `${o.seller} · ${o.location}` })),
+      el("td", { class: "hide-sm num " + (diff < 0 ? "down" : "up"), text: diff ? (diff < 0 ? "▼ " : "▲ ") + fmt(Math.abs(diff)) : "—" }),
+      el("td", { class: "hide-sm muted small", style: "white-space:nowrap", text: fmtDate(o.first_seen) }));
+  }));
+}
+
+addEventListener("resize", () => db && renderChart());
+load().catch(e => { document.getElementById("updated").textContent = "No se pudieron cargar los datos: " + e.message; });
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "_comentario": "Editá este archivo para ajustar qué cuenta como oferta. Precios en pesos argentinos.",
+
+  "models": {
+    "slim_digital":  { "label": "PS5 Slim Digital",     "alert": true,  "max_price": null, "below_avg_pct": 8 },
+    "pro":           { "label": "PS5 Pro",              "alert": true,  "max_price": null, "below_avg_pct": 15 },
+    "slim_standard": { "label": "PS5 Slim con lectora", "alert": false, "max_price": null, "below_avg_pct": 10 },
+    "standard":      { "label": "PS5 (modelo original)", "alert": false, "max_price": null, "below_avg_pct": 10 }
+  },
+
+  "price_drop_pct": 3,
+  "csi_min_cuotas": 6,
+  "avg_window_days": 7,
+
+  "used": {
+    "max_months": 12,
+    "min_discount_pct": 20
+  },
+
+  "sources": {
+    "vtex": {
+      "enabled": true,
+      "stores": {
+        "Frávega":  "https://www.fravega.com",
+        "Cetrogar": "https://www.cetrogar.com.ar",
+        "Naldo":    "https://www.naldo.com.ar",
+        "On City":  "https://www.oncity.com"
+      },
+      "queries": ["consola ps5", "playstation 5", "ps5 slim digital", "ps5 pro"]
+    },
+    "mercadolibre": {
+      "enabled": false,
+      "_comentario": "Necesita credenciales de la API oficial (ver README). state = Córdoba.",
+      "state_id": "TUxBUENPUmFkZGIw",
+      "queries": ["ps5 slim digital", "ps5 pro", "playstation 5 usada"]
+    }
+  }
+}

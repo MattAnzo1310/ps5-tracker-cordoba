@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.ml_refresh_token
+docs/data/*.tmp

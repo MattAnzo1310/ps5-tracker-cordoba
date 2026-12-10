@@ -1,0 +1,779 @@
+{
+ "alerts": [
+  {
+   "channels": [],
+   "model": "slim_digital",
+   "offer_id": "vtex:Frávega:990314172:Gabriel Panaccio",
+   "price": 1499999,
+   "reasons": [
+    "6 cuotas sin interés de $250.000"
+   ],
+   "rules": [
+    "cuotas"
+   ],
+   "store": "Frávega",
+   "title": "Consola Playstation 5 1tb Edición Digital Slim",
+   "ts": "2026-12-10T12:49-03:00",
+   "url": "https://www.fravega.com/consola-playstation-5-1tb-edicion-digital-slim-990314172/p"
+  },
+  {
+   "channels": [],
+   "model": "slim_digital",
+   "offer_id": "vtex:Frávega:990588073:Dinatech",
+   "price": 1074379,
+   "reasons": [
+    "31% bajo el promedio del mercado ($1.568.181)"
+   ],
+   "rules": [
+    "promedio"
+   ],
+   "store": "Frávega",
+   "title": "Consola Playstation 5 Ps5 Slim 1tb Digital + Astro Bot Y Gt7 Blanco",
+   "ts": "2026-12-10T12:49-03:00",
+   "url": "https://www.fravega.com/consola-playstation-5-ps5-slim-1tb-digital---astro-bot-y-gt7-blanco-990588073/p"
+  },
+  {
+   "channels": [],
+   "model": "slim_digital",
+   "offer_id": "vtex:Frávega:990283375:Ebox",
+   "price": 1029751,
+   "reasons": [
+    "34% bajo el promedio del mercado ($1.568.181)"
+   ],
+   "rules": [
+    "promedio"
+   ],
+   "store": "Frávega",
+   "title": "Consola Playstation 5 Slim Edición Digital + Joystick Ps5",
+   "ts": "2026-12-10T12:49-03:00",
+   "url": "https://www.fravega.com/consola-playstation-5-slim-edicion-digital---joystick-ps5-990283375/p"
+  },
+  {
+   "channels": [],
+   "model": "pro",
+   "offer_id": "vtex:Frávega:990428903:Ebox",
+   "price": 2673553,
+   "reasons": [
+    "28% bajo el promedio del mercado ($3.736.776)",
+    "6 cuotas sin interés de $445.592"
+   ],
+   "rules": [
+    "promedio",
+    "cuotas"
+   ],
+   "store": "Frávega",
+   "title": "Consola Sony Playstation 5 Pro Cfi-7020 2tb Ps5 Digital",
+   "ts": "2026-12-10T12:49-03:00",
+   "url": "https://www.fravega.com/consola-sony-playstation-5-pro-cfi-7020-2tb-ps5-digital-990428903/p"
+  },
+  {
+   "channels": [],
+   "model": "slim_digital",
+   "offer_id": "vtex:Frávega:990285168:Dinatech",
+   "price": 1227321,
+   "reasons": [
+    "22% bajo el promedio del mercado ($1.568.181)",
+    "12 cuotas sin interés de $102.277"
+   ],
+   "rules": [
+    "promedio",
+    "cuotas"
+   ],
+   "store": "Frávega",
+   "title": "Consola Ps5 Sony Playstation 5 Slim 1tb Ed Digital + Bundle",
+   "ts": "2026-12-10T12:49-03:00",
+   "url": "https://www.fravega.com/consola-ps5-sony-playstation-5-slim-1tb-ed-digital---bundle-990285168/p"
+  }
+ ],
+ "config": {
+  "pro": {
+   "alert": true,
+   "below_avg_pct": 15,
+   "label": "PS5 Pro",
+   "max_price": null
+  },
+  "slim_digital": {
+   "alert": true,
+   "below_avg_pct": 8,
+   "label": "PS5 Slim Digital",
+   "max_price": null
+  },
+  "slim_standard": {
+   "alert": false,
+   "below_avg_pct": 10,
+   "label": "PS5 Slim con lectora",
+   "max_price": null
+  },
+  "standard": {
+   "alert": false,
+   "below_avg_pct": 10,
+   "label": "PS5 (modelo original)",
+   "max_price": null
+  }
+ },
+ "market": {
+  "pro": {
+   "2026-12-10": {
+    "median": 3736776,
+    "min": 2673553,
+    "n": 2
+   }
+  },
+  "slim_digital": {
+   "2026-12-10": {
+    "median": 1568181,
+    "min": 1029751,
+    "n": 10
+   }
+  },
+  "slim_standard": {
+   "2026-12-10": {
+    "median": 1833658,
+    "min": 966941,
+    "n": 12
+   }
+  }
+ },
+ "offers": {
+  "vtex:Frávega:990282585:Dinatech": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1573196
+    ]
+   ],
+   "id": "vtex:Frávega:990282585:Dinatech",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/44905531/image-127eaf2d212b4a548f172ceb0432478d.jpg?v=638503565008800000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 1903567,
+   "location": "Envío a Córdoba",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 1573196,
+   "seller": "Dinatech",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Ps5 Sony Playstation 5 Slim 1tb Ed Standard + Bundle",
+   "url": "https://www.fravega.com/consola-ps5-sony-playstation-5-slim-1tb-ed-standard---bundle-990282585/p"
+  },
+  "vtex:Frávega:990283374:Ebox": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 6,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1897404
+    ]
+   ],
+   "id": "vtex:Frávega:990283374:Ebox",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/44908779/image-77f78c522e3a4b83b129350333d7f3e5.jpg?v=638506035392800000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 2295859,
+   "location": "Envío a Córdoba",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 1897404,
+   "seller": "Ebox",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Playstation 5 Slim Edición Estandar + Joystick Ps5",
+   "url": "https://www.fravega.com/consola-playstation-5-slim-edicion-estandar---joystick-ps5-990283374/p"
+  },
+  "vtex:Frávega:990283375:Ebox": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1029751
+    ]
+   ],
+   "id": "vtex:Frávega:990283375:Ebox",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/44908783/image-7d1c161cd85b49e1bd6a6901c6b53e54.jpg?v=638506035395770000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 1499999,
+   "location": "Envío a Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 1029751,
+   "seller": "Ebox",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Playstation 5 Slim Edición Digital + Joystick Ps5",
+   "url": "https://www.fravega.com/consola-playstation-5-slim-edicion-digital---joystick-ps5-990283375/p"
+  },
+  "vtex:Frávega:990285168:Dinatech": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 12,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1227321
+    ]
+   ],
+   "id": "vtex:Frávega:990285168:Dinatech",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/44918060/image-e4b8f2b965344511baa7c27639be9a5d.jpg?v=638509428840170000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 1485059,
+   "location": "Envío a Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 1227321,
+   "seller": "Dinatech",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Ps5 Sony Playstation 5 Slim 1tb Ed Digital + Bundle",
+   "url": "https://www.fravega.com/consola-ps5-sony-playstation-5-slim-1tb-ed-digital---bundle-990285168/p"
+  },
+  "vtex:Frávega:990314172:Gabriel Panaccio": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 6,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1499999
+    ]
+   ],
+   "id": "vtex:Frávega:990314172:Gabriel Panaccio",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/45150076/image-cc0503628a004b09959042cad1f4bab1.jpg?v=638590762931700000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 1499999,
+   "location": "Envío a Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 1499999,
+   "seller": "Gabriel Panaccio",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Playstation 5 1tb Edición Digital Slim",
+   "url": "https://www.fravega.com/consola-playstation-5-1tb-edicion-digital-slim-990314172/p"
+  },
+  "vtex:Frávega:990361178:Dinatech": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1946388
+    ]
+   ],
+   "id": "vtex:Frávega:990361178:Dinatech",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/45352295/image-2fcca5443cc34d6b922c4154b933400f.jpg?v=638690950221470000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 2355129,
+   "location": "Envío a Córdoba",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 1946388,
+   "seller": "Dinatech",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Sony Playstation 5 Ps5 Slim 1tb Std + Bundle + Fc 25",
+   "url": "https://www.fravega.com/consola-sony-playstation-5-ps5-slim-1tb-std---bundle---fc-25-990361178/p"
+  },
+  "vtex:Frávega:990361202:Dinatech": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1457113
+    ]
+   ],
+   "id": "vtex:Frávega:990361202:Dinatech",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/45353454/image-6bf9e70f75dd4c84a44102f5e6f5124c.jpg?v=638691047053000000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 1763107,
+   "location": "Envío a Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 1457113,
+   "seller": "Dinatech",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Sony Ps5 Slim Digital 2 Dualsense + Estacion Carga",
+   "url": "https://www.fravega.com/consola-sony-ps5-slim-digital-2-dualsense---estacion-carga-990361202/p"
+  },
+  "vtex:Frávega:990412585:Dinatech": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1612317
+    ]
+   ],
+   "id": "vtex:Frávega:990412585:Dinatech",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/45505949/image-2674d94ba20b4ea4bbc917c88c83e950.jpg?v=638761783117030000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 1950904,
+   "location": "Envío a Córdoba",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 1612317,
+   "seller": "Dinatech",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Sony Playstation 5 Ps5 Slim 1tb Std + Bundle + Gta V",
+   "url": "https://www.fravega.com/consola-sony-playstation-5-ps5-slim-1tb-std---bundle---gta-v-990412585/p"
+  },
+  "vtex:Frávega:990412586:Dinatech": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     2076915
+    ]
+   ],
+   "id": "vtex:Frávega:990412586:Dinatech",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/45505953/image-1e6dabe566cc488ebc3b32bd01418a40.jpg?v=638761783120430000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 2513067,
+   "location": "Envío a Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2076915,
+   "seller": "Dinatech",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Sony Playstation 5 Ps5 Slim 1tb Dig Bundle + Portal",
+   "url": "https://www.fravega.com/consola-sony-playstation-5-ps5-slim-1tb-dig-bundle---portal-990412586/p"
+  },
+  "vtex:Frávega:990412587:Dinatech": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1849134
+    ]
+   ],
+   "id": "vtex:Frávega:990412587:Dinatech",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/45505958/image-1f521e84b86a4f118516ea45c5fa2792.jpg?v=638761783125430000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 2237452,
+   "location": "Envío a Córdoba",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 1849134,
+   "seller": "Dinatech",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Sony Playstation 5 Ps5 Slim 1tb Bundle + Spiderman 2",
+   "url": "https://www.fravega.com/consola-sony-playstation-5-ps5-slim-1tb-bundle---spiderman-2-990412587/p"
+  },
+  "vtex:Frávega:990412588:Dinatech": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1660113
+    ]
+   ],
+   "id": "vtex:Frávega:990412588:Dinatech",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/45505966/image-b411d7075f0744caa1de28f33ef361cb.jpg?v=638761783132270000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 2008737,
+   "location": "Envío a Córdoba",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 1660113,
+   "seller": "Dinatech",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Sony Playstation 5 Ps5 Slim 1tb Bundle + Astro Bot",
+   "url": "https://www.fravega.com/consola-sony-playstation-5-ps5-slim-1tb-bundle---astro-bot-990412588/p"
+  },
+  "vtex:Frávega:990428903:Ebox": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 6,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     2673553
+    ]
+   ],
+   "id": "vtex:Frávega:990428903:Ebox",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/45562843/image-a54ad25d0eca4af09a8f434d665ff6d8.jpg?v=638811060715200000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 3999999,
+   "location": "Envío a Córdoba",
+   "model": "pro",
+   "months_used": null,
+   "price": 2673553,
+   "seller": "Ebox",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Sony Playstation 5 Pro Cfi-7020 2tb Ps5 Digital",
+   "url": "https://www.fravega.com/consola-sony-playstation-5-pro-cfi-7020-2tb-ps5-digital-990428903/p"
+  },
+  "vtex:Frávega:990432440:MaxiHome": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 12,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     4799999
+    ]
+   ],
+   "id": "vtex:Frávega:990432440:MaxiHome",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/46822823/playstation-5-pro-digital-2tb-22480274.jpg?v=639319064232430000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 7312500,
+   "location": "Envío a Córdoba",
+   "model": "pro",
+   "months_used": null,
+   "price": 4799999,
+   "seller": "MaxiHome",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Playstation 5 Pro Digital 2tb",
+   "url": "https://www.fravega.com/playstation-5-pro-digital-2tb-22480274/p"
+  },
+  "vtex:Frávega:990479691:Ebox": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 6,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     966941
+    ]
+   ],
+   "id": "vtex:Frávega:990479691:Ebox",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/45712561/image-f67f746b4bb9407d86e242bbad690c74.jpg?v=638900004940130000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 1299999,
+   "location": "Envío a Córdoba",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 966941,
+   "seller": "Ebox",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Ps5 Slim Standard + Juego Astro Bot Y Gran Turismo 7",
+   "url": "https://www.fravega.com/consola-ps5-slim-standard---juego-astro-bot-y-gran-turismo-7-990479691/p"
+  },
+  "vtex:Frávega:990524949:Ebox": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1367768
+    ]
+   ],
+   "id": "vtex:Frávega:990524949:Ebox",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/45867274/image-6b6d946ffe8f43bdac9250af3b8d620e.jpg?v=638973558420570000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 2199999,
+   "location": "Envío a Córdoba",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 1367768,
+   "seller": "Ebox",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Ps5 Slim Standard + Juego Astro Bot Y Gran Turismo 7 Blanco",
+   "url": "https://www.fravega.com/consola-ps5-slim-standard---juego-astro-bot-y-gran-turismo-7-blanco-990524949/p"
+  },
+  "vtex:Frávega:990546567:Sony": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 12,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1818181
+    ]
+   ],
+   "id": "vtex:Frávega:990546567:Sony",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/45923642/image-caa9405e181e419c9750babd84f79c2e.jpg?v=639009733685800000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 2529998,
+   "location": "Envío a Córdoba",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 1818181,
+   "seller": "Sony",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Playstation 5 Slim Standard PS5 Juegos Astro Bot Gt7",
+   "url": "https://www.fravega.com/consola-playstation-5-slim-standard-ps5-juegos-astro-bot-gt7-990546567/p"
+  },
+  "vtex:Frávega:990546568:Sony": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 12,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1636363
+    ]
+   ],
+   "id": "vtex:Frávega:990546568:Sony",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/45923645/image-36033dd3d6594589be7c6211484cfdf9.jpg?v=639009733691900000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 2276998,
+   "location": "Envío a Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 1636363,
+   "seller": "Sony",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Playstation 5 Slim Digital PS5 Juegos Astro Bot Gt7",
+   "url": "https://www.fravega.com/consola-playstation-5-slim-digital-ps5-juegos-astro-bot-gt7-990546568/p"
+  },
+  "vtex:Frávega:990588073:Dinatech": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 1,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1074379
+    ]
+   ],
+   "id": "vtex:Frávega:990588073:Dinatech",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/46004731/image-71247ef6c83d46a38da80ccccb84dc94.jpg?v=639096161323270000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 1999998,
+   "location": "Envío a Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 1074379,
+   "seller": "Dinatech",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola Playstation 5 Ps5 Slim 1tb Digital + Astro Bot Y Gt7 Blanco",
+   "url": "https://www.fravega.com/consola-playstation-5-ps5-slim-1tb-digital---astro-bot-y-gt7-blanco-990588073/p"
+  },
+  "vtex:Frávega:990629124:nocnoc": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 12,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     3666736
+    ]
+   ],
+   "id": "vtex:Frávega:990629124:nocnoc",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/46148597/consola-de-videojuegos-playstation-ps5-de-1-tb-con-mando-22765016.jpg?v=639096157231400000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 4166745,
+   "location": "Envío a Córdoba",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 3666736,
+   "seller": "nocnoc",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Consola de videojuegos PlayStation PS5 de 1 TB con mando",
+   "url": "https://www.fravega.com/consola-de-videojuegos-playstation-ps5-de-1-tb-con-mando-22765016/p"
+  },
+  "vtex:Frávega:990699617:Frávega": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 12,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     1899999
+    ]
+   ],
+   "id": "vtex:Frávega:990699617:Frávega",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/46363743/playstation-5-ps5-digital-bundle-2-astro-gt7-342667.jpg?v=639149870453000000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 1899999,
+   "location": "Envío a Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 1899999,
+   "seller": "Frávega",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "PS5 DIGITAL GT7 ASTRO",
+   "url": "https://www.fravega.com/playstation-5-ps5-digital-bundle-2-astro-gt7-342667/p"
+  },
+  "vtex:Frávega:990793553:Demelf": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 12,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     2499999
+    ]
+   ],
+   "id": "vtex:Frávega:990793553:Demelf",
+   "image": "https://fravega.vteximg.com.br/arquivos/ids/46564015/sony-playstation-5-digital-edition-825gb-slim-joystick-dualsense-original-ps5-23009963.jpg?v=639226759056500000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 2878498,
+   "location": "Envío a Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 2499999,
+   "seller": "Demelf",
+   "source": "vtex",
+   "store": "Frávega",
+   "title": "Sony PlayStation 5 Digital Edition 825GB Slim + Joystick DualSense Original PS5",
+   "url": "https://www.fravega.com/sony-playstation-5-digital-edition-825gb-slim-joystick-dualsense-original-ps5-23009963/p"
+  },
+  "vtex:Naldo:48424:Naldo Lombardi SA Arg": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 6,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     2099999
+    ]
+   ],
+   "id": "vtex:Naldo:48424:Naldo Lombardi SA Arg",
+   "image": "https://naldoar.vteximg.com.br/arquivos/ids/223168/PS5_E_BNDL_GT7_AB_GME_RNDR_LT_PROD_RGB_LATAM_MIB_250822.jpg?v=639161977180170000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 2999998,
+   "location": "Envío a Córdoba",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2099999,
+   "seller": "Naldo Lombardi SA Arg",
+   "source": "vtex",
+   "store": "Naldo",
+   "title": "Playstation 5 Sony Hw Standard 1tb Ssd Slim Astro Gt7",
+   "url": "https://www.naldo.com.ar/ps5-hw-standard-1tb-ssd-slim-astro-gt7-506170/p"
+  },
+  "vtex:On City:134675:On City": {
+   "active": true,
+   "bundle": true,
+   "condition": "new",
+   "csi": 6,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     2099999
+    ]
+   ],
+   "id": "vtex:On City:134675:On City",
+   "image": "https://aremsaprod.vteximg.com.br/arquivos/ids/1249069/157505_01.jpg?v=639317565743500000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 2099999,
+   "location": "Envío a Córdoba",
+   "model": "slim_standard",
+   "months_used": null,
+   "price": 2099999,
+   "seller": "On City",
+   "source": "vtex",
+   "store": "On City",
+   "title": "Consola Ps5 Estandard Sony Hw 2115 St Gt7 Astro 1 Tb Blanco",
+   "url": "https://www.oncity.com/consola-ps5-estandard-sony-hw-2115-st-gt7-astro-1-tb-blanco-157505/p"
+  },
+  "vtex:On City:153313:MaxiHome": {
+   "active": true,
+   "bundle": false,
+   "condition": "new",
+   "csi": 15,
+   "first_seen": "2026-12-10T12:49-03:00",
+   "history": [
+    [
+     "2026-12-10T12:49-03:00",
+     3219999
+    ]
+   ],
+   "id": "vtex:On City:153313:MaxiHome",
+   "image": "https://aremsaprod.vteximg.com.br/arquivos/ids/1355779/image-b4c9d9a792288f05e21ca7814283db800.jpg?v=639229320090570000",
+   "last_seen": "2026-12-10T12:49-03:00",
+   "list_price": 5178583,
+   "location": "Envío a Córdoba",
+   "model": "slim_digital",
+   "months_used": null,
+   "price": 3219999,
+   "seller": "MaxiHome",
+   "source": "vtex",
+   "store": "On City",
+   "title": "PlayStation PS5 Slim digital 825GB",
+   "url": "https://www.oncity.com/playstation-ps5-slim-digital-825gb-153313/p"
+  }
+ },
+ "references": {
+  "pro": 3736776,
+  "slim_digital": 1568181,
+  "slim_standard": 1833658,
+  "standard": null
+ },
+ "sent": {
+  "vtex:Frávega:990283375:Ebox|promedio|1029751": "2026-12-10T12:49-03:00",
+  "vtex:Frávega:990285168:Dinatech|cuotas|1227321": "2026-12-10T12:49-03:00",
+  "vtex:Frávega:990285168:Dinatech|promedio|1227321": "2026-12-10T12:49-03:00",
+  "vtex:Frávega:990314172:Gabriel Panaccio|cuotas|1499999": "2026-12-10T12:49-03:00",
+  "vtex:Frávega:990428903:Ebox|cuotas|2673553": "2026-12-10T12:49-03:00",
+  "vtex:Frávega:990428903:Ebox|promedio|2673553": "2026-12-10T12:49-03:00",
+  "vtex:Frávega:990588073:Dinatech|promedio|1074379": "2026-12-10T12:49-03:00"
+ },
+ "updated": "2026-12-10T12:49-03:00"
+}

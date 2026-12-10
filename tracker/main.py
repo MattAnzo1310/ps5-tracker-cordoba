@@ -1,0 +1,81 @@
+"""Una corrida del tracker: busca ofertas, actualiza la base y manda avisos.
+
+Uso:
+  python -m tracker.main            corrida normal
+  python -m tracker.main --dry-run  no manda avisos ni guarda nada
+"""
+import argparse
+import json
+import os
+
+from . import store
+from .notify import format_alert, send
+from .rules import evaluate
+from .sources import SOURCES
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_PATH = os.path.join(ROOT, "docs", "data", "db.json")
+CONFIG_PATH = os.path.join(ROOT, "config.json")
+
+
+def run(dry_run: bool = False, found: list[dict] | None = None,
+        db_path: str = DB_PATH, config_path: str = CONFIG_PATH) -> dict:
+    with open(config_path, encoding="utf-8") as f:
+        cfg = json.load(f)
+    db = store.load(db_path)
+    first_run = not db["offers"]
+    ts = store.now()
+
+    if found is None:
+        found = []
+        for name, scfg in cfg["sources"].items():
+            if scfg.get("enabled"):
+                got = SOURCES[name].fetch(scfg)
+                print(f"[{name}] {len(got)} consolas encontradas")
+                found += got
+
+    previous = store.merge(db, found, ts)
+    store.update_market(db, ts)
+    window = cfg["avg_window_days"]
+    refs = {m: store.reference_price(db, m, ts, window) for m in cfg["models"]}
+
+    n_alerts = 0
+    for o in found:
+        hits = evaluate(o, previous.get(o["id"]), refs.get(o["model"]), refs.get(o["model"]), cfg)
+        # Un aviso por oferta, regla y precio: si el precio vuelve a bajar, avisa de nuevo.
+        hits = [h for h in hits if f"{o['id']}|{h[0]}|{o['price']}" not in db["sent"]]
+        if not hits:
+            continue
+        label = cfg["models"].get(o["model"], {}).get("label", o["model"])
+        msg = format_alert(o, hits, label)
+        # En la primera corrida no hay historia: registramos sin molestar.
+        channels = [] if (first_run or dry_run) else send(msg)
+        if dry_run:
+            print("[dry-run]\n" + msg["plain"] + "\n")
+        stamp = ts.isoformat(timespec="minutes")
+        for rule, _ in hits:
+            db["sent"][f"{o['id']}|{rule}|{o['price']}"] = stamp
+        store.add_alert(db, {"ts": stamp, "offer_id": o["id"], "rules": [r for r, _ in hits],
+                             "reasons": [w for _, w in hits], "title": o["title"],
+                             "store": o["store"], "model": o["model"], "price": o["price"],
+                             "url": o["url"], "channels": channels})
+        n_alerts += 1
+
+    # Olvidamos avisos de más de 30 días para que el archivo no crezca sin fin.
+    cutoff = (ts - store.timedelta(days=30)).isoformat(timespec="minutes")
+    db["sent"] = {k: v for k, v in db["sent"].items() if v >= cutoff}
+    db["updated"] = ts.isoformat(timespec="minutes")
+    db["config"] = {m: {k: c.get(k) for k in ("label", "alert", "max_price", "below_avg_pct")}
+                    for m, c in cfg["models"].items()}
+    db["references"] = refs
+    if not dry_run:
+        store.save(db, db_path)
+    print(f"Listo: {len(found)} ofertas activas, {n_alerts} avisos"
+          + (" (primera corrida: sin enviar)" if first_run and n_alerts else ""))
+    return db
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    run(dry_run=ap.parse_args().dry_run)
