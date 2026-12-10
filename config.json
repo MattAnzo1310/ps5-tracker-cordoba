@@ -17,6 +17,13 @@
     "cerca_pct": 10
   },
 
+  "resumen": {
+    "_comentario": "Resumen sin sonido cada N días, en la primera corrida después de esa hora (Córdoba).",
+    "cada_dias": 3,
+    "hora": 10,
+    "pagina_url": "https://mattanzo1310.github.io/ps5-tracker-cordoba/"
+  },
+
   "avisos": {
     "_comentario": "urgente = Telegram con sonido (+ WhatsApp). silencioso = Telegram sin sonido. El resto (promedio, baja, cuotas, usada) solo queda en la página.",
     "urgente": ["presupuesto", "tope"],

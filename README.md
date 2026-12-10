@@ -18,6 +18,10 @@ promedio o bajo tu tope). La Slim con lectora se muestra pero no avisa.
 
 Musimundo está "en mantenimiento" y no tiene API, por eso no figura.
 
+**Frávega rechaza (403) las conexiones desde los servidores de GitHub Actions.**
+Cuando una tienda no responde, sus ofertas quedan con los últimos datos (no se dan
+de baja) y la página y el resumen lo indican.
+
 ### Solo lo que se puede comprar desde Córdoba
 
 El stock que muestra el catálogo no es confiable (en Frávega muchas publicaciones
@@ -43,6 +47,13 @@ El bot solo escribe por lo que vale la pena:
 | 📋 Solo página | `promedio`, `baja`, `cuotas`, `usada` | No se manda; queda en "Últimos avisos" |
 
 Cada oferta avisa una sola vez por precio: si vuelve a bajar, avisa de nuevo.
+
+## Resumen
+
+Cada `resumen.cada_dias` días (3), en la primera corrida después de las `resumen.hora`
+(10 h), llega un resumen **sin sonido**: dólar, la más barata de cada modelo, cuánto le
+falta para el presupuesto, tiendas que no respondieron y cantidad de avisos.
+Para mandarlo ya: Actions → Run workflow → acción **resumen ahora**.
 
 ## Reglas (`config.json`)
 

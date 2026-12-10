@@ -4,12 +4,13 @@ Uso:
   python -m tracker.main            corrida normal
   python -m tracker.main --dry-run  no manda avisos ni guarda nada
   python -m tracker.main --test     manda un aviso de prueba por los canales configurados
+  python -m tracker.main --resumen  manda el resumen ahora
 """
 import argparse
 import json
 import os
 
-from . import dolar, store
+from . import dolar, resumen, store
 from .notify import PAGINA, format_alert, level_for, send
 from .rules import evaluate
 from .sources import SOURCES
@@ -27,15 +28,26 @@ def run(dry_run: bool = False, found: list[dict] | None = None,
     first_run = not db["offers"]
     ts = store.now()
 
+    status: dict[str, str | None] = {}
     if found is None:
         found = []
         for name, scfg in cfg["sources"].items():
             if scfg.get("enabled"):
-                got = SOURCES[name].fetch(scfg)
+                got = SOURCES[name].fetch(scfg, status)
                 print(f"[{name}] {len(got)} consolas encontradas")
                 found += got
 
-    previous = store.merge(db, found, ts)
+    failed = {s for s, err in status.items() if err}
+    stamp_now = ts.isoformat(timespec="minutes")
+    fuentes = db.setdefault("fuentes", {})
+    for s, err in status.items():
+        prev = fuentes.get(s, {})
+        fuentes[s] = {"ok": not err, "error": err, "revisado": stamp_now,
+                      "ultimo_ok": stamp_now if not err else prev.get("ultimo_ok")}
+    if failed:
+        print("Tiendas que no respondieron: " + ", ".join(sorted(failed)))
+
+    previous = store.merge(db, found, ts, failed)
     store.update_market(db, ts)
     window = cfg["avg_window_days"]
     refs = {m: store.reference_price(db, m, ts, window) for m in cfg["models"]}
@@ -78,6 +90,12 @@ def run(dry_run: bool = False, found: list[dict] | None = None,
                     for m, c in cfg["models"].items()}
     db["references"] = refs
     db["presupuesto"] = cfg.get("presupuesto")
+    if resumen.is_due(db, cfg, ts) and not dry_run:
+        if not db.get("ultimo_resumen"):  # recién activado: el primero va dentro de N días
+            db["ultimo_resumen"] = ts.isoformat(timespec="minutes")
+        elif send(resumen.build(db, cfg, ts)):
+            db["ultimo_resumen"] = ts.isoformat(timespec="minutes")
+            print("Resumen enviado")
     if not dry_run:
         store.save(db, db_path)
     print(f"Listo: {len(found)} ofertas activas, {n_alerts} avisos, {n_sent} enviados"
@@ -101,11 +119,23 @@ def send_test() -> list[str]:
     return channels
 
 
+def send_summary() -> list[str]:
+    """Manda el resumen ya (desde el botón de Actions), sin esperar los N días."""
+    with open(CONFIG_PATH, encoding="utf-8") as f:
+        cfg = json.load(f)
+    channels = send(resumen.build(store.load(DB_PATH), cfg, store.now()))
+    print("Resumen enviado por: " + (", ".join(channels) if channels else "ningún canal"))
+    return channels
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--resumen", action="store_true")
     args = ap.parse_args()
     if args.test:
         raise SystemExit(0 if send_test() else 1)
+    if args.resumen:
+        raise SystemExit(0 if send_summary() else 1)
     run(dry_run=args.dry_run)

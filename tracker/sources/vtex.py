@@ -167,15 +167,20 @@ def check_delivery(base_url: str, offer: dict, postal_code: str) -> dict | None:
     return {**offer, "verified": True, "delivery": opts, "location": describe(opts)}
 
 
-def fetch(cfg: dict) -> list[dict]:
+def fetch(cfg: dict, status: dict | None = None) -> list[dict]:
+    """Busca en todas las tiendas. En `status` deja, por tienda, None si anduvo
+    o el error si alguna búsqueda falló."""
+    status = {} if status is None else status
     seen, offers = set(), []
     cp = str(cfg.get("postal_code", "5000"))
     for store, base in cfg["stores"].items():
+        status.setdefault(store, None)
         for q in cfg["queries"]:
             try:
                 found = parse(store, search(base, q))
             except Exception as e:  # una tienda caída no frena al resto
                 print(f"[vtex] {store} '{q}': {e}")
+                status[store] = str(e)
                 continue
             for o in found:
                 if o["id"] in seen:

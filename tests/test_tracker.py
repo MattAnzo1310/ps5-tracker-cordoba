@@ -5,7 +5,7 @@ import unittest
 from datetime import timedelta
 from unittest import mock
 
-from tracker import dolar, main, store
+from tracker import dolar, main, resumen, store
 from tracker.classify import classify, is_bundle, months_of_use
 from tracker.rules import evaluate
 from tracker.sources import mercadolibre, vtex
@@ -248,6 +248,37 @@ class NivelesTest(unittest.TestCase):
             self.assertEqual("ENTRA EN TU PRESUPUESTO" in msg["plain"], level == "urgente")
 
 
+class ResumenTest(unittest.TestCase):
+    def at(self, day, hour):
+        return store.now().replace(year=2026, month=12, day=day, hour=hour, minute=17)
+
+    def test_cada_tres_dias_desde_las_diez(self):
+        db = {"ultimo_resumen": self.at(10, 10).isoformat(timespec="minutes")}
+        self.assertFalse(resumen.is_due(db, CFG, self.at(12, 11)))  # pasaron 2 días
+        self.assertFalse(resumen.is_due(db, CFG, self.at(13, 9)))   # 3 días, pero antes de las 10
+        self.assertTrue(resumen.is_due(db, CFG, self.at(13, 10)))
+        self.assertTrue(resumen.is_due({}, CFG, self.at(13, 10)))
+
+    def test_contenido(self):
+        ts = self.at(13, 10)
+        db = store.load("/no/existe")
+        store.merge(db, [offer(id="d", price=1_899_999, store="Frávega", location="Envío gratis"),
+                         offer(id="x", price=1_000_000, verified=False)], ts)
+        db["market"]["slim_digital"] = {"2026-12-10": {"min": 2_000_000, "median": 1, "n": 1}}
+        db["dolar"] = {"casa": "blue", "venta": 1675, "usada": "venta"}
+        db["dolar_hist"] = {"2026-12-10": 1650}
+        db["alerts"] = [{"ts": self.at(12, 15).isoformat(timespec="minutes"), "channels": ["telegram"]}]
+        msg = resumen.build(db, CFG, ts)
+        text = msg["plain"]
+        self.assertEqual(msg["level"], "silencioso")
+        self.assertIn("Dólar blue: $1.675 (▲ $25)", text)
+        self.assertIn("PS5 Slim Digital: $1.899.999 (US$ 1.134), ▼ $100.001", text)  # ignora la sin verificar
+        self.assertIn("Le faltan US$ 234 para tu presupuesto de US$ 900", text)
+        self.assertIn("PS5 Pro: sin stock para Córdoba", text)
+        self.assertIn("1 enviados, 0 solo en la página", text)
+        self.assertIn("mattanzo1310.github.io", text)
+
+
 class RunTest(unittest.TestCase):
     """Corridas completas con datos falsos: historia, avisos y deduplicación."""
 
@@ -312,6 +343,28 @@ class RunTest(unittest.TestCase):
         self.assertIn("presupuesto", db["alerts"][0]["rules"])
         self.assertEqual(db["dolar"]["venta"], 1675)
         self.assertIn("US$", send.call_args[0][0]["plain"])
+
+    def test_resumen_en_corrida(self):
+        a = offer(id="a", price=3_000_000, title="A", store="S", seller="s", location="C", url="u")
+        when = store.now().replace(hour=11)
+        with mock.patch("tracker.store.now", return_value=when):
+            db, send = self.run_with([a])
+        self.assertEqual(db["ultimo_resumen"][:10], when.date().isoformat())  # arranca a contar
+        send.assert_not_called()
+        later = when + timedelta(days=3)
+        with mock.patch("tracker.store.now", return_value=later):
+            db, send = self.run_with([a])
+        self.assertEqual(send.call_count, 1)
+        self.assertIn("Resumen PS5", send.call_args[0][0]["plain"])
+        self.assertEqual(db["ultimo_resumen"][:10], later.date().isoformat())
+
+    def test_tienda_caida_no_da_de_baja_sus_ofertas(self):
+        db = store.load(self.db)
+        ts = store.now()
+        store.merge(db, [offer(id="f", store="Frávega"), offer(id="o", store="On City")], ts)
+        store.merge(db, [], ts, {"Frávega"})
+        self.assertTrue(db["offers"]["f"]["active"])
+        self.assertFalse(db["offers"]["o"]["active"])
 
     def test_historial_viejo_se_borra(self):
         db = store.load(self.db)

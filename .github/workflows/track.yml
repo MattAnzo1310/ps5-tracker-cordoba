@@ -5,10 +5,14 @@ on:
     - cron: "17 * * * *"   # cada hora, al minuto 17 (UTC)
   workflow_dispatch:        # botón "Run workflow" para correrlo a mano
     inputs:
-      prueba:
-        description: "Mandar un mensaje de prueba (no busca ofertas)"
-        type: boolean
-        default: false
+      accion:
+        description: "Qué hacer"
+        type: choice
+        default: buscar
+        options:
+          - buscar
+          - mensaje de prueba
+          - resumen ahora
 
 permissions:
   contents: write
@@ -32,7 +36,7 @@ jobs:
         run: python -m unittest discover -s tests -t .
 
       - name: Mensaje de prueba
-        if: ${{ inputs.prueba }}
+        if: ${{ inputs.accion == 'mensaje de prueba' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -40,8 +44,15 @@ jobs:
           CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
         run: python -m tracker.main --test
 
+      - name: Resumen ahora
+        if: ${{ inputs.accion == 'resumen ahora' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m tracker.main --resumen
+
       - name: Buscar ofertas y avisar
-        if: ${{ !inputs.prueba }}
+        if: ${{ !inputs.accion || inputs.accion == 'buscar' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -53,7 +64,7 @@ jobs:
         run: python -m tracker.main
 
       - name: Guardar datos
-        if: ${{ !inputs.prueba }}
+        if: ${{ !inputs.accion || inputs.accion == 'buscar' }}
         run: |
           git config user.name "ps5-tracker-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

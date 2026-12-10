@@ -146,7 +146,8 @@
     </table></div>
   </section>
 
-  <p class="muted small" style="margin-top:24px">Se actualiza cada hora con GitHub Actions. Fuentes: Frávega, Cetrogar, Naldo y On City. Cada publicación se verifica simulando la compra con CP 5000: solo aparecen las que tienen stock y se pueden enviar o retirar en Córdoba. Mercado Libre y tiendas locales, próximamente.</p>
+  <p class="small" id="fuentes" style="margin-top:24px"></p>
+  <p class="muted small" style="margin-top:8px">Se actualiza cada hora con GitHub Actions. Fuentes: Frávega, Cetrogar, Naldo y On City. Cada publicación se verifica simulando la compra con CP 5000: solo aparecen las que tienen stock y se pueden enviar o retirar en Córdoba. Mercado Libre y tiendas locales, próximamente.</p>
 </div>
 </div>
 
@@ -191,7 +192,15 @@ async function load() {
 const inModel = o => model === "all" || o.model === model;
 const label = m => db.config?.[m]?.label ?? m;
 
-function render() { renderTiles(); renderChart(); renderAlerts(); renderRows(); }
+function renderFuentes() {
+  const f = Object.entries(db.fuentes ?? {});
+  const box = document.getElementById("fuentes");
+  box.replaceChildren(...f.flatMap(([store, st], i) => [i ? " · " : "Tiendas: ",
+    el("span", { class: st.ok ? "" : "chip warn", title: st.error ?? "", text: st.ok ? `${store} ✓` :
+      `${store}: no respondió${st.ultimo_ok ? " (datos del " + fmtDate(st.ultimo_ok) + ")" : ""}` })]));
+}
+
+function render() { renderFuentes(); renderTiles(); renderChart(); renderAlerts(); renderRows(); }
 
 function renderTiles() {
   const active = Object.values(db.offers).filter(o => o.active && inModel(o));

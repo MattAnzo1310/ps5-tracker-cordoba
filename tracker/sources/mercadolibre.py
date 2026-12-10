@@ -69,7 +69,7 @@ def parse(results: list[dict]) -> list[dict]:
     return offers
 
 
-def fetch(cfg: dict) -> list[dict]:
+def fetch(cfg: dict, status: dict | None = None) -> list[dict]:
     token = _token()
     if not token:
         print("[mercadolibre] sin credenciales, se saltea")

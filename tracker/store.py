@@ -32,8 +32,12 @@ def save(db: dict, path: str) -> None:
     os.replace(tmp, path)
 
 
-def merge(db: dict, found: list[dict], ts: datetime) -> dict[str, int | None]:
-    """Incorpora las ofertas de esta corrida. Devuelve el precio anterior de cada una."""
+def merge(db: dict, found: list[dict], ts: datetime,
+          failed_stores: set[str] = frozenset()) -> dict[str, int | None]:
+    """Incorpora las ofertas de esta corrida. Devuelve el precio anterior de cada una.
+
+    Las ofertas de una tienda que no respondió no se dan de baja: no sabemos si siguen.
+    """
     stamp = ts.isoformat(timespec="minutes")
     previous: dict[str, int | None] = {}
     found_ids = set()
@@ -53,7 +57,7 @@ def merge(db: dict, found: list[dict], ts: datetime) -> dict[str, int | None]:
                                      "first_seen": stamp, "last_seen": stamp, "active": True}
     cutoff = (ts - timedelta(days=KEEP_INACTIVE_DAYS)).isoformat(timespec="minutes")
     for oid in list(db["offers"]):
-        if oid not in found_ids:
+        if oid not in found_ids and db["offers"][oid].get("store") not in failed_stores:
             db["offers"][oid]["active"] = False
             if db["offers"][oid]["last_seen"] < cutoff:
                 del db["offers"][oid]
