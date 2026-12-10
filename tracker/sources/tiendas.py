@@ -1,11 +1,15 @@
-"""Tiendas que no usan VTEX: locales de Córdoba y tiendas gamer online.
+"""Tiendas que no usan VTEX: locales de Córdoba, tiendas gamer y otras cadenas.
 
-No tienen una API común, pero todas publican los datos de sus productos en
-formato schema.org (JSON-LD) dentro de la página, que es lo que leen Google y
-los comparadores de precios:
-  - "Product" con nombre, precio, stock y estado (nuevo/usado).
-  - "ItemList" en las páginas de categoría: nombre y link de cada producto. En
-    ese caso entramos solo a los que parecen una consola PS5.
+Cada tienda tiene un "tipo" en config.json:
+  - "jsonld" (por defecto): la página publica los productos en formato
+    schema.org (JSON-LD), que es lo que leen Google y los comparadores:
+      "Product" con nombre, precio, stock y estado (nuevo/usado), o
+      "ItemList" con nombre y link; en ese caso entramos solo a los que parecen
+      una consola PS5.
+  - "woocommerce": tiendas WordPress; se usa su API pública de productos
+    (/wp-json/wc/store/v1/products).
+  - "megatone": el listado de consolas de Megatone (sin JSON-LD; los datos del
+    producto están en el HTML de cada tarjeta).
 
 Estas tiendas no tienen un checkout que se pueda simular, así que no se puede
 verificar el envío al CP como en las cadenas. En config.json cada tienda dice
@@ -94,40 +98,47 @@ def _image(product: dict) -> str | None:
     return img
 
 
-def parse_product(store: str, scfg: dict, product: dict, page_url: str) -> dict | None:
-    title = html.unescape(product.get("name") or "").strip()
+def make_offer(store: str, scfg: dict, title: str, price: int, url: str, *,
+               image: str | None = None, used: bool = False, list_price: int | None = None,
+               csi: int = 1, seller: str | None = None, desc: str = "") -> dict | None:
+    """Arma la oferta en el formato común. None si no es una consola PS5."""
+    title = html.unescape(title or "").strip()
     model = classify(title)
-    if not model:
+    if not model or price <= 0:
         return None
-    offer = best_offer(product)
-    if not offer:
-        return None
-    offers_field = product.get("offers")
-    url = product.get("url") or (offers_field.get("url") if isinstance(offers_field, dict) else None)
-    url = urllib.parse.urljoin(page_url, url or page_url)
-    used = offer["condition"] in ("usedcondition", "refurbishedcondition", "damagedcondition") \
-        or is_used(title)
-    desc = product.get("description") or ""
+    used = used or is_used(title)
     return {
         "id": f"web:{store}:{url.split('?')[0].rstrip('/')}",
         "source": "tiendas",
         "store": store,
-        "seller": store,
+        "seller": seller or store,
         "title": title,
         "model": model,
         "bundle": is_bundle(title),
         "condition": "used" if used else "new",
-        "price": offer["price"],
-        "list_price": offer["price"],
-        "csi": 1,
+        "price": price,
+        "list_price": max(list_price or price, price),
+        "csi": csi,
         "url": url,
-        "image": _image(product),
+        "image": image,
         "location": scfg.get("entrega", ""),
         "delivery": {"envio": None, "retiro": [scfg["retiro"]], "retiro_dias": None}
         if scfg.get("retiro") else None,
         "months_used": months_of_use(f"{title} {desc}") if used else None,
         "verified": True,
     }
+
+
+def parse_product(store: str, scfg: dict, product: dict, page_url: str) -> dict | None:
+    offer = best_offer(product)
+    if not offer:
+        return None
+    offers_field = product.get("offers")
+    url = product.get("url") or (offers_field.get("url") if isinstance(offers_field, dict) else None)
+    used = offer["condition"] in ("usedcondition", "refurbishedcondition", "damagedcondition")
+    return make_offer(store, scfg, product.get("name"), offer["price"],
+                      urllib.parse.urljoin(page_url, url or page_url),
+                      image=_image(product), used=used, desc=product.get("description") or "")
 
 
 def scan_page(store: str, scfg: dict, url: str, budget: list[int]) -> list[dict]:
@@ -165,6 +176,62 @@ def scan_page(store: str, scfg: dict, url: str, budget: list[int]) -> list[dict]
     return offers
 
 
+def scan_woocommerce(store: str, scfg: dict, url: str, budget: list[int]) -> list[dict]:
+    """`url` es la base de la tienda; busca cada texto de `scfg["busquedas"]`."""
+    offers = []
+    for q in scfg.get("busquedas") or ["playstation 5"]:
+        api = (f"{url.rstrip('/')}/wp-json/wc/store/v1/products"
+               f"?search={urllib.parse.quote(q)}&per_page=50")
+        for p in json.loads(request(api)):
+            prices = p.get("prices") or {}
+            if not p.get("is_in_stock") or prices.get("currency_code", "ARS") != "ARS":
+                continue
+            unit = 10 ** int(prices.get("currency_minor_unit") or 0)
+            try:
+                price = round(int(prices.get("price") or 0) / unit)
+                regular = round(int(prices.get("regular_price") or 0) / unit)
+            except ValueError:
+                continue
+            image = ((p.get("images") or [{}])[0]).get("src")
+            o = make_offer(store, scfg, p.get("name"), price, p.get("permalink") or url,
+                           image=image, list_price=regular,
+                           desc=re.sub(r"<[^>]+>", " ", p.get("short_description") or ""))
+            if o:
+                offers.append(o)
+    return offers
+
+
+MEGATONE_CARD = re.compile(
+    r'<a href="(?P<url>/producto/[^"]+)"\s+onclick="gtmClickProductoListado\('
+    r"'(?P<sku>[^']+)',\s*\d+,\s*(?P<price>[\d.]+),\s*'(?P<name>(?:[^'\\]|\\.)*)'")
+
+
+def scan_megatone(store: str, scfg: dict, url: str, budget: list[int]) -> list[dict]:
+    """Tarjetas del listado: precio y nombre salen del onclick de cada producto."""
+    page = get_html(url)
+    cards = list(MEGATONE_CARD.finditer(page))
+    offers = []
+    for i, m in enumerate(cards):
+        block = page[m.end():cards[i + 1].start() if i + 1 < len(cards) else len(page)]
+        seller = re.search(r"Vendido por ([^<]+)<", block)
+        tachado = re.search(r'PrecioTachado[^>]*>\$([\d.]+)<', block)
+        cuotas = re.search(r"fNova-Bold>(\d+)</span>\s*<span[^>]*>x</span>\s*<span[^>]*>\$[\d.,]+"
+                           r"</span>\s*<div class=\"TextoSinInteres", block)
+        img = re.search(r'<img class="imagenListado[^"]*" src="([^"]+)"', block)
+        link = urllib.parse.urljoin(url, m["url"].split("?")[0])
+        o = make_offer(store, scfg, m["name"].replace("\\'", "'"), round(float(m["price"])), link,
+                       image=html.unescape(img.group(1)) if img else None,
+                       list_price=int(tachado.group(1).replace(".", "")) if tachado else None,
+                       csi=int(cuotas.group(1)) if cuotas else 1,
+                       seller=f"Megatone · {seller.group(1).strip()}" if seller else None)
+        if o:
+            offers.append(o)
+    return offers
+
+
+SCANNERS = {"jsonld": scan_page, "woocommerce": scan_woocommerce, "megatone": scan_megatone}
+
+
 def fetch(cfg: dict, status: dict | None = None) -> list[dict]:
     status = {} if status is None else status
     seen, offers = set(), []
@@ -173,7 +240,7 @@ def fetch(cfg: dict, status: dict | None = None) -> list[dict]:
         budget = [MAX_PRODUCT_PAGES]
         for url in scfg["urls"]:
             try:
-                found = scan_page(store, scfg, url, budget)
+                found = SCANNERS[scfg.get("tipo", "jsonld")](store, scfg, url, budget)
             except Exception as e:  # una tienda caída no frena al resto
                 print(f"[tiendas] {store} {url}: {e}")
                 status[store] = str(e)

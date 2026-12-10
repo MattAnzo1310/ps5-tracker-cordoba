@@ -9,7 +9,8 @@ import unicodedata
 
 # Palabras que, en la parte principal del título, indican un accesorio.
 EXCLUDE = [
-    "cubierta", "cover", "carcasa", "tapa", "unidad", "lectora", "disc drive",
+    "cubierta", "cover", "carcasa", "tapa", "unidad lectora", "unidad de disco",
+    "unidad optica", "lectora", "disc drive",
     "soporte", "base vertical", "base ", "portal", "reproductor", "mochila", "funda",
     "filtro", "red de", "antipolvo", "ventilador", "cooler", "hub", "cable",
     "cargador", "skin", "vinilo", "auricular", "headset", "razer", "volante",
@@ -19,7 +20,7 @@ EXCLUDE = [
 ]
 # Accesorios que se reconocen por cómo empieza el título (en un bundle aparecen después).
 EXCLUDE_START = ("joystick", "control", "mando", "dualsense", "juego", "game", "estacion",
-                 "lectora")
+                 "lectora", "unidad")
 # Categorías que nunca son consolas.
 EXCLUDE_CATEGORY = re.compile(r"\b(juegos?|accesorios?|servicios?|reparacion|repuestos?)\b")
 # Señales del modelo original (2020), el "fat": sin ellas, una PS5 con lectora es la Slim.

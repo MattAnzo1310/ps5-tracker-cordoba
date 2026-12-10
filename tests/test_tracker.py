@@ -35,6 +35,7 @@ class ClassifyTest(unittest.TestCase):
             "PS5 FAT STANDARD REACONDICIONADA": "standard",
             "PS5 SLIM STANDARD": "slim_standard",
             "Sony PlayStation 5 Pro 2 TB": "pro",
+            "PlayStation 5 Slim 825GB Digital en Stock Pocas Unidadades": "slim_digital",
         }
         for title, model in cases.items():
             self.assertEqual(classify(title), model, title)
@@ -194,6 +195,52 @@ class TiendasTest(unittest.TestCase):
         self.assertEqual((o["model"], o["price"]), ("slim_digital", 1843800))
         self.assertEqual(o["url"], "https://g.com/437094-ps5-slim-digital")
         self.assertEqual(o["delivery"]["retiro"], ["Gorila Games (Córdoba)"])
+
+    def test_woocommerce(self):
+        api = [
+            {"name": "PlayStation 5 Slim 825GB Digital en Stock Pocas Unidadades", "is_in_stock": True,
+             "permalink": "https://c.net/producto/ps5/", "images": [{"src": "https://c.net/a.jpg"}],
+             "prices": {"price": "180700000", "regular_price": "190000000", "currency_code": "ARS",
+                        "currency_minor_unit": 2}},
+            {"name": "Sony Playstation 5 Digital 825GB", "is_in_stock": False, "permalink": "x",
+             "prices": {"price": "146200000", "currency_code": "ARS", "currency_minor_unit": 2}},
+            {"name": "Joystick PlayStation 5 Original", "is_in_stock": True, "permalink": "y",
+             "prices": {"price": "17900000", "currency_code": "ARS", "currency_minor_unit": 2}},
+        ]
+        urls = []
+
+        def fake(url, *a, **k):
+            urls.append(url)
+            return json.dumps(api).encode()
+
+        scfg = {"tipo": "woocommerce", "urls": ["https://c.net"], "busquedas": ["playstation 5"],
+                "retiro": "Local"}
+        with mock.patch.object(tiendas, "request", side_effect=fake):
+            (o,) = tiendas.fetch({"stores": {"CBaFederal": scfg}})
+        self.assertEqual(urls, ["https://c.net/wp-json/wc/store/v1/products?search=playstation%205&per_page=50"])
+        self.assertEqual((o["model"], o["price"], o["list_price"]), ("slim_digital", 1807000, 1900000))
+        self.assertEqual((o["url"], o["image"]), ("https://c.net/producto/ps5/", "https://c.net/a.jpg"))
+
+    def test_megatone(self):
+        page = (
+            '<a href="/producto/playstation-ps5-slim-digital-825gb_MKT014JMHM/?psc=1" '
+            "onclick=\"gtmClickProductoListado('MKT014JMHM', 1, 3219999.00, 'Playstation Ps5 Slim Digital 825Gb', "
+            "'Sony', 'Gaming', 'Consolas', 300)\" class=x>"
+            '<img class="imagenListado dIB" src="https://m.net/i.webp?version=35">'
+            '<span class="nombreSeller mL8">Vendido por MAXIHOME</span>'
+            '<div class="fLeft PrecioTachado fNova-Light">$5.178.583</div>'
+            '<span class=fNova-Bold>18</span><span class="fNova-Light mL5 mR5">x</span>'
+            '<span class=fNova-Bold>$178889</span><div class="TextoSinInteres TextoSinInteresD">'
+            '<a href="/producto/joystick_MKT1/" onclick="gtmClickProductoListado(\'MKT1\', 2, 99999.00, '
+            "'Joystick Dualsense PS5', 'Sony')\">"
+        )
+        scfg = {"tipo": "megatone", "urls": ["https://www.megatone.net/listado/consolas/"]}
+        with mock.patch.object(tiendas, "get_html", return_value=page):
+            (o,) = tiendas.fetch({"stores": {"Megatone": scfg}})
+        self.assertEqual((o["model"], o["price"], o["list_price"], o["csi"]),
+                         ("slim_digital", 3219999, 5178583, 18))
+        self.assertEqual(o["seller"], "Megatone · MAXIHOME")
+        self.assertEqual(o["url"], "https://www.megatone.net/producto/playstation-ps5-slim-digital-825gb_MKT014JMHM/")
 
     def test_tienda_caida(self):
         status = {}

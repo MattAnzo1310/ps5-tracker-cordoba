@@ -11,21 +11,25 @@ promedio o bajo tu tope). La Slim con lectora se muestra pero no avisa.
 
 | Fuente | Estado |
 |---|---|
-| Cetrogar, Naldo, On City, Sony Store, Carrefour, Jumbo, Vstore | ✅ Funcionando (API pública de VTEX, con envío/retiro verificado para el CP) |
+| Cetrogar, Naldo, On City, Sony Store, Carrefour, Jumbo, Vstore, Garbarino | ✅ Funcionando (API pública de VTEX, con envío/retiro verificado para el CP) |
 | Locales de Córdoba: Córdoba Digital, Gorila Games, Space Gamer | ✅ Funcionando (datos de producto schema.org de la página; retiro en el local) |
 | Tiendas gamer online: Soy Gamer, Game Center | ✅ Funcionando (schema.org; envío a todo el país según la tienda, sin verificar el CP) |
+| CBaFederal (Nueva Córdoba y Carlos Paz), Notebooks Cba | ✅ Funcionando (API pública de WooCommerce; retiro en el local) |
+| Megatone | ✅ Funcionando (listado de consolas; envío según el vendedor del marketplace) |
 | Frávega | ❌ Rechaza las conexiones desde GitHub Actions (403): se revisa a mano |
 | Mercado Libre (Córdoba, nuevas y usadas) | ⏸️ Listo, falta crear la app y cargar las credenciales (ver abajo) |
-| Tienda BNA, Hendel | ❌ Bloquean bots o lo prohíben en robots.txt: no se usan |
+| Tienda BNA, Tienda Bancor, Hendel | ❌ Bloquean bots o lo prohíben en robots.txt: no se usan |
+| iClub (Villa Allende) | ❌ No respondió en las pruebas |
+| GameTech (Carlos Paz) | ⚠️ Tiene tienda online, pero sin consolas publicadas |
 | Warrecord (Alta Gracia, usadas), Airport | ⚠️ Tienen PS5 pero sin precio publicado ("consultar") |
 | Facebook Marketplace | 🔜 Fase 2 |
 
 Musimundo está "en mantenimiento" y no tiene API, por eso no figura.
 
-Para sumar otra tienda que publique datos de producto (casi todas las hechas con
-Tiendanube, WooCommerce o similares), alcanza con agregarla en
-`sources.tiendas.stores` de `config.json` con la URL de su categoría o búsqueda de
-PS5. Las reacondicionadas y outlet se toman como usadas.
+Para sumar otra tienda, alcanza con agregarla en `sources.tiendas.stores` de
+`config.json`: las hechas con Tiendanube y similares, con la URL de su categoría o
+búsqueda de PS5; las de WordPress/WooCommerce, con `"tipo": "woocommerce"` y la URL
+base de la tienda. Las reacondicionadas y outlet se toman como usadas.
 
 **Frávega rechaza (403) las conexiones desde los servidores de GitHub Actions.**
 Cuando una tienda no responde, sus ofertas quedan con los últimos datos (no se dan

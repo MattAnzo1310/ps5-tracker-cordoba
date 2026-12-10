@@ -52,7 +52,8 @@
         "Sony Store": "https://store.sony.com.ar",
         "Carrefour": "https://www.carrefour.com.ar",
         "Jumbo":    "https://www.jumbo.com.ar",
-        "Vstore":   "https://www.vstore.com.ar"
+        "Vstore":   "https://www.vstore.com.ar",
+        "Garbarino": "https://www.garbarino.com"
       },
       "queries": ["consola ps5", "playstation 5", "ps5 slim digital", "ps5 pro"]
     },
@@ -82,6 +83,25 @@
         "Game Center": {
           "urls": ["https://gamecenterok.com/search/?q=ps5"],
           "entrega": "Tienda online (Morón, Bs. As.), envío a todo el país"
+        },
+        "CBaFederal": {
+          "tipo": "woocommerce",
+          "urls": ["https://cbafederal.net"],
+          "busquedas": ["playstation 5", "ps5"],
+          "entrega": "Locales en Nueva Córdoba y Villa Carlos Paz",
+          "retiro": "CBaFederal: Ángelo de Peredo 135 (Nueva Córdoba) o Villa Carlos Paz"
+        },
+        "Notebooks Cba": {
+          "tipo": "woocommerce",
+          "urls": ["https://notebookscba.com.ar"],
+          "busquedas": ["playstation 5", "ps5"],
+          "entrega": "Local en Nueva Córdoba, envío sin cargo a todo el país",
+          "retiro": "Notebooks Cba, Buenos Aires 1256 (Nueva Córdoba)"
+        },
+        "Megatone": {
+          "tipo": "megatone",
+          "urls": ["https://www.megatone.net/listado/tecnologia/videojuegos/consolas/"],
+          "entrega": "Envío a todo el país (marketplace de Megatone)"
         }
       }
     },
