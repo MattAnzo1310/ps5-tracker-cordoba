@@ -220,6 +220,34 @@ class PresupuestoTest(unittest.TestCase):
         self.assertIn("$1.675.000 (US$ 1.000)", format_alert(o, [], "PS5", 1675)["plain"])
 
 
+class NivelesTest(unittest.TestCase):
+    def test_cerca_del_presupuesto(self):
+        hits = dict(evaluate(offer(price=1_600_000), None, None, None, CFG, 1675))  # US$ 955
+        self.assertIn("cerca", hits)
+        self.assertIn("a US$ 55 de tu presupuesto", hits["cerca"])
+        self.assertNotIn("cerca", dict(evaluate(offer(price=1_700_000), None, None, None, CFG, 1675)))
+
+    def test_nivel(self):
+        from tracker.notify import level_for
+        self.assertEqual(level_for(["promedio", "presupuesto"], CFG), "urgente")
+        self.assertEqual(level_for(["cerca", "cuotas"], CFG), "silencioso")
+        self.assertEqual(level_for(["promedio", "baja", "cuotas"], CFG), "pagina")
+
+    def test_silencioso_sin_sonido_ni_whatsapp(self):
+        from tracker import notify
+        env = {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "1",
+               "CALLMEBOT_PHONE": "+54", "CALLMEBOT_APIKEY": "k"}
+        o = offer(title="PS5", store="S", seller="s", location="C", url="u")
+        for level, sound, whatsapp in [("silencioso", False, False), ("urgente", True, True)]:
+            msg = notify.format_alert(o, [("x", "y")], "PS5", 1675, level)
+            with mock.patch.dict(os.environ, env), mock.patch("tracker.notify.request") as req:
+                channels = notify.send(msg)
+            body = json.loads(req.call_args_list[0].kwargs["data"])
+            self.assertEqual(body["disable_notification"], not sound)
+            self.assertEqual("whatsapp" in channels, whatsapp)
+            self.assertEqual("ENTRA EN TU PRESUPUESTO" in msg["plain"], level == "urgente")
+
+
 class RunTest(unittest.TestCase):
     """Corridas completas con datos falsos: historia, avisos y deduplicación."""
 
@@ -268,6 +296,14 @@ class RunTest(unittest.TestCase):
              mock.patch("tracker.main.DB_PATH", self.db):
             self.assertEqual(main.send_test(), ["telegram"])
         self.assertIn("Prueba", send.call_args[0][0]["plain"])
+
+    def test_solo_pagina_no_escribe(self):
+        a = offer(id="a", price=3_000_000, title="A", store="S", seller="s", location="C", url="u")
+        self.run_with([a])
+        db, send = self.run_with([{**a, "price": 2_800_000}])  # bajó, pero lejos del presupuesto
+        send.assert_not_called()
+        self.assertEqual(db["alerts"][0]["level"], "pagina")
+        self.assertIn("baja", db["alerts"][0]["rules"])
 
     def test_presupuesto_en_corrida(self):
         a = offer(id="a", price=1_600_000, title="A", store="S", seller="s", location="C", url="u")

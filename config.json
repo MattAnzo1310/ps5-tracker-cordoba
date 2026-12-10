@@ -13,7 +13,14 @@
     "usd_max": 900,
     "usd_disponible": 800,
     "dolar": "blue",
-    "cotizacion": "venta"
+    "cotizacion": "venta",
+    "cerca_pct": 10
+  },
+
+  "avisos": {
+    "_comentario": "urgente = Telegram con sonido (+ WhatsApp). silencioso = Telegram sin sonido. El resto (promedio, baja, cuotas, usada) solo queda en la página.",
+    "urgente": ["presupuesto", "tope"],
+    "silencioso": ["cerca"]
   },
 
   "price_drop_pct": 3,

@@ -10,14 +10,19 @@ def usd_money(v: int | float) -> str:
 
 
 def budget_hit(price: int, usd_rate: float | None, cfg: dict) -> tuple[str, str] | None:
-    """Regla "presupuesto": el precio en dólares entra en lo que querés gastar."""
+    """Regla "presupuesto": el precio en dólares entra en lo que querés gastar.
+    Regla "cerca": se pasa del presupuesto por menos de `cerca_pct`%."""
     pcfg = cfg.get("presupuesto") or {}
     if not usd_rate or not pcfg.get("usd_max"):
         return None
     in_usd = price / usd_rate
-    if in_usd > pcfg["usd_max"]:
-        return None
     casa = pcfg.get("dolar", "blue")
+    if in_usd > pcfg["usd_max"]:
+        cerca = pcfg["usd_max"] * (1 + pcfg.get("cerca_pct", 0) / 100)
+        if in_usd <= cerca:
+            falta = in_usd - pcfg["usd_max"]
+            return ("cerca", f"{usd_money(in_usd)} al {casa}: a {usd_money(falta)} de tu presupuesto")
+        return None
     why = f"{usd_money(in_usd)} al {casa}: dentro de tu presupuesto de {usd_money(pcfg['usd_max'])}"
     if pcfg.get("usd_disponible") and in_usd <= pcfg["usd_disponible"]:
         why += f" (te alcanza con tus {usd_money(pcfg['usd_disponible'])})"

@@ -10,7 +10,7 @@ import json
 import os
 
 from . import dolar, store
-from .notify import format_alert, send
+from .notify import PAGINA, format_alert, level_for, send
 from .rules import evaluate
 from .sources import SOURCES
 
@@ -44,7 +44,7 @@ def run(dry_run: bool = False, found: list[dict] | None = None,
     if usd_rate:
         print(f"[dolar] {db['dolar']['casa']} {db['dolar']['usada']}: ${usd_rate}")
 
-    n_alerts = 0
+    n_alerts = n_sent = 0
     for o in found:
         hits = evaluate(o, previous.get(o["id"]), refs.get(o["model"]), refs.get(o["model"]), cfg, usd_rate)
         # Un aviso por oferta, regla y precio: si el precio vuelve a bajar, avisa de nuevo.
@@ -52,9 +52,12 @@ def run(dry_run: bool = False, found: list[dict] | None = None,
         if not hits:
             continue
         label = cfg["models"].get(o["model"], {}).get("label", o["model"])
-        msg = format_alert(o, hits, label, usd_rate)
+        level = level_for([r for r, _ in hits], cfg)
+        msg = format_alert(o, hits, label, usd_rate, level)
+        # Solo escribimos por lo que vale la pena; el resto queda en la página.
         # En la primera corrida no hay historia: registramos sin molestar.
-        channels = [] if (first_run or dry_run) else send(msg)
+        quiet = first_run or dry_run or level == PAGINA
+        channels = [] if quiet else send(msg)
         if dry_run:
             print("[dry-run]\n" + msg["plain"] + "\n")
         stamp = ts.isoformat(timespec="minutes")
@@ -63,8 +66,9 @@ def run(dry_run: bool = False, found: list[dict] | None = None,
         store.add_alert(db, {"ts": stamp, "offer_id": o["id"], "rules": [r for r, _ in hits],
                              "reasons": [w for _, w in hits], "title": o["title"],
                              "store": o["store"], "model": o["model"], "price": o["price"],
-                             "url": o["url"], "channels": channels})
+                             "url": o["url"], "channels": channels, "level": level})
         n_alerts += 1
+        n_sent += bool(channels)
 
     # Olvidamos avisos de más de 30 días para que el archivo no crezca sin fin.
     cutoff = (ts - store.timedelta(days=30)).isoformat(timespec="minutes")
@@ -76,7 +80,7 @@ def run(dry_run: bool = False, found: list[dict] | None = None,
     db["presupuesto"] = cfg.get("presupuesto")
     if not dry_run:
         store.save(db, db_path)
-    print(f"Listo: {len(found)} ofertas activas, {n_alerts} avisos"
+    print(f"Listo: {len(found)} ofertas activas, {n_alerts} avisos, {n_sent} enviados"
           + (" (primera corrida: sin enviar)" if first_run and n_alerts else ""))
     return db
 
@@ -91,7 +95,7 @@ def send_test() -> list[str]:
         "seller": "Vendedor", "location": "Retiro en Córdoba", "url": "https://example.com",
         "bundle": False}
     msg = format_alert(sample, [("prueba", "Mensaje de prueba: si lo ves, los avisos funcionan")],
-                       "Prueba del tracker", (db.get("dolar") or {}).get("venta"))
+                       "Prueba del tracker", (db.get("dolar") or {}).get("venta"), "urgente")
     channels = send(msg)
     print("Enviado por: " + (", ".join(channels) if channels else "ningún canal configurado"))
     return channels

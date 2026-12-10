@@ -32,7 +32,19 @@ dicen tener stock pero no se pueden comprar). Por eso cada oferta se verifica
 
 Si vivís en el interior, cambiá `postal_code` por el tuyo.
 
-## Cuándo avisa (`config.json`)
+## Cuándo te escribe el bot (`config.json` → `avisos`)
+
+El bot solo escribe por lo que vale la pena:
+
+| Nivel | Reglas | Cómo llega |
+|---|---|---|
+| 🚨 Urgente | `presupuesto`, `tope` | Telegram **con sonido** (y WhatsApp si está configurado) |
+| 🔕 Silencioso | `cerca` (hasta `cerca_pct`% arriba del presupuesto) | Telegram **sin sonido** |
+| 📋 Solo página | `promedio`, `baja`, `cuotas`, `usada` | No se manda; queda en "Últimos avisos" |
+
+Cada oferta avisa una sola vez por precio: si vuelve a bajar, avisa de nuevo.
+
+## Reglas (`config.json`)
 
 - **presupuesto** — el precio, pasado a dólares con el **blue venta** de
   [DolarApi](https://dolarapi.com), es de `presupuesto.usd_max` (US$ 900) o menos.

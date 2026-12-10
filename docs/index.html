@@ -11,7 +11,7 @@
     --bg: #f6f6f4; --surface-1: #ffffff; --border: #e3e3df;
     --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
     --series-1: #257de0; --series-2: #f47230;
-    --accent: #257de0; --good: #0a7d24; --good-bg: #e6f4e9; --warn-bg: #fff4dc; --warn: #8a5a00;
+    --accent: #257de0; --urgent: #c8261d; --urgent-bg: #fdecea; --good: #0a7d24; --good-bg: #e6f4e9; --warn-bg: #fff4dc; --warn: #8a5a00;
     --chip: #f0f0ee;
   }
   @media (prefers-color-scheme: dark) {
@@ -20,7 +20,7 @@
       --bg: #121212; --surface-1: #191919; --border: #2c2c2c;
       --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #262626;
       --series-1: #338ced; --series-2: #e76624;
-      --accent: #519ced; --good: #4cc565; --good-bg: #13301a; --warn-bg: #33270d; --warn: #f2c060;
+      --accent: #519ced; --urgent: #ff6b5e; --urgent-bg: #3a1714; --good: #4cc565; --good-bg: #13301a; --warn-bg: #33270d; --warn: #f2c060;
       --chip: #262626;
     }
   }
@@ -29,7 +29,7 @@
       --bg: #121212; --surface-1: #191919; --border: #2c2c2c;
       --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #262626;
       --series-1: #338ced; --series-2: #e76624;
-      --accent: #519ced; --good: #4cc565; --good-bg: #13301a; --warn-bg: #33270d; --warn: #f2c060;
+      --accent: #519ced; --urgent: #ff6b5e; --urgent-bg: #3a1714; --good: #4cc565; --good-bg: #13301a; --warn-bg: #33270d; --warn: #f2c060;
       --chip: #262626;
     }
   * { box-sizing: border-box; }
@@ -67,6 +67,10 @@
   .tip strong { font-variant-numeric: tabular-nums; }
   .alerts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; max-height: 300px; overflow: auto; }
   .alerts li { border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; }
+  .alerts li.urgente { border-color: var(--urgent); }
+  .alerts li.pagina { border-color: var(--border); }
+  .alerts li.pagina .t, .alerts li.pagina a { color: var(--text-secondary) !important; }
+  .chip.urgent { background: var(--urgent-bg); color: var(--urgent); font-weight: 600; }
   .alerts .t { font-weight: 600; font-variant-numeric: tabular-nums; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
   select, .check { font: inherit; font-size: 14px; background: var(--surface-1); color: var(--text-primary);
@@ -276,10 +280,12 @@ function renderChart() {
 function renderAlerts() {
   const list = document.getElementById("alerts");
   const items = (db.alerts ?? []).filter(a => inModel(a)).slice(0, 30);
-  list.replaceChildren(...(items.length ? items.map(a => el("li", {},
+  const LEVEL = { urgente: ["chip urgent", "🔔 Aviso urgente"], silencioso: ["chip", "🔕 Aviso sin sonido"], pagina: ["chip", "Solo en la página"] };
+  const levelOf = a => a.level ?? (a.channels?.length ? "silencioso" : "pagina");
+  list.replaceChildren(...(items.length ? items.map(a => el("li", { class: levelOf(a) },
     el("div", {}, el("span", { class: "t", text: fmt(a.price) }), usd(a.price) ? el("span", { class: "muted", text: " (" + usd(a.price) + ")" }) : "", " · ", el("a", { href: a.url, target: "_blank", rel: "noopener", style: "color:inherit", text: a.title })),
     el("div", { class: "muted small", text: `${a.store} · ${fmtDate(a.ts)}` }),
-    el("div", { class: "chips" }, a.reasons.map(r => el("span", { class: "chip good", text: r })))))
+    el("div", { class: "chips" }, el("span", { class: LEVEL[levelOf(a)][0], text: LEVEL[levelOf(a)][1] }), a.reasons.map(r => el("span", { class: levelOf(a) === "pagina" ? "chip" : "chip good", text: r })))))
     : [el("li", { class: "muted small", style: "border:0", text: "Todavía no hubo avisos para este modelo." })]));
 }
 
