@@ -13,7 +13,7 @@ promedio o bajo tu tope). La Slim con lectora se muestra pero no avisa.
 |---|---|
 | Cetrogar, Naldo, On City | ✅ Funcionando (API pública de VTEX) |
 | Frávega | ❌ Rechaza las conexiones desde GitHub Actions (403): se revisa a mano |
-| Mercado Libre (Córdoba, nuevas y usadas) | ⏸️ Escrito, desactivado: necesita credenciales de la API oficial |
+| Mercado Libre (Córdoba, nuevas y usadas) | ⏸️ Listo, falta crear la app y cargar las credenciales (ver abajo) |
 | Tiendas locales de Córdoba | 🔜 Pendiente: falta la lista de tiendas |
 | Facebook Marketplace | 🔜 Fase 2 |
 
@@ -88,12 +88,26 @@ solo arma la base.
    para obtener tu apikey y guardar `CALLMEBOT_PHONE` (ej. `+5493511234567`) y `CALLMEBOT_APIKEY`.
 5. Actions → *Buscar ofertas PS5* → **Run workflow** para la primera corrida.
 
-### Mercado Libre (cuando lo activemos)
+### Mercado Libre
 
-Mercado Libre bloquea el scraping desde servidores, así que hay que usar su API:
-crear una app en <https://developers.mercadolibre.com.ar>, autorizarla con tu cuenta
-para obtener un refresh token y guardar `ML_CLIENT_ID`, `ML_CLIENT_SECRET` y
-`ML_REFRESH_TOKEN`. Después, `"enabled": true` en `config.json`.
+Mercado Libre bloquea el scraping, así que se usa su API oficial con una app propia.
+
+1. Crear la app en <https://developers.mercadolibre.com.ar/devcenter> → *Crear aplicación*.
+   - URI de redirect: `https://mattanzo1310.github.io/ps5-tracker-cordoba/`
+   - Permisos: lectura y *offline access*. Sin tópicos ni notificaciones.
+2. Guardar en los secrets del repo `ML_CLIENT_ID` (App ID) y `ML_CLIENT_SECRET` (Secret Key).
+3. Actions → Run workflow → **mercado libre: probar**. Si termina en verde, listo.
+4. Si la prueba dice que la búsqueda necesita autorización de tu cuenta:
+   1. Crear un token de GitHub *fine-grained* solo para este repo, con permiso
+      **Secrets: Read and write**, y guardarlo como secret `ML_SECRETS_PAT`
+      (lo usa el workflow para guardar el token de ML, que cambia en cada uso).
+   2. Abrir (con tu App ID):
+      `https://auth.mercadolibre.com.ar/authorization?response_type=code&client_id=APP_ID&redirect_uri=https://mattanzo1310.github.io/ps5-tracker-cordoba/`
+      y aceptar. Te lleva a la página con `?code=TG-...` en la dirección.
+   3. En menos de 10 minutos: Run workflow → **mercado libre: canjear codigo**, pegando el `TG-...`.
+   4. Volver a correr **mercado libre: probar**.
+
+Sin credenciales, Mercado Libre se saltea sin romper nada.
 
 ## Uso local
 

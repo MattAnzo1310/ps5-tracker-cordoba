@@ -134,6 +134,45 @@ class MercadoLibreTest(unittest.TestCase):
         self.assertEqual(o["location"], "Villa Carlos Paz, Córdoba")
 
 
+class MercadoLibreTokenTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.file = os.path.join(self.tmp, "rt")
+        self.env = {"ML_CLIENT_ID": "id", "ML_CLIENT_SECRET": "sec", "ML_NEW_REFRESH_FILE": self.file}
+
+    def oauth(self, **resp):
+        return mock.patch("tracker.sources.mercadolibre._oauth", return_value=resp)
+
+    def test_sin_refresh_usa_token_de_app(self):
+        with mock.patch.dict(os.environ, self.env, clear=True), self.oauth(access_token="A") as o:
+            self.assertEqual(mercadolibre._token(), "A")
+        self.assertEqual(o.call_args[0][0]["grant_type"], "client_credentials")
+        self.assertFalse(os.path.exists(self.file))
+
+    def test_refresh_rotado_se_guarda(self):
+        env = {**self.env, "ML_REFRESH_TOKEN": "viejo"}
+        with mock.patch.dict(os.environ, env, clear=True), self.oauth(access_token="A", refresh_token="nuevo") as o:
+            self.assertEqual(mercadolibre._token(), "A")
+        self.assertEqual(o.call_args[0][0]["grant_type"], "refresh_token")
+        self.assertEqual(open(self.file).read(), "nuevo")
+
+    def test_canjear_codigo(self):
+        with mock.patch.dict(os.environ, self.env, clear=True), self.oauth(refresh_token="R") as o:
+            self.assertTrue(mercadolibre.exchange_code(" TG-123 ", "https://x/"))
+        self.assertEqual(o.call_args[0][0]["code"], "TG-123")
+        self.assertEqual(open(self.file).read(), "R")
+
+    def test_sin_credenciales_se_saltea(self):
+        status = {}
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(mercadolibre.fetch({"queries": ["ps5"], "state_id": "X"}, status), [])
+        self.assertEqual(status, {})
+
+    def test_publicaciones_en_dolares_se_saltean(self):
+        r = {"id": "MLA9", "title": "PS5 Slim Digital nueva", "price": 900, "currency_id": "USD"}
+        self.assertEqual(mercadolibre.parse([r]), [])
+
+
 def offer(**kw):
     base = {"id": "x", "model": "slim_digital", "condition": "new", "price": 1_000_000,
             "csi": 1, "months_used": None}
@@ -370,7 +409,8 @@ class RunTest(unittest.TestCase):
         db = store.load(self.db)
         db["fuentes"] = {"Frávega": {"ok": False}}
         store.save(db, self.db)
-        with mock.patch("tracker.main.SOURCES", {"vtex": mock.Mock(fetch=lambda cfg, st: st.update({"Naldo": None}) or [])}), \
+        with mock.patch("tracker.main.SOURCES", {"vtex": mock.Mock(fetch=lambda cfg, st: st.update({"Naldo": None}) or []),
+                                                "mercadolibre": mock.Mock(fetch=lambda cfg, st: [])}), \
              mock.patch("tracker.dolar.fetch", return_value=None):
             db = main.run(db_path=self.db, config_path=self.cfg)
         self.assertEqual(set(db["fuentes"]), {"Naldo"})

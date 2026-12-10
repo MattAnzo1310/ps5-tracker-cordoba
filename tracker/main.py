@@ -136,7 +136,23 @@ if __name__ == "__main__":
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--resumen", action="store_true")
+    ap.add_argument("--ml-probar", action="store_true")
+    ap.add_argument("--ml-codigo")
     args = ap.parse_args()
+    if args.ml_probar or args.ml_codigo:
+        from .sources import mercadolibre
+        with open(CONFIG_PATH, encoding="utf-8") as f:
+            mlcfg = json.load(f)["sources"]["mercadolibre"]
+        if args.ml_codigo:
+            try:
+                ok = mercadolibre.exchange_code(args.ml_codigo, mlcfg["redirect_uri"])
+            except Exception as e:
+                print(f"✗ Mercado Libre rechazó el código: {mercadolibre._error(e)}")
+                print("  El código dura pocos minutos y sirve una sola vez: generá otro.")
+                ok = False
+            print("✓ Código canjeado: refresh token listo para guardar" if ok else "✗ No se pudo canjear")
+            raise SystemExit(0 if ok else 1)
+        raise SystemExit(0 if mercadolibre.diagnose(mlcfg) else 1)
     if args.test:
         raise SystemExit(0 if send_test() else 1)
     if args.resumen:

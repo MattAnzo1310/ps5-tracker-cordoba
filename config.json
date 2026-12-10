@@ -53,10 +53,11 @@
       "queries": ["consola ps5", "playstation 5", "ps5 slim digital", "ps5 pro"]
     },
     "mercadolibre": {
-      "enabled": false,
-      "_comentario": "Necesita credenciales de la API oficial (ver README). state = Córdoba.",
+      "enabled": true,
+      "_comentario": "Necesita credenciales de la API oficial (ver README); sin ellas se saltea. state = Córdoba.",
+      "redirect_uri": "https://mattanzo1310.github.io/ps5-tracker-cordoba/",
       "state_id": "TUxBUENPUmFkZGIw",
-      "queries": ["ps5 slim digital", "ps5 pro", "playstation 5 usada"]
+      "queries": ["ps5 slim digital", "ps5 digital", "ps5 pro", "playstation 5", "ps5 usada"]
     }
   }
 }

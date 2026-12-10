@@ -13,6 +13,12 @@ on:
           - buscar
           - mensaje de prueba
           - resumen ahora
+          - "mercado libre: probar"
+          - "mercado libre: canjear codigo"
+      codigo_ml:
+        description: "Código TG-... de Mercado Libre (solo para canjear)"
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -51,6 +57,24 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m tracker.main --resumen
 
+      - name: "Mercado Libre: probar"
+        if: "${{ inputs.accion == 'mercado libre: probar' }}"
+        env:
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+          ML_REFRESH_TOKEN: ${{ secrets.ML_REFRESH_TOKEN }}
+        run: python -m tracker.main --ml-probar
+
+      - name: "Mercado Libre: canjear código"
+        if: "${{ inputs.accion == 'mercado libre: canjear codigo' }}"
+        env:
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+          CODIGO: ${{ inputs.codigo_ml }}
+        run: |
+          echo "::add-mask::$CODIGO"
+          python -m tracker.main --ml-codigo "$CODIGO"
+
       - name: Buscar ofertas y avisar
         if: ${{ !inputs.accion || inputs.accion == 'buscar' }}
         env:
@@ -62,6 +86,19 @@ jobs:
           ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
           ML_REFRESH_TOKEN: ${{ secrets.ML_REFRESH_TOKEN }}
         run: python -m tracker.main
+
+      - name: Guardar token renovado de Mercado Libre
+        if: ${{ always() && hashFiles('.ml_refresh_token') != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.ML_SECRETS_PAT }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Falta el secret ML_SECRETS_PAT: no se puede guardar el token renovado de Mercado Libre (ver README)."
+          else
+            gh secret set ML_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < .ml_refresh_token
+            echo "Token de Mercado Libre renovado y guardado."
+          fi
+          rm -f .ml_refresh_token
 
       - name: Guardar datos
         if: ${{ !inputs.accion || inputs.accion == 'buscar' }}
