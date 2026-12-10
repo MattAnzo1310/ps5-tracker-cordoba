@@ -44,8 +44,8 @@
       "enabled": true,
       "postal_code": "5000",
       "_cp": "Código postal con el que se verifica envío y retiro (5000 = Córdoba capital).",
+      "_frávega": "Frávega no está: rechaza las conexiones desde GitHub Actions (403). Se revisa a mano.",
       "stores": {
-        "Frávega":  "https://www.fravega.com",
         "Cetrogar": "https://www.cetrogar.com.ar",
         "Naldo":    "https://www.naldo.com.ar",
         "On City":  "https://www.oncity.com"

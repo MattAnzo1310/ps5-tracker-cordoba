@@ -11,7 +11,8 @@ promedio o bajo tu tope). La Slim con lectora se muestra pero no avisa.
 
 | Fuente | Estado |
 |---|---|
-| Frávega, Cetrogar, Naldo, On City | ✅ Funcionando (API pública de VTEX) |
+| Cetrogar, Naldo, On City | ✅ Funcionando (API pública de VTEX) |
+| Frávega | ❌ Rechaza las conexiones desde GitHub Actions (403): se revisa a mano |
 | Mercado Libre (Córdoba, nuevas y usadas) | ⏸️ Escrito, desactivado: necesita credenciales de la API oficial |
 | Tiendas locales de Córdoba | 🔜 Pendiente: falta la lista de tiendas |
 | Facebook Marketplace | 🔜 Fase 2 |

@@ -366,6 +366,15 @@ class RunTest(unittest.TestCase):
         self.assertTrue(db["offers"]["f"]["active"])
         self.assertFalse(db["offers"]["o"]["active"])
 
+    def test_tienda_quitada_se_olvida(self):
+        db = store.load(self.db)
+        db["fuentes"] = {"Frávega": {"ok": False}}
+        store.save(db, self.db)
+        with mock.patch("tracker.main.SOURCES", {"vtex": mock.Mock(fetch=lambda cfg, st: st.update({"Naldo": None}) or [])}), \
+             mock.patch("tracker.dolar.fetch", return_value=None):
+            db = main.run(db_path=self.db, config_path=self.cfg)
+        self.assertEqual(set(db["fuentes"]), {"Naldo"})
+
     def test_historial_viejo_se_borra(self):
         db = store.load(self.db)
         ts = store.now()

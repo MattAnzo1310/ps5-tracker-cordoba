@@ -40,6 +40,9 @@ def run(dry_run: bool = False, found: list[dict] | None = None,
     failed = {s for s, err in status.items() if err}
     stamp_now = ts.isoformat(timespec="minutes")
     fuentes = db.setdefault("fuentes", {})
+    if status:  # olvidar tiendas que ya no están en la configuración
+        for s in set(fuentes) - set(status):
+            del fuentes[s]
     for s, err in status.items():
         prev = fuentes.get(s, {})
         fuentes[s] = {"ok": not err, "error": err, "revisado": stamp_now,
