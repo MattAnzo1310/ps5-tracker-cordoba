@@ -14,7 +14,8 @@ from .http import request
 from .rules import money
 
 LABELS = {"tope": "🎯 Tope alcanzado", "promedio": "📉 Bajo el promedio",
-          "baja": "⬇️ Bajó de precio", "cuotas": "💳 Cuotas sin interés", "usada": "♻️ Usada"}
+          "baja": "⬇️ Bajó de precio", "cuotas": "💳 Cuotas sin interés", "usada": "♻️ Usada",
+          "prueba": "🔔 Prueba"}
 
 
 def format_alert(offer: dict, hits: list[tuple[str, str]], model_label: str) -> dict:

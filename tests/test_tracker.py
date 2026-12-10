@@ -224,6 +224,12 @@ class RunTest(unittest.TestCase):
         store.update_market(db, ts)
         self.assertEqual(db["market"]["slim_digital"][ts.date().isoformat()]["min"], 2_000_000)
 
+    def test_mensaje_de_prueba(self):
+        with mock.patch("tracker.main.send", return_value=["telegram"]) as send, \
+             mock.patch("tracker.main.DB_PATH", self.db):
+            self.assertEqual(main.send_test(), ["telegram"])
+        self.assertIn("Prueba", send.call_args[0][0]["plain"])
+
     def test_historial_viejo_se_borra(self):
         db = store.load(self.db)
         ts = store.now()

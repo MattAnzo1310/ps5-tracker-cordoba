@@ -3,6 +3,7 @@
 Uso:
   python -m tracker.main            corrida normal
   python -m tracker.main --dry-run  no manda avisos ni guarda nada
+  python -m tracker.main --test     manda un aviso de prueba por los canales configurados
 """
 import argparse
 import json
@@ -75,7 +76,27 @@ def run(dry_run: bool = False, found: list[dict] | None = None,
     return db
 
 
+def send_test() -> list[str]:
+    """Manda un aviso de ejemplo con la oferta más barata de la base, si hay."""
+    db = store.load(DB_PATH)
+    active = [o for o in db["offers"].values()
+              if o.get("active") and o.get("verified") is not False]
+    sample = min(active, key=lambda o: o["price"]) if active else {
+        "title": "Consola PS5 Slim Digital (ejemplo)", "price": 999_999, "store": "Tienda",
+        "seller": "Vendedor", "location": "Retiro en Córdoba", "url": "https://example.com",
+        "bundle": False}
+    msg = format_alert(sample, [("prueba", "Mensaje de prueba: si lo ves, los avisos funcionan")],
+                       "Prueba del tracker")
+    channels = send(msg)
+    print("Enviado por: " + (", ".join(channels) if channels else "ningún canal configurado"))
+    return channels
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    run(dry_run=ap.parse_args().dry_run)
+    ap.add_argument("--test", action="store_true")
+    args = ap.parse_args()
+    if args.test:
+        raise SystemExit(0 if send_test() else 1)
+    run(dry_run=args.dry_run)
