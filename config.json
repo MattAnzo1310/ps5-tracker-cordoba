@@ -52,8 +52,7 @@
         "Sony Store": "https://store.sony.com.ar",
         "Carrefour": "https://www.carrefour.com.ar",
         "Jumbo":    "https://www.jumbo.com.ar",
-        "Vstore":   "https://www.vstore.com.ar",
-        "Garbarino": "https://www.garbarino.com"
+        "Vstore":   "https://www.vstore.com.ar"
       },
       "queries": ["consola ps5", "playstation 5", "ps5 slim digital", "ps5 pro"]
     },

@@ -11,7 +11,7 @@ promedio o bajo tu tope). La Slim con lectora se muestra pero no avisa.
 
 | Fuente | Estado |
 |---|---|
-| Cetrogar, Naldo, On City, Sony Store, Carrefour, Jumbo, Vstore, Garbarino | ✅ Funcionando (API pública de VTEX, con envío/retiro verificado para el CP) |
+| Cetrogar, Naldo, On City, Sony Store, Carrefour, Jumbo, Vstore | ✅ Funcionando (API pública de VTEX, con envío/retiro verificado para el CP) |
 | Locales de Córdoba: Córdoba Digital, Gorila Games, Space Gamer | ✅ Funcionando (datos de producto schema.org de la página; retiro en el local) |
 | Tiendas gamer online: Soy Gamer, Game Center | ✅ Funcionando (schema.org; envío a todo el país según la tienda, sin verificar el CP) |
 | CBaFederal (Nueva Córdoba y Carlos Paz), Notebooks Cba | ✅ Funcionando (API pública de WooCommerce; retiro en el local) |
@@ -20,6 +20,7 @@ promedio o bajo tu tope). La Slim con lectora se muestra pero no avisa.
 | Mercado Libre (Córdoba, nuevas y usadas) | ⏸️ Listo, falta crear la app y cargar las credenciales (ver abajo) |
 | Tienda BNA, Tienda Bancor, Hendel | ❌ Bloquean bots o lo prohíben en robots.txt: no se usan |
 | iClub (Villa Allende) | ❌ No respondió en las pruebas |
+| Garbarino | ❌ Su tienda online no existe más (el dominio no resuelve) |
 | GameTech (Carlos Paz) | ⚠️ Tiene tienda online, pero sin consolas publicadas |
 | Warrecord (Alta Gracia, usadas), Airport | ⚠️ Tienen PS5 pero sin precio publicado ("consultar") |
 | Facebook Marketplace | 🔜 Fase 2 |
