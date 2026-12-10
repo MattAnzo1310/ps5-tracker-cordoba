@@ -1,6 +1,24 @@
 {
  "alerts": [
   {
+   "channels": [
+    "telegram"
+   ],
+   "model": "slim_digital",
+   "offer_id": "vtex:On City:153313:MaxiHome",
+   "price": 3219999,
+   "reasons": [
+    "15 cuotas sin interés de $214.667"
+   ],
+   "rules": [
+    "cuotas"
+   ],
+   "store": "On City",
+   "title": "PlayStation PS5 Slim digital 825GB",
+   "ts": "2026-12-10T14:48-03:00",
+   "url": "https://www.oncity.com/playstation-ps5-slim-digital-825gb-153313/p"
+  },
+  {
    "channels": [],
    "model": "slim_digital",
    "offer_id": "vtex:Frávega:990699617:Frávega",
@@ -87,22 +105,22 @@
   },
   "slim_digital": {
    "2026-12-10": {
-    "median": 2499999,
-    "min": 1899999,
-    "n": 3
+    "median": 3219999,
+    "min": 3219999,
+    "n": 1
    }
   },
   "slim_standard": {
    "2026-12-10": {
     "median": 2099999,
-    "min": 1818181,
-    "n": 4
+    "min": 2099999,
+    "n": 2
    }
   }
  },
  "offers": {
   "vtex:Frávega:990314172:Gabriel Panaccio": {
-   "active": true,
+   "active": false,
    "bundle": false,
    "condition": "new",
    "csi": 6,
@@ -132,7 +150,7 @@
    "verified": false
   },
   "vtex:Frávega:990432440:MaxiHome": {
-   "active": true,
+   "active": false,
    "bundle": false,
    "condition": "new",
    "csi": 12,
@@ -169,7 +187,7 @@
    "verified": true
   },
   "vtex:Frávega:990546567:Sony": {
-   "active": true,
+   "active": false,
    "bundle": true,
    "condition": "new",
    "csi": 12,
@@ -212,7 +230,7 @@
    "verified": true
   },
   "vtex:Frávega:990629124:nocnoc": {
-   "active": true,
+   "active": false,
    "bundle": false,
    "condition": "new",
    "csi": 12,
@@ -249,7 +267,7 @@
    "verified": true
   },
   "vtex:Frávega:990699617:Frávega": {
-   "active": true,
+   "active": false,
    "bundle": true,
    "condition": "new",
    "csi": 12,
@@ -286,7 +304,7 @@
    "verified": true
   },
   "vtex:Frávega:990793553:Demelf": {
-   "active": true,
+   "active": false,
    "bundle": true,
    "condition": "new",
    "csi": 12,
@@ -364,7 +382,7 @@
    ],
    "id": "vtex:Naldo:48424:Naldo Lombardi SA Arg",
    "image": "https://naldoar.vteximg.com.br/arquivos/ids/223168/PS5_E_BNDL_GT7_AB_GME_RNDR_LT_PROD_RGB_LATAM_MIB_250822.jpg?v=639161977180170000",
-   "last_seen": "2026-12-10T13:05-03:00",
+   "last_seen": "2026-12-10T14:48-03:00",
    "list_price": 2999998,
    "location": "Retiro en Lorenzo Barcala, Córdoba y 13 más (inmediato) · Envío $16.058, 5 días hábiles",
    "model": "slim_standard",
@@ -411,7 +429,7 @@
    ],
    "id": "vtex:On City:134675:On City",
    "image": "https://aremsaprod.vteximg.com.br/arquivos/ids/1249069/157505_01.jpg?v=639317565743500000",
-   "last_seen": "2026-12-10T13:05-03:00",
+   "last_seen": "2026-12-10T14:48-03:00",
    "list_price": 2099999,
    "location": "Retiro en Rivera Indarte 175, Córdoba y 8 más (inmediato) · Envío $16.999, 1 día hábil",
    "model": "slim_standard",
@@ -448,7 +466,7 @@
    ],
    "id": "vtex:On City:153313:MaxiHome",
    "image": "https://aremsaprod.vteximg.com.br/arquivos/ids/1355779/image-b4c9d9a792288f05e21ca7814283db800.jpg?v=639229320090570000",
-   "last_seen": "2026-12-10T13:05-03:00",
+   "last_seen": "2026-12-10T14:48-03:00",
    "list_price": 5178583,
    "location": "Envío gratis, 6 días hábiles",
    "model": "slim_digital",
@@ -466,7 +484,7 @@
  },
  "references": {
   "pro": 4799999,
-  "slim_digital": 2499999,
+  "slim_digital": 3219999,
   "slim_standard": 2099999,
   "standard": null
  },
@@ -474,7 +492,8 @@
   "vtex:Frávega:990432440:MaxiHome|cuotas|4799999": "2026-12-10T13:05-03:00",
   "vtex:Frávega:990699617:Frávega|cuotas|1899999": "2026-12-10T13:05-03:00",
   "vtex:Frávega:990699617:Frávega|promedio|1899999": "2026-12-10T13:05-03:00",
-  "vtex:Frávega:990793553:Demelf|cuotas|2499999": "2026-12-10T13:05-03:00"
+  "vtex:Frávega:990793553:Demelf|cuotas|2499999": "2026-12-10T13:05-03:00",
+  "vtex:On City:153313:MaxiHome|cuotas|3219999": "2026-12-10T14:48-03:00"
  },
- "updated": "2026-12-10T13:05-03:00"
+ "updated": "2026-12-10T14:48-03:00"
 }
