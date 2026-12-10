@@ -196,7 +196,7 @@ function renderTiles() {
   const tiles = document.getElementById("tiles");
   tiles.replaceChildren(
     tile("Más barata nueva", best ? fmt(best.price) : "—",
-      best ? el("a", { href: best.url, target: "_blank", rel: "noopener", text: `${best.store} · ${best.seller}` }) : "Sin stock"),
+      best ? el("a", { href: best.url, target: "_blank", rel: "noopener", text: best.seller && best.seller !== best.store ? `${best.store} · ${best.seller}` : best.store }) : "Sin stock"),
     tile("Promedio del mercado", fmt(ref), model === "all" ? "Elegí un modelo" : "Mediana de las nuevas, últimos 7 días"),
     tile("Tu tope", cfg.max_price ? fmt(cfg.max_price) : "Sin definir",
       model === "all" ? "Por modelo" : cfg.alert ? `Avisa también si baja ${cfg.below_avg_pct}% del promedio` : "Sin avisos para este modelo"),
@@ -283,7 +283,7 @@ function renderRows() {
   body.replaceChildren(...rows.map(o => {
     const h = o.history, prev = h.length > 1 ? h[h.length - 2][1] : null;
     const diff = prev ? o.price - prev : 0;
-    const r = ref[o.model], below = r && o.condition === "new" ? Math.round(100 * (1 - o.price / r)) : null;
+    const r = ref[o.model], below = r && o.condition === "new" && o.verified !== false ? Math.round(100 * (1 - o.price / r)) : null;
     const chips = [];
     if (model === "all") chips.push(el("span", { class: "chip", text: label(o.model) }));
     if (o.verified === false) chips.push(el("span", { class: "chip warn", text: "Sin verificar para Córdoba" }));
