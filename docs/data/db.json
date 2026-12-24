@@ -863,98 +863,99 @@
   "2026-12-20": 1690,
   "2026-12-21": 1705,
   "2026-12-22": 1705,
-  "2026-12-23": 1705
+  "2026-12-23": 1705,
+  "2026-12-24": 1705
  },
  "fuentes": {
   "CBaFederal": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   },
   "Carrefour": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   },
   "Cetrogar": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   },
   "Córdoba Digital": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   },
   "Game Center": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   },
   "Gorila Games": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   },
   "Jumbo": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   },
   "Megatone": {
    "error": "<urlopen error [Errno 111] Connection refused>",
    "ok": false,
-   "revisado": "2026-12-23T22:28-03:00",
+   "revisado": "2026-12-24T05:51-03:00",
    "ultimo_ok": "2026-12-23T17:41-03:00"
   },
   "Naldo": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   },
   "Notebooks Cba": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   },
   "On City": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   },
   "Sony Store": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   },
   "Soy Gamer": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   },
   "Space Gamer": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   },
   "Vstore": {
    "error": null,
    "ok": true,
-   "revisado": "2026-12-23T22:28-03:00",
-   "ultimo_ok": "2026-12-23T22:28-03:00"
+   "revisado": "2026-12-24T05:51-03:00",
+   "ultimo_ok": "2026-12-24T05:51-03:00"
   }
  },
  "market": {
@@ -1025,6 +1026,11 @@
     "n": 9
    },
    "2026-12-23": {
+    "median": 3519650,
+    "min": 2849999,
+    "n": 6
+   },
+   "2026-12-24": {
     "median": 3519650,
     "min": 2849999,
     "n": 6
@@ -1100,6 +1106,11 @@
     "median": 2242500,
     "min": 1774000,
     "n": 20
+   },
+   "2026-12-24": {
+    "median": 2242500,
+    "min": 1774000,
+    "n": 21
    }
   },
   "slim_standard": {
@@ -1172,6 +1183,11 @@
     "median": 2357500,
     "min": 1880000,
     "n": 19
+   },
+   "2026-12-24": {
+    "median": 2357500,
+    "min": 1880000,
+    "n": 19
    }
   }
  },
@@ -1202,7 +1218,7 @@
    ],
    "id": "vtex:Carrefour:1774516:Demelf",
    "image": "https://carrefourar.vteximg.com.br/arquivos/ids/919265/image-9c25a8445b694e1d9e44cff806b33c0c.jpg?v=639232713531030000",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 4215000,
    "location": "Envío $21.940, 7 días hábiles",
    "model": "slim_digital",
@@ -1243,7 +1259,7 @@
    ],
    "id": "vtex:Carrefour:1774517:Demelf",
    "image": "https://carrefourar.vteximg.com.br/arquivos/ids/919268/image-0e0414d9ed2745c5a079f6de6db3881c.jpg?v=639233554365070000",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 3030000,
    "location": "Envío $26.705, 7 días hábiles",
    "model": "slim_digital",
@@ -1340,7 +1356,7 @@
    ],
    "id": "vtex:Cetrogar:3621:Cetrogar",
    "image": "https://cetrogar.vteximg.com.br/arquivos/ids/170981/3.png?v=639141080632530000",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 1999999,
    "location": "Retiro en Peatonal Rivera Indarte, Córdoba y 16 más (3 días hábiles) · Envío $11.296, 2 días hábiles",
    "model": "slim_digital",
@@ -1657,7 +1673,7 @@
    ],
    "id": "vtex:Naldo:48425:Naldo Lombardi SA Arg",
    "image": "https://naldoar.vteximg.com.br/arquivos/ids/226869/PS5DE_E_BNDL_GT7_AB_GME_RNDR_LT_PROD_RGB_LATAM_MIB_250822.jpg?v=639189548260400000",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2999999,
    "location": "Retiro en Lorenzo Barcala, Córdoba y 12 más (5 días hábiles) · Envío $22.729, 5 días hábiles",
    "model": "slim_digital",
@@ -1704,7 +1720,7 @@
    ],
    "id": "vtex:On City:132519:On City",
    "image": "https://aremsaprod.vteximg.com.br/arquivos/ids/1241018/157441_01.jpg?v=639222257795870000",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 1999999,
    "location": "Retiro en Rivera Indarte 175, Córdoba y 8 más (6 días hábiles) · Envío $14.299, 2 días hábiles",
    "model": "slim_digital",
@@ -1755,7 +1771,7 @@
    ],
    "id": "vtex:On City:134675:On City",
    "image": "https://aremsaprod.vteximg.com.br/arquivos/ids/1249069/157505_01.jpg?v=639317565743500000",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2199999,
    "location": "Retiro en Rivera Indarte 175, Córdoba y 8 más (6 días hábiles) · Envío $16.999, 2 días hábiles",
    "model": "slim_standard",
@@ -1771,7 +1787,7 @@
    "verified": true
   },
   "vtex:On City:152527:SONY": {
-   "active": false,
+   "active": true,
    "bundle": true,
    "condition": "new",
    "csi": 1,
@@ -1792,7 +1808,7 @@
    ],
    "id": "vtex:On City:152527:SONY",
    "image": "https://aremsaprod.vteximg.com.br/arquivos/ids/1352057/image-cfcd208495d565ef66e7dff9f98764da0.jpg?v=639223028469730000",
-   "last_seen": "2026-12-23T17:41-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2529998,
    "location": "Envío $13.999, 5 días hábiles",
    "model": "slim_digital",
@@ -1829,7 +1845,7 @@
    ],
    "id": "vtex:On City:153313:MaxiHome",
    "image": "https://aremsaprod.vteximg.com.br/arquivos/ids/1355779/image-b4c9d9a792288f05e21ca7814283db800.jpg?v=639229320090570000",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 5178583,
    "location": "Envío gratis, 6 días hábiles",
    "model": "slim_digital",
@@ -1907,7 +1923,7 @@
    ],
    "id": "vtex:Sony Store:2395:Sony B2C Argentina",
    "image": "https://arsonyb2c.vteximg.com.br/arquivos/ids/369564/PS5-HW-2015--CFI-2015B01X--DIGITAL-GT7-ASTRO-3.png?v=638999380041870000",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2499999,
    "location": "Envío $15.999, 4 días hábiles",
    "model": "slim_standard",
@@ -2005,7 +2021,7 @@
    ],
    "id": "web:CBaFederal:https://cbafederal.net/producto/playstation-5-slim-1tb-c-lectora-incluye-juego-fortnite-flowering-chaos",
    "image": "https://cbafederal.net/wp-content/uploads/2026/12/playstation-5-slim-1tb-c-lectora-incluye-juego-fortnite-flowering-chaos.png",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 1880000,
    "location": "Locales en Nueva Córdoba y Villa Carlos Paz",
    "model": "slim_standard",
@@ -2215,7 +2231,7 @@
    ],
    "id": "web:CBaFederal:https://cbafederal.net/producto/playstation-5-slim-digital-825gb",
    "image": "https://cbafederal.net/wp-content/uploads/2026/11/pp-playstation-5-digital-825gb.png",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 1774000,
    "location": "Locales en Nueva Córdoba y Villa Carlos Paz",
    "model": "slim_digital",
@@ -2269,7 +2285,7 @@
    ],
    "id": "web:CBaFederal:https://cbafederal.net/producto/playstation-5-slim-estandar-fisica-1tb",
    "image": "https://cbafederal.net/wp-content/uploads/2026/12/pp-playstation-5-estandar-fisica-1tb.png",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 1953000,
    "location": "Locales en Nueva Córdoba y Villa Carlos Paz",
    "model": "slim_standard",
@@ -2353,7 +2369,7 @@
    ],
    "id": "web:Córdoba Digital:https://www.cordobadigital.net/producto/sony-playstation-5-pro-2tb",
    "image": "https://6weoa5xmoylnh9pt.public.blob.vercel-storage.com/productos/sony-playstation-5-pro-2tb-48e188acf27629e9930c2de3.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2849999,
    "location": "Local en 27 de Abril 180, Córdoba (y envío por Andreani)",
    "model": "pro",
@@ -2423,7 +2439,7 @@
    ],
    "id": "web:Game Center:https://gamecenterok.com/productos/preventa-ps5-slim-digital-wolverine",
    "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/consola-wolverine-e3ca93b5ae01da10a817902197863422-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2785000,
    "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
    "model": "slim_digital",
@@ -2487,7 +2503,7 @@
    ],
    "id": "web:Game Center:https://gamecenterok.com/productos/ps5-pro-2tb-gta-vi",
    "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/ps5-pro-gta-vi-1-a910bd1bbf7db6bc4717944914540555-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 4395000,
    "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
    "model": "pro",
@@ -2515,7 +2531,7 @@
    ],
    "id": "web:Game Center:https://gamecenterok.com/productos/ps5-pro-digital-2-tb-a-pedido",
    "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/740016be-b7ed-4d85-911e-58cdb7668947-4992d3a6ba21bcac5917768972005288-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 4285000,
    "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
    "model": "pro",
@@ -2547,7 +2563,7 @@
    ],
    "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-con-lectora-astro-bot-y-gran-turismo-7-a-pedido",
    "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/playstation-5-slim-con-lectora-gran-turismo-y-astro-bot-29309aded55f5af46b17829369297196-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2880000,
    "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
    "model": "slim_standard",
@@ -2583,7 +2599,7 @@
    ],
    "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-digital-825gb-a-pedido",
    "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/ps5-slim-digital-1-e4c443e7e1be24757317773060346841-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2593000,
    "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
    "model": "slim_digital",
@@ -2619,7 +2635,7 @@
    ],
    "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-digital-825gb-gta-vi",
    "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/ps5-slim-digital-gta-vi-1-fa5d9a63160afb724d17932374637378-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2700000,
    "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
    "model": "slim_digital",
@@ -2663,7 +2679,7 @@
    ],
    "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-digital-825gb-reacondicionada",
    "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/ps5-slim-digital-825gb-84528a62ab2c0d7b0d17861357996785-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2140000,
    "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
    "model": "slim_digital",
@@ -2707,7 +2723,7 @@
    ],
    "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-digital-reacondicionada-3-juegos-digitales-de-regalo",
    "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/e2c03d00-faea-407f-af07-6d1f88094723-050fda6c6ec585abeb17768975587822-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2140000,
    "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
    "model": "slim_digital",
@@ -2739,7 +2755,7 @@
    ],
    "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-standard",
    "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/generated-image-0-27-c19dbbe7bbf107763417702543461813-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2736000,
    "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
    "model": "slim_standard",
@@ -2771,7 +2787,7 @@
    ],
    "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-standard-gta-vi",
    "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/ps5-slim-con-lectora-gta-vi-1-9c0af65cb96167f8c017932351446602-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2846000,
    "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
    "model": "slim_standard",
@@ -2811,7 +2827,7 @@
    ],
    "id": "web:Game Center:https://gamecenterok.com/productos/ps5-slim-standard-reacondicionada1",
    "image": "https://acdn-us.mitiendanube.com/stores/005/561/075/products/generated-image-0-28-1-35f6754ad0c897c27917702542787867-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2250000,
    "location": "Tienda online (Morón, Bs. As.), envío a todo el país",
    "model": "slim_standard",
@@ -2877,7 +2893,7 @@
    ],
    "id": "web:Gorila Games:https://gorilagames.com/437094-regala-diversion-ps5-consola-playstation-5-slim-digital",
    "image": "https://gorilagames.com/img/Public/1019/55423b79-producto-consola-playstation-ps5-edicion-.jpg",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 1893800,
    "location": "Local en Félix Frías 1450, Córdoba",
    "model": "slim_digital",
@@ -2939,7 +2955,7 @@
    ],
    "id": "web:Gorila Games:https://gorilagames.com/540120-regala-diversion-ps5-consola-pro-playstation-2tb",
    "image": "https://gorilagames.com/img/Public/1019/54247-producto-ps5-pro-playstation-gorila-games-01.jpg",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 3416800,
    "location": "Local en Félix Frías 1450, Córdoba",
    "model": "pro",
@@ -3317,7 +3333,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-pro-digital-2-tb",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/81e793dc8317a3dbc3534ed3f242c418-906ec0072ff8442e9217846654378264-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 3622500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "pro",
@@ -3345,7 +3361,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/7a03db1c2b00f1fac2f67c8e4e57414b-39bf8a12caa587fb9a17846653235669-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2300000,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_standard",
@@ -3373,7 +3389,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-dualsense-adicional",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/a424ded436368e3f9f10da14c23acc85-aada8061832e68bfd417846653850788-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2449500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_standard",
@@ -3401,7 +3417,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-god-of-war-ragnarok-ps5-fisico",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/ee149132bdf30f032301328a5ce544d5-d1308856e9cc7b9c3117846653998250-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2357500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_standard",
@@ -3429,7 +3445,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-juego-a-eleccion",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/d45b6d92e35ff59d3f5a1861e431d581-f461ee96381f8be9fd17846657744802-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2438000,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_standard",
@@ -3457,7 +3473,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-returnal-ratchet-and-clank-fisicos",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/3f194fbcc671d39373d095ac1e4aab4d-21fcad0531dc1f9bde17846653958786-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2357500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_standard",
@@ -3485,7 +3501,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-spiderman-2-digital",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/08fdf1038af7dd3070bdcd18922e23b2-9ed72a09b781bdc55417846653168581-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2357500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_standard",
@@ -3513,7 +3529,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-con-lectora-voucher-astro-bot",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/d0289d83a92c41c7c908b9eb17e1847d-138babca7666b2a80317846655372103-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2357500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_standard",
@@ -3541,7 +3557,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/f42a598c49e036e0a961be8417e59532-603607e197abc33e3b17846658540447-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2185000,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_digital",
@@ -3569,7 +3585,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-astro-bot-voucher",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/2c5ebdc7a7c16066b6783fcf0a4ff219-747b3383f68074430917846658580209-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2242500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_digital",
@@ -3597,7 +3613,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-gran-turismo-7-astro-bot-voucher",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/7251081c065494430501314dfb0190cc-084e3e388c92b5979b17846658658695-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2277000,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_digital",
@@ -3625,7 +3641,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-returnal-ratchet-and-clank-vouchers",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/08c48adc90c8525f8ca1f8d727b5780c-cc91f9f7976d4f6e8517846658617392-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2242500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_digital",
@@ -3653,7 +3669,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-playstation-5-slim-digital-825gb-spiderman-2-digital",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/b2d8691625fff803b6ddcdcfe38d9ac4-3ab51510417a9f01c117846658695553-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2242500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_digital",
@@ -3681,7 +3697,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-fc-27-fisico-dzju0",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/sony-consola-ps5-con-lectora-fc27-ps5-fisico-4c70f095a06efac1fa17903564673737-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2357500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_standard",
@@ -3709,7 +3725,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-gta-6-fisico-1rq9p",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/sony-consola-ps5-slim-con-lectora-gta-vi-fisico-6c9aa3dc091bab192817948563115666-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2438000,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_standard",
@@ -3737,7 +3753,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-marvel-tokon-fisico-rq79w",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/sony-consola-ps5-slim-con-lectora-marvel-tokon-6b2c6a28521539918017970132923175-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2357500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_standard",
@@ -3765,7 +3781,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-voucher-fortnite",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/8a32bb2c31c6f6d31bbb0c574438315e-60026a627d174637b617846658054624-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2357500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_standard",
@@ -3793,7 +3809,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-con-lectora-voucher-fortnite1",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/77a4e2b46279eab97c08db960a9c8cc1-ee65735ea2d8e3e0f017846658098539-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2357500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_standard",
@@ -3821,7 +3837,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-digital-825gb-fc-27-digital",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/sony-consola-ps5-slim-digital-digital-fc27-ps5-825gb-de11786a6edc4f30f917903564929318-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2242500,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_digital",
@@ -3849,7 +3865,7 @@
    ],
    "id": "web:Soy Gamer:https://soygamerargentina.com/productos/consola-ps5-slim-digital-825gb-gta-6-fisico-uu3rp",
    "image": "https://acdn-us.mitiendanube.com/stores/007/609/545/products/sony-consola-ps5-slim-digital-gta-vi-fisico-7f045dc7bacf49c63f17948562586484-480-0.webp",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 2300000,
    "location": "Tienda online (CABA), envío a todo el país",
    "model": "slim_digital",
@@ -3887,7 +3903,7 @@
    ],
    "id": "web:Space Gamer:https://spacegamer.com.ar/485525-videojuegos-ps5-consola-sony-playstation-pro-2tb-digital",
    "image": "https://spacegamer.com.ar/img/Public/1058/64607-producto-51dfg52k-cl-ac-uf894-1000-ql80.jpg",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 3152000,
    "location": "Local en Tucumán 127, Córdoba",
    "model": "pro",
@@ -3955,7 +3971,7 @@
    ],
    "id": "web:Space Gamer:https://spacegamer.com.ar/539594-videojuegos-consola-ps5-digital-825gb-bundle-gt7-astrobot",
    "image": "https://spacegamer.com.ar/img/Public/1058/2694-producto-ps5digital.jpg",
-   "last_seen": "2026-12-23T22:28-03:00",
+   "last_seen": "2026-12-24T05:51-03:00",
    "list_price": 1899000,
    "location": "Local en Tucumán 127, Córdoba",
    "model": "slim_digital",
@@ -3978,7 +3994,7 @@
   "usd_max": 900
  },
  "references": {
-  "pro": 3664460,
+  "pro": 3615060,
   "slim_digital": 2244656,
   "slim_standard": 2357500,
   "standard": null
@@ -4042,5 +4058,5 @@
   "web:Space Gamer:https://spacegamer.com.ar/539594-videojuegos-consola-ps5-digital-825gb-bundle-gt7-astrobot|promedio|1899000": "2026-12-10T20:06-03:00"
  },
  "ultimo_resumen": "2026-12-22T21:29-03:00",
- "updated": "2026-12-23T22:28-03:00"
+ "updated": "2026-12-24T05:51-03:00"
 }
